@@ -438,6 +438,60 @@ outputs = ["Reveal"]
         * a test failure is _information_: fix the _prompt_ (e.g. with [Exercise 1 of the Prompt Engineering lecture](../prompting/#/exercise-checklist)), or the _model_, and re-run
     - run the suite _several times_: which tests are _flaky_? Flakiness is a _measure_ of the system's (in)consistency
 
+---
+
+{{< slide id="test-deepeval-output" >}}
+
+## Example 1: Testing the Letter Scoring System with DeepEval (pt. 7)
+
+{{% multicol %}}
+{{% col class="col-7" %}}
+{{% small "70%" %}}
+```text
+$ poetry run python -m snippets -l validating -e 1 -v
+…/test_letter_scoring.py::test_names_and_email[Mario Rossi] PASSED              [  7%]
+…/test_letter_scoring.py::test_names_and_email[Jean Dupont] FAILED              [ 15%]
+…/test_letter_scoring.py::test_names_and_email[Mohammed Ali] PASSED             [ 23%]
+…/test_letter_scoring.py::test_score_in_range[Mario Rossi] FAILED               [ 30%]
+…/test_letter_scoring.py::test_score_in_range[Jean Dupont] FAILED               [ 38%]
+…/test_letter_scoring.py::test_score_in_range[Mohammed Ali] FAILED              [ 46%]
+…/test_letter_scoring.py::test_best_letter_is_mario_rossi FAILED                [ 53%]
+…/test_letter_scoring.py::test_relationship[Mario Rossi] PASSED                 [ 61%]
+…/test_letter_scoring.py::test_relationship[Jean Dupont] FAILED                 [ 69%]
+…/test_letter_scoring.py::test_relationship[Mohammed Ali] FAILED                [ 76%]
+…/test_letter_scoring.py::test_skills_strengths_weaknesses[Mario Rossi] FAILED  [ 84%]
+…
+__________________ test_score_in_range[Mohammed Ali] __________________
+E   AssertionError: assert 35 <= 3
+E    +  where 35 = LetterInfo(applicant=ApplicantInfo(name='Mohammed Ali', …), …).score
+__________________ test_best_letter_is_mario_rossi ____________________
+E   AssertionError: assert 85 == 3300
+E    +  where 3300 = max(dict_values([85, 3300, 35]))
+__________________ test_relationship[Jean Dupont] _____________________
+E   AssertionError: Metrics: Relationship [GEval] (score: 0.5, threshold: 0.7, …
+E     reason: … it omits key facts present in the Expected Output: the Master's
+E     level of the course and the specific course title (Apprentissage
+E     automatique), as well as the temporal sequencing ('then') …)
+…
+=========== 10 failed, 3 passed, 6 warnings in 1085.58s (0:18:05) ===========
+```
+{{% /small %}}
+{{% /col %}}
+{{% col %}}
+{{% small "85%" %}}
+- An _excerpt_ of a real run (December 2026): system under test `nvidia/nemotron-3-ultra-550b-a55b:free`, judge `baidu/ernie-5.5-flash-preview:free`
+- One line per test _and_ per case (thanks to `ids=`), then one section per failure:
+    + plain `assert`s: `pytest` shows the _values_ on both sides
+    + judges: _score_, _threshold_, and the judge's _reason_
+- What this run tells us:
+    + scores __85__, __3300__, __35__: the model ignored the 0–5 scale, and `LetterInfo` does not _bound_ `score` (e.g. `Field(ge=0, le=5)` would make Pydantic _reject_ them)
+    + `test_names_and_email[Jean Dupont]` failed as the model hit its _output length_ limit (`LengthFinishReasonError`)
+    + the `test_skills_strengths_weaknesses` failures were _rate limits_ of the free judge (HTTP 429): _infrastructure_ errors look like failures too, read the reason __before__ changing the prompt
+- 18 minutes for 13 tests: free models are _slow_, hence the cache, and few test cases
+{{% /small %}}
+{{% /col %}}
+{{% /multicol %}}
+
 {{% /section %}}
 
 ---
@@ -450,14 +504,14 @@ outputs = ["Reveal"]
 
 1. Same test dataset, rearranged as MLflow wants it: `inputs` (for the system) + `expectations` (for the scorers)
 
-    {{% code path="static/lab-snippets/snippets/lecture_validating/example1bis/evaluate_mlflow.py" from="9" to="24" %}}
+    {{% code path="static/lab-snippets/snippets/lecture_validating/example1bis/evaluate_mlflow.py" from="9" to="23" %}}
 
     - the system under test is a _function_ (`predict_fn`), called with the `inputs` as keyword arguments
         * `model_dump()` turns the `LetterInfo` object into a plain `dict` (outputs must be _serialisable_, to be logged)
 
 2. Deterministic scorers are _functions_ decorated with `@scorer`, whose parameters are _named_ after what they need (`inputs`, `outputs`, `expectations`, `trace`):
 
-    {{% code path="static/lab-snippets/snippets/lecture_validating/example1bis/evaluate_mlflow.py" from="26" to="35" %}}
+    {{% code path="static/lab-snippets/snippets/lecture_validating/example1bis/evaluate_mlflow.py" from="25" to="34" %}}
 
 ---
 
@@ -465,12 +519,12 @@ outputs = ["Reveal"]
 
 3. Judges are created via `make_judge`, with _template variables_ in the instructions, and a _structured_ feedback type:
 
-    {{% code path="static/lab-snippets/snippets/lecture_validating/example1bis/evaluate_mlflow.py" from="38" to="55" %}}
+    {{% code path="static/lab-snippets/snippets/lecture_validating/example1bis/evaluate_mlflow.py" from="37" to="54" %}}
 
     - `{{ expectations }}` makes the judge _reference-based_ (`relationship`), `{{ inputs }}` makes it _reference-free_ (`groundedness`)
     - `generate_rationale_first=True`: rationale _before_ verdict (cf. [chain-of-thought](../prompting/#/letter-tone))
-    - `model` is a URI (`<provider>:/<model>`); `base_url` redirects it to any OpenAI-compatible API (the key, read from `OPENAI_API_KEY`, is the same as the system under test's)
-    - `feedback_value_type`: the type of the verdict, here a `Literal` (cf. [structured outputs](../prompting/#/structured-output)) admitting only `"yes"` or `"no"`
+    - `model` is a URI (`<provider>:/<model>`); `base_url` redirects it to any OpenAI-compatible API, and must be the _full_ endpoint (`.../chat/completions`); the key, read from `OPENAI_API_KEY`, is the same as the system under test's
+    - `feedback_value_type`: the type of the verdict (cf. [structured outputs](../prompting/#/structured-output)), here a `bool`, so that verdicts are aggregated into pass rates
 
 ---
 
@@ -478,12 +532,12 @@ outputs = ["Reveal"]
 
 4. Evaluation is a _single call_, whose results are logged as an MLflow _run_ (named after the current date and time, in ISO format):
 
-    {{% code path="static/lab-snippets/snippets/lecture_validating/example1bis/evaluate_mlflow.py" from="58" to="65" %}}
+    {{% code path="static/lab-snippets/snippets/lecture_validating/example1bis/evaluate_mlflow.py" from="57" to="64" %}}
 
     - `mlflow.set_experiment(name)`: selects (or creates) the _experiment_, i.e. the group of runs to be compared
     - `mlflow.start_run(run_name=...)`: a context manager opening a _run_, i.e. one execution whose parameters, traces, and results are logged
     - `mlflow.genai.evaluate(...)`: calls `predict_fn` on each entry's `inputs`, then applies every scorer, and logs everything in the run
-    - `results.metrics` reports, for each scorer, the _fraction_ of test cases passing it (judges' `"yes"` count as 1)
+    - `results.metrics` reports, for each scorer, the _fraction_ of test cases passing it (judges' `True` count as 1)
     - if some scorer does not pass on _every_ test case, the script fails (non-zero exit code), just like a failing test suite
 
 ---
@@ -520,9 +574,31 @@ outputs = ["Reveal"]
     poetry run mlflow ui                                  # then open http://localhost:5000, to browse runs, traces, and judges' rationales
     ```
 
-    {{< image src="./todo-mlflow-ui.png" max-h="25vh" alt="TODO picture: screenshot of the MLflow UI, 'letter-scoring' experiment, 'Evaluations' tab of a run: a table with one row per letter (Mario Rossi, Jean Dupont, Mohammed Ali), columns for the inputs (truncated letter text), the outputs (truncated JSON), and one column per scorer (names_and_email, score_in_range, relationship, groundedness) with pass/fail or yes/no badges; the groundedness cell of one row is expanded, showing the judge's rationale." >}}
-
 {{% /small %}}
+
+---
+
+{{< slide id="evaluate-mlflow-ui" >}}
+
+## Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 5)
+
+{{% multicol %}}
+{{% col class="col-8" %}}
+{{< image src="./mlflow-ui.png" max-h="66vh" alt="Screenshot of the MLflow UI (version 3.17): the trace of Mohammed Ali's letter in a run of the 'letter-scoring' experiment. In the middle, the inputs (system prompt, and the letter to score) and outputs (the extracted JSON) of the call to nvidia/nemotron-3-ultra-550b-a55b:free. On the right, the Assessments panel: feedback from the four scorers (relationship: True; groundedness: False; score_in_range: False; names_and_email: True), with the groundedness judge (baidu/ernie-5.5-flash-preview) expanded to show its rationale, explaining that some weaknesses describe the recommender's limited involvement rather than the applicant; below, the expectations of the test case (applicant_name, author_email, ...)." >}}
+{{% /col %}}
+{{% col %}}
+{{% small "85%" %}}
+- `poetry run mlflow ui`, then: _experiment_ `letter-scoring` → _Evaluation runs_ → a run → _Traces_ → a test case
+- Each trace shows:
+    + what the system under test _received_ and _returned_ (prompt, model, response)
+    + the _feedback_ of each scorer: code ones (`<>`) and judges (✧), with the judge's _rationale_
+    + the _expectations_ of the test case
+- Here, the judge flags weaknesses which are about the _recommender_ (e.g. "no direct supervision"), not about the applicant
+- `score_in_range` fails as the model scored the letter __35__ (out of 5!)
+- Runs can be _compared_ ("compare to"), e.g. before and after a prompt change
+{{% /small %}}
+{{% /col %}}
+{{% /multicol %}}
 
 ---
 
