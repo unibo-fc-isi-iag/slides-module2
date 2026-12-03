@@ -14,8 +14,8 @@ outputs = ["Reveal"]
 
 ## Outline
 
-1. [The general concept](#/validation): why LLM-based software is hard to test, and what an _evaluation_ is made of
-2. [LLM-as-a-Judge](#/llm-as-a-judge), and the [technological landscape](#/eval-frameworks) of evaluation frameworks
+1. [The general concept](#/validation): why LLM-based software is hard to test, and what an _evaluation_ is made of: [test dataset](#/test-dataset), [system under test](#/system-under-test), scorers ([deterministic](#/scorers-deterministic), [statistical](#/scorers-statistical), [LLM-as-a-Judge](#/llm-as-a-judge), [humans](#/scorers-humans))
+2. [How much evidence](#/evidence) is needed, and the [technological landscape](#/eval-frameworks) of evaluation frameworks
 3. Examples: testing the letter-scoring system with [DeepEval](#/test-deepeval) and [MLflow](#/evaluate-mlflow)
 4. Exercises on the running example: [complete the test suite of the letter-scoring system](#/exercise-all-fields), [testing infrastructure for ID documents extraction](#/exercise-id-tests)
 
@@ -37,45 +37,186 @@ outputs = ["Reveal"]
     + evaluations can still _run on_ unit-test frameworks (e.g. `pytest`), if assertions are on _rates_ or _thresholds_, rather than on single exact outputs
 
 - Ingredients of an evaluation:
-    1. a __test dataset__: _known_ inputs, each with the _expected_ results (a.k.a. _expectations_), designed by _humans_ __before__ testing
-    2. the __system under test__ (prompt + model + code)
-    3. __scorers__ (a.k.a. _metrics_), mapping each (input, output, expectation) to a _score_ or a _pass/fail_:
-        * __deterministic__ scorers: schema validity, exact match, ranges, regular expressions, invariants and _relations_ among outputs
-        * __statistical__ scorers: similarity to a reference (e.g. [BLEU](https://aclanthology.org/P02-1040/), [ROUGE](https://aclanthology.org/W04-1013/), embedding similarity)
-            - they need a _reference_ text, and correlate poorly with human judgement on open-ended outputs (cf. [G-Eval](https://arxiv.org/abs/2303.16634)): not used here
-        * __LLM-as-a-Judge__: another LLM grades the output, according to a natural language _rubric_
-        * __humans__: the most reliable, and the most expensive
+    1. a [__test dataset__](#/test-dataset): _known_ inputs, each with the _expected_ results (a.k.a. _expectations_), designed by _humans_ __before__ testing
+    2. the [__system under test__](#/system-under-test): prompt + model + code, within _chosen_ boundaries
+    3. __scorers__ (a.k.a. _metrics_), mapping each (input, output, expectation) to a _score_ or a _pass/fail_, by means of:
+        * [__deterministic__](#/scorers-deterministic) code
+        * [__statistical__](#/scorers-statistical) similarity to a reference text
+        * [__LLM-as-a-Judge__](#/llm-as-a-judge): another LLM grades the output, according to a natural language _rubric_
+        * [__humans__](#/scorers-humans)
     4. an __aggregation__ (e.g. pass rate, mean score), to be compared across _versions_ of the system (_regression testing_)
-
-- Structured outputs make evaluation _much_ easier: most fields can be checked with _code_
 
 ---
 
-## Validating generative software: an intuitive example
+{{< slide id="test-dataset" >}}
 
-{{< image src="./evaluation-pipeline.svg" max-h="65vh" alt="An evaluation pipeline: a test dataset of three letters with expectations goes through the prompt template and model; outputs are checked by deterministic, relational and LLM-as-a-judge scorers, and the pass/fail report feeds back into the prompt" >}}
+## Ingredient 1: the test dataset, and the expected results
+
+{{< image src="./test-dataset.svg" max-h="42vh" alt="A test dataset as a table, written by domain experts before testing: one row per test case (typical, edge case, adversarial, regression), with an input letter and its expected results; each expectation is tagged with the kind of check it is meant for (exact, range, reference text, property); the table is saved as a YAML data file, versioned with the code" >}}
+
+{{% small "90%" %}}
+{{% multicol %}}
+{{% col class="col-6" %}}
+- Written by _humans_ who know the domain, __before__ looking at the outputs (otherwise, one ends up _accepting_ whatever the system does)
+- __Cover__ the input space, not just the happy path:
+    + _typical_ cases, _edge_ cases (shallow, ambiguous, incomplete inputs)
+    + _adversarial_ cases (e.g. [prompt injections](../agents/#/security) hidden in the input)
+    + _regressions_: every bug found becomes a new test case
+{{% /col %}}
+{{% col class="col-6" %}}
+- Each expectation is meant for a _kind_ of check: __exact__ values, __ranges__, __reference__ texts, or just __properties__ (no expected value)
+- Kept as a _data file_ (YAML, JSON, CSV), _versioned_ with the code
+- Keep test cases __out of the prompt__ (e.g. as few-shot examples): the system would just _memorise_ them
+- Start small (tens of cases), then grow: but small datasets give [weak evidence](#/evidence)
+{{% /col %}}
+{{% /multicol %}}
+{{% /small %}}
+
+---
+
+{{< slide id="system-under-test" >}}
+
+## Ingredient 2: the system under test, and its boundaries
+
+{{< image src="./system-under-test.svg" max-h="36vh" alt="Three nested, dashed boundaries around an LLM-based pipeline (test input, pre-processing, prompt template plus model, post-processing, output): the innermost is a single LLM call, the middle one the component including pre- and post-processing code, the outer one the end-to-end application including retrieval, tool calls, other agents, UI and databases; smaller boundaries are fast, cheap and make failures easy to locate, larger ones are realistic but slow and costly" >}}
+
+{{% small "90%" %}}
+{{% multicol %}}
+{{% col class="col-6" %}}
+- The _system under test_ (SUT) is whatever turns a test _input_ into an _output_ to be scored: choosing its __boundary__ is choosing _what_ is tested
+    + _single LLM call_: is the prompt good, for this model?
+    + _component_: does the code around the call do its job?
+    + _end-to-end_: does the whole application work? (cf. evaluating [RAG](../rag/) and [agents](../agents/))
+- Usually, _several_ boundaries are tested (cf. _unit_ vs. _integration_ tests)
+{{% /col %}}
+{{% col class="col-6" %}}
+- __Import__ the SUT _as is_: tests must not re-implement it
+- What is _outside_ the boundary should be _fixed_ (e.g. a frozen document collection, stubbed tools), to make runs comparable
+- A __version__ of the SUT = prompt + _pinned_ model (a _snapshot_, not an alias like `latest`) + parameters (e.g. temperature) + code
+    + record it along with each result; change _one_ thing at a time
+- Agents can also be scored on their _trajectories_ (e.g. which tools were called), not only on final outputs
+{{% /col %}}
+{{% /multicol %}}
+{{% /small %}}
+
+---
+
+{{< slide id="scorers-deterministic" >}}
+
+## Ingredient 3: scorers (pt. 1) — deterministic scorers
+
+{{< image src="./scorer-deterministic.svg" max-h="42vh" alt="A deterministic scorer is code: given an output and its expectations, it checks schema validity, exact match of normalised names, score within the expected range, e-mail format via a regular expression, and an invariant (issue date before expiry date), yielding pass/fail or the number of checks passed; relational checks compare outputs across test cases, e.g. Rossi's score must be higher than Ali's" >}}
+
+{{% small "90%" %}}
+{{% multicol %}}
+{{% col class="col-6" %}}
+- __Code__ that maps (input, output, expectation) to pass/fail, or to a number
+    + _schema validity_ (e.g. parsing the output with Pydantic)
+    + _exact match_ (names, IDs, dates), possibly after _normalisation_ (case, blanks, word order)
+    + _tolerant match_: _ranges_, numeric tolerance, set inclusion
+    + _format_: regular expressions (e-mails, codes)
+    + _invariants_: hold whatever the expected values (e.g. issue date < expiry date; quoted sentences occur in the input)
+{{% /col %}}
+{{% col class="col-6" %}}
+- __Relational__ (a.k.a. _metamorphic_) checks hold _across_ test cases, or across runs:
+    + "the strongest letter gets the highest score"; "a paraphrased letter gets the same score"; "$N$ runs agree on the name"
+    + robust to the variability of _single_ outputs
+- Fast, free, reproducible, explainable: but only for what can be _specified_ in code
+- [Structured outputs](../prompting/#/structured-output) make _most_ fields checkable with code
+- Rule of thumb: check with code __everything__ code can check
+{{% /col %}}
+{{% /multicol %}}
+{{% /small %}}
+
+---
+
+{{< slide id="scorers-statistical" >}}
+
+## Ingredient 3: scorers (pt. 2) — statistical scorers
+
+{{< image src="./scorer-statistical.svg" max-h="42vh" alt="A statistical scorer compares an output text with a reference text: word (n-gram) overlap metrics such as BLEU, ROUGE or edit distance give 0.41, embedding similarity (cosine of the angle between two meaning vectors) gives 0.89; the score is compared with a threshold to decide pass/fail; pitfall: 'the applicant has weaknesses' and 'the applicant has no weaknesses' are very similar for both metrics, yet opposite in meaning" >}}
+
+{{% small "90%" %}}
+{{% multicol %}}
+{{% col class="col-6" %}}
+- A _formula_ measuring the __similarity__ between the output and a _reference_ text, in $[0, 1]$, then compared with a _threshold_
+    + _word overlap_: [BLEU](https://aclanthology.org/P02-1040/) (precision of n-grams, born for translation), [ROUGE](https://aclanthology.org/W04-1013/) (recall of n-grams, born for summarisation), edit distance (short strings)
+    + _embedding similarity_: cosine of the [embeddings](../rag/#/embeddings) of the two texts, [BERTScore](https://arxiv.org/abs/1904.09675) (token by token)
+{{% /col %}}
+{{% col class="col-6" %}}
+- Cheap, reproducible, no LLM needed (except an _embedding_ model)
+- But:
+    + a _reference_ text is needed for each case
+    + they measure _surface_ similarity, not correctness: negations, numbers, names may flip the meaning at almost no cost
+    + they correlate poorly with human judgement on open-ended outputs (cf. [G-Eval](https://arxiv.org/abs/2303.16634)), and thresholds are arbitrary (calibrate them on human labels)
+- Useful as cheap _regression signals_ ("did the output drift?"); not used in the examples of this lecture
+{{% /col %}}
+{{% /multicol %}}
+{{% /small %}}
 
 ---
 
 {{< slide id="llm-as-a-judge" >}}
 
-## LLM-as-a-Judge
+## Ingredient 3: scorers (pt. 3) — LLM-as-a-Judge
 
+{{< image src="./scorer-llm-judge.svg" max-h="38vh" alt="LLM-as-a-Judge: a rubric (is every strength backed by a sentence of the letter? score 0-1, reasoning first), the input letter, the output, and an optional reference are given to a judge LLM (another model, low temperature), which returns a structured output with reasoning and score; the score is compared with a threshold, and the reasoning becomes the failure message; before trusting it, the judge is validated by comparing its grades with human grades on a small sample (accuracy, Cohen's kappa)" >}}
+
+{{% small "90%" %}}
+{{% multicol %}}
+{{% col class="col-6" %}}
 - Idea: use a (strong) LLM to _grade_ outputs, according to some _criteria_ (cf. [Zheng et al. (2023)](https://arxiv.org/abs/2306.05685), and the survey by [Gu et al. (2024)](https://arxiv.org/abs/2411.15594))
     + _pointwise_ (grade one output on a scale), or _pairwise_ (which of two outputs is better?), with or without a _reference_ answer
     + the judge's prompt is a _rubric_, and its answer is (ideally) a __structured output__: score + rationale
     + asking for the _rationale first_ helps (cf. [chain-of-thought](../prompting/#/letter-tone)); [G-Eval](https://arxiv.org/abs/2303.16634) goes further, by first generating _evaluation steps_ from the criteria
-
+{{% /col %}}
+{{% col class="col-6" %}}
 - Known __biases__ of judges:
     + _position_ bias (preferring the first, or the second, option in pairwise comparisons), cf. [Wang et al. (2023)](https://arxiv.org/abs/2305.17926)
     + _verbosity_ bias (preferring longer answers), and _self-preference_ (preferring outputs of the _same_ model family)
-
 - Good practices:
     + use a _different_ (and possibly stronger) model as judge, with _low_ temperature
     + prefer _narrow_, _binary_ criteria (e.g. "is every strength supported by the letter?") over vague ones (e.g. "is it good?")
     + __validate the judge__: compare its grades with _human_ grades, on a small sample, before trusting it
         * measure _agreement_: raw accuracy, plus [Cohen's κ](https://en.wikipedia.org/wiki/Cohen%27s_kappa) $= (p_o - p_e)/(1 - p_e)$, which discounts _chance_ agreement (cf. [Thakur et al., 2024](https://arxiv.org/abs/2406.12624))
     + use judges only for what _cannot_ be checked with code
+{{% /col %}}
+{{% /multicol %}}
+{{% /small %}}
+
+---
+
+{{< slide id="scorers-humans" >}}
+
+## Ingredient 3: scorers (pt. 4) — humans
+
+{{< image src="./scorer-humans.svg" max-h="38vh" alt="Human scorers: a sample of outputs and annotation guidelines (criteria, scale, examples) are given to three annotators, A, B and C, who label each output pass or fail; the majority label is taken, and agreement among annotators is measured with Fleiss' kappa, low agreement meaning an ill-defined criterion; the resulting human labels, the gold standard, are used to score what nothing else can, to validate LLM judges and calibrate thresholds, and to become expectations of the test dataset" >}}
+
+{{% small "90%" %}}
+{{% multicol %}}
+{{% col class="col-6" %}}
+- People grade a _sample_ of outputs, following written __guidelines__ (criteria, scale, examples: the same _rubric_ a judge would get)
+    + _domain experts_ (e.g. the committee), _crowd_ annotators, or _users_ (thumbs up/down, edits, acceptance rate, in production)
+    + _pointwise_ grades, or _pairwise_ preferences (e.g. [Chatbot Arena](https://arxiv.org/abs/2403.04132))
+- Several annotators per output: measure their _agreement_ ([Cohen's κ](https://en.wikipedia.org/wiki/Cohen%27s_kappa) for 2, [Fleiss' κ](https://en.wikipedia.org/wiki/Fleiss%27_kappa) for more)
+    + low agreement means the _criterion_ is ill-defined, rather than that the system is bad
+{{% /col %}}
+{{% col class="col-6" %}}
+- The most _reliable_ for subjective or domain-specific qualities, and the _reference_ for all other scorers
+- But slow, costly, and not repeatable at each commit: hence used __sparingly__, to:
+    + write the _expectations_ of the test dataset
+    + _validate_ LLM judges, and _calibrate_ thresholds
+    + _spot-check_ the system in production
+- Humans are biased too: fatigue, anchoring, and _automation bias_ (trusting whatever the AI says)
+{{% /col %}}
+{{% /multicol %}}
+{{% /small %}}
+
+---
+
+## Validating generative software: an intuitive example
+
+{{< image src="./evaluation-pipeline.svg" max-h="65vh" alt="An evaluation pipeline: a test dataset of three letters with expectations goes through the prompt template and model; outputs are checked by deterministic, relational and LLM-as-a-judge scorers, and the pass/fail report feeds back into the prompt" >}}
 
 ---
 

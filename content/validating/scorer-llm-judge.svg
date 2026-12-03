@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 640" width="1600" height="640" font-family="'Signika Negative', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#222222">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222222"/>
+    </marker>
+    <symbol id="judge" viewBox="0 0 60 60">
+      <line x1="22" y1="14" x2="22" y2="7" stroke="#8e5bb5" stroke-width="3"/>
+      <circle cx="22" cy="6" r="4" fill="#8e5bb5"/>
+      <rect x="4" y="14" width="36" height="30" rx="7" fill="#eadff3" stroke="#8e5bb5" stroke-width="3"/>
+      <circle cx="15" cy="27" r="4" fill="#8e5bb5"/>
+      <circle cx="29" cy="27" r="4" fill="#8e5bb5"/>
+      <line x1="14" y1="36" x2="30" y2="36" stroke="#8e5bb5" stroke-width="3" stroke-linecap="round"/>
+      <g transform="rotate(-40 50 40)">
+        <rect x="41" y="28" width="18" height="11" rx="2" fill="#8e5bb5"/>
+        <line x1="50" y1="39" x2="50" y2="58" stroke="#8e5bb5" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="person" viewBox="0 0 40 50">
+      <circle cx="20" cy="12" r="10" fill="#c0392b"/>
+      <path d="M2 50 V40 Q2 26 20 26 Q38 26 38 40 V50 Z" fill="#c0392b"/>
+    </symbol>
+  </defs>
+
+  <!-- judge prompt ingredients -->
+  <rect x="20" y="20" width="430" height="140" rx="10" fill="#f3edf8" stroke="#8e5bb5" stroke-width="2"/>
+  <text x="36" y="56" font-size="23" font-weight="bold">rubric (criteria)</text>
+  <g font-size="20">
+    <text x="36" y="90">is every strength backed by</text>
+    <text x="36" y="116">a sentence of the letter?</text>
+    <text x="36" y="142" fill="#555555">score 0–1, reasoning first</text>
+  </g>
+  <rect x="20" y="180" width="430" height="70" rx="10" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+  <text x="36" y="224" font-size="22"><tspan font-weight="bold">input</tspan>  (the letter)</text>
+  <rect x="20" y="270" width="430" height="70" rx="10" fill="#dcf0e0" stroke="#3a9e4f" stroke-width="2"/>
+  <text x="36" y="314" font-size="22"><tspan font-weight="bold">output</tspan>  (strengths, weaknesses, …)</text>
+  <rect x="20" y="360" width="430" height="70" rx="10" fill="#eceef1" stroke="#222222" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="36" y="404" font-size="22"><tspan font-weight="bold">reference</tspan>  (optional)</text>
+
+  <g stroke="#222222" stroke-width="2.5" fill="none">
+    <path d="M450 90 H490 M450 215 H490 M450 305 H490 M450 395 H490 M490 90 V395 M490 240 H505"/>
+  </g>
+  <line x1="505" y1="240" x2="530" y2="240" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- judge -->
+  <rect x="535" y="130" width="330" height="220" rx="16" fill="#ffffff" stroke="#8e5bb5" stroke-width="3"/>
+  <use href="#judge" xlink:href="#judge" x="655" y="145" width="90" height="90"/>
+  <g text-anchor="middle">
+    <text x="700" y="270" font-size="26" font-weight="bold">judge LLM</text>
+    <text x="700" y="302" font-size="20" fill="#555555">another model,</text>
+    <text x="700" y="328" font-size="20" fill="#555555">low temperature</text>
+  </g>
+  <line x1="865" y1="240" x2="910" y2="240" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- structured verdict -->
+  <path d="M915 140 H1250 L1270 160 V340 H915 Z" fill="#f3edf8" stroke="#8e5bb5" stroke-width="2"/>
+  <text x="1092" y="122" font-size="22" text-anchor="middle" font-weight="bold">structured output</text>
+  <g font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="19" xml:space="preserve">
+    <text x="927" y="180">{"reasoning":</text>
+    <text x="927" y="210">  "'leadership' is not</text>
+    <text x="927" y="240">   mentioned in the</text>
+    <text x="927" y="270">   letter …",</text>
+    <text x="927" y="310"> "score": 0.6}</text>
+  </g>
+  <line x1="1270" y1="240" x2="1310" y2="240" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g text-anchor="middle">
+    <text x="1450" y="225" font-size="22">score ≥ threshold?</text>
+    <text x="1450" y="260" font-size="24" font-weight="bold">pass / fail</text>
+    <text x="1450" y="292" font-size="20" fill="#555555">+ reasoning as the</text>
+    <text x="1450" y="318" font-size="20" fill="#555555">failure message</text>
+  </g>
+
+  <!-- validation of the judge -->
+  <rect x="535" y="460" width="1045" height="160" rx="14" fill="#ffffff" stroke="#6b7280" stroke-width="2" stroke-dasharray="10 7"/>
+  <text x="555" y="498" font-size="23" font-weight="bold">before trusting it: validate the judge</text>
+  <use href="#person" xlink:href="#person" x="560" y="525" width="40" height="50"/>
+  <text x="615" y="545" font-size="21">humans grade a</text>
+  <text x="615" y="571" font-size="21">small sample</text>
+  <use href="#judge" xlink:href="#judge" x="800" y="520" width="56" height="56"/>
+  <text x="866" y="545" font-size="21">judge grades</text>
+  <text x="866" y="571" font-size="21">the same sample</text>
+  <line x1="1030" y1="555" x2="1080" y2="555" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="1095" y="545" font-size="21">agreement (accuracy, Cohen's κ):</text>
+  <text x="1095" y="573" font-size="21">if low, fix the rubric or the judge</text>
+  <line x1="700" y1="350" x2="700" y2="455" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 540" width="1600" height="540" font-family="'Signika Negative', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#222222">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222222"/>
+    </marker>
+    <symbol id="person" viewBox="0 0 40 50">
+      <circle cx="20" cy="12" r="10" fill="#c0392b"/>
+      <path d="M2 50 V40 Q2 26 20 26 Q38 26 38 40 V50 Z" fill="#c0392b"/>
+    </symbol>
+    <symbol id="tick" viewBox="-15 -15 30 30">
+      <path d="M-10 0 L-3 8 L11 -9" fill="none" stroke="#3a9e4f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="cross" viewBox="-15 -15 30 30">
+      <path d="M-9 -9 L9 9 M9 -9 L-9 9" fill="none" stroke="#d64541" stroke-width="4.5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+
+  <!-- sample of outputs -->
+  <g fill="#dcf0e0" stroke="#3a9e4f" stroke-width="2">
+    <path d="M60 60 H220 L240 80 V200 H60 Z"/>
+    <path d="M45 75 H205 L225 95 V215 H45 Z"/>
+    <path d="M30 90 H190 L210 110 V230 H30 Z"/>
+  </g>
+  <text x="120" y="170" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="24" text-anchor="middle">{…}</text>
+  <text x="135" y="266" font-size="22" text-anchor="middle" font-weight="bold">a sample</text>
+  <text x="135" y="292" font-size="22" text-anchor="middle">of outputs</text>
+  <rect x="30" y="340" width="210" height="130" rx="10" fill="#fbe7cf" stroke="#e8871e" stroke-width="2"/>
+  <text x="135" y="385" font-size="22" text-anchor="middle" font-weight="bold">guidelines</text>
+  <text x="135" y="415" font-size="20" text-anchor="middle">criteria, scale,</text>
+  <text x="135" y="441" font-size="20" text-anchor="middle">examples</text>
+  <g stroke="#222222" stroke-width="2.5" fill="none">
+    <path d="M240 150 H280 M240 405 H280 M280 150 V405 M280 275 H300"/>
+  </g>
+  <line x1="300" y1="275" x2="325" y2="275" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- annotators table -->
+  <rect x="330" y="80" width="560" height="390" rx="12" fill="#ffffff" stroke="#222222" stroke-width="2.5"/>
+  <path d="M330 160 V92 Q330 80 342 80 H878 Q890 80 890 92 V160 Z" fill="#eceef1"/>
+  <g stroke="#8a8f98" stroke-width="2">
+    <line x1="330" y1="160" x2="890" y2="160"/>
+    <line x1="330" y1="237" x2="890" y2="237"/>
+    <line x1="330" y1="314" x2="890" y2="314"/>
+    <line x1="330" y1="391" x2="890" y2="391"/>
+    <line x1="450" y1="80" x2="450" y2="470"/>
+    <line x1="550" y1="80" x2="550" y2="391"/>
+    <line x1="650" y1="80" x2="650" y2="391"/>
+    <line x1="750" y1="80" x2="750" y2="391"/>
+  </g>
+  <use href="#person" xlink:href="#person" x="482" y="94" width="36" height="45"/>
+  <use href="#person" xlink:href="#person" x="582" y="94" width="36" height="45"/>
+  <use href="#person" xlink:href="#person" x="682" y="94" width="36" height="45"/>
+  <g font-size="19" text-anchor="middle" fill="#555555">
+    <text x="500" y="154">A</text>
+    <text x="600" y="154">B</text>
+    <text x="700" y="154">C</text>
+  </g>
+  <text x="820" y="130" font-size="21" font-weight="bold" text-anchor="middle">majority</text>
+  <g font-size="21" text-anchor="middle">
+    <text x="390" y="206">output 1</text>
+    <text x="390" y="283">output 2</text>
+    <text x="390" y="360">output 3</text>
+    <text x="390" y="440" fill="#555555">agreement</text>
+  </g>
+  <use href="#tick" xlink:href="#tick" x="485" y="184" width="30" height="30"/>
+  <use href="#tick" xlink:href="#tick" x="585" y="184" width="30" height="30"/>
+  <use href="#tick" xlink:href="#tick" x="685" y="184" width="30" height="30"/>
+  <use href="#tick" xlink:href="#tick" x="805" y="184" width="30" height="30"/>
+  <use href="#cross" xlink:href="#cross" x="485" y="261" width="30" height="30"/>
+  <use href="#cross" xlink:href="#cross" x="585" y="261" width="30" height="30"/>
+  <use href="#cross" xlink:href="#cross" x="685" y="261" width="30" height="30"/>
+  <use href="#cross" xlink:href="#cross" x="805" y="261" width="30" height="30"/>
+  <use href="#tick" xlink:href="#tick" x="485" y="338" width="30" height="30"/>
+  <use href="#cross" xlink:href="#cross" x="585" y="338" width="30" height="30"/>
+  <use href="#tick" xlink:href="#tick" x="685" y="338" width="30" height="30"/>
+  <use href="#tick" xlink:href="#tick" x="805" y="338" width="30" height="30"/>
+  <text x="650" y="440" font-size="21" text-anchor="middle">Fleiss' κ (more than 2 raters)</text>
+  <text x="610" y="510" font-size="21" text-anchor="middle" fill="#555555">low agreement = ill-defined criterion: refine the guidelines</text>
+
+  <!-- uses -->
+  
+  <text x="1110" y="120" font-size="24" font-weight="bold" text-anchor="middle">human labels</text>
+  <text x="1110" y="150" font-size="21" text-anchor="middle" fill="#555555">(the "gold standard")</text>
+  <g stroke="#222222" stroke-width="2.5" fill="none">
+    <path d="M890 275 H990 M990 200 V360"/>
+  </g>
+  <g stroke="#222222" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="990" y1="200" x2="1025" y2="200"/>
+    <line x1="990" y1="280" x2="1025" y2="280"/>
+    <line x1="990" y1="360" x2="1025" y2="360"/>
+  </g>
+  <g fill="#ffffff" stroke="#222222" stroke-width="2">
+    <rect x="1030" y="172" width="540" height="56" rx="10"/>
+    <rect x="1030" y="252" width="540" height="56" rx="10"/>
+    <rect x="1030" y="332" width="540" height="56" rx="10"/>
+  </g>
+  <g font-size="21">
+    <text x="1048" y="208">score what nothing else can score</text>
+    <text x="1048" y="288">validate LLM judges, calibrate thresholds</text>
+    <text x="1048" y="368">turn into expectations of the test dataset</text>
+  </g>
+</svg>

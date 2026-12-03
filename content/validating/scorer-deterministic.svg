@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 660" width="1600" height="660" font-family="'Signika Negative', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#222222">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222222"/>
+    </marker>
+    <symbol id="gear" viewBox="0 0 60 60">
+      <circle cx="30" cy="30" r="21" fill="none" stroke="#2690e7" stroke-width="9" stroke-dasharray="5.5 5.5"/>
+      <circle cx="30" cy="30" r="17" fill="#2690e7"/>
+      <circle cx="30" cy="30" r="6" fill="#ffffff"/>
+    </symbol>
+    <symbol id="tick" viewBox="-15 -15 30 30">
+      <path d="M-10 0 L-3 8 L11 -9" fill="none" stroke="#3a9e4f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="cross" viewBox="-15 -15 30 30">
+      <path d="M-9 -9 L9 9 M9 -9 L-9 9" fill="none" stroke="#d64541" stroke-width="4.5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+
+  <!-- ===== per case ===== -->
+  <text x="20" y="40" font-size="26" font-weight="bold">per test case</text>
+  <path d="M20 70 H300 L320 90 V250 H20 Z" fill="#dcf0e0" stroke="#3a9e4f" stroke-width="2"/>
+  <text x="170" y="282" font-size="22" text-anchor="middle">output</text>
+  <g font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="19" xml:space="preserve">
+    <text x="32" y="108">{"name": "Jean Dupont",</text>
+    <text x="32" y="140"> "email": "c.moreau@…",</text>
+    <text x="32" y="172"> "score": 3,</text>
+    <text x="32" y="204"> "issued": "2031-05-02",</text>
+    <text x="32" y="236"> "expires": "2021-05-02"}</text>
+  </g>
+  <rect x="20" y="310" width="300" height="110" rx="10" fill="#eceef1" stroke="#222222" stroke-width="2"/>
+  <text x="170" y="452" font-size="22" text-anchor="middle">expectations</text>
+  <g font-size="21">
+    <text x="34" y="350">name = "Jean Dupont"</text>
+    <text x="34" y="384">score ≤ 4</text>
+  </g>
+  <g stroke="#222222" stroke-width="2.5" fill="none">
+    <path d="M320 165 H360 M320 365 H360 M360 165 V365 M360 265 H385"/>
+  </g>
+  <line x1="385" y1="265" x2="400" y2="265" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="405" y="60" width="830" height="410" rx="14" fill="#ffffff" stroke="#2690e7" stroke-width="3"/>
+  <use href="#gear" xlink:href="#gear" x="420" y="72" width="48" height="48"/>
+  <text x="480" y="105" font-size="26" font-weight="bold">scorer = code</text>
+  <g font-size="20" font-weight="bold" fill="#2690e7">
+    <text x="425" y="165">schema</text>
+    <text x="425" y="227">exact match</text>
+    <text x="425" y="289">range</text>
+    <text x="425" y="351">format</text>
+    <text x="425" y="413">invariant</text>
+  </g>
+  <g font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="20">
+    <text x="580" y="165">Schema.model_validate_json(out)</text>
+    <text x="580" y="227">norm(out.name) == norm(exp.name)</text>
+    <text x="580" y="289">exp.min ≤ out.score ≤ exp.max</text>
+    <text x="580" y="351">re.fullmatch(EMAIL, out.email)</text>
+    <text x="580" y="413">out.issued &lt; out.expires</text>
+  </g>
+  <g stroke="#d7dbe0" stroke-width="1.5">
+    <line x1="420" y1="196" x2="1220" y2="196"/>
+    <line x1="420" y1="258" x2="1220" y2="258"/>
+    <line x1="420" y1="320" x2="1220" y2="320"/>
+    <line x1="420" y1="382" x2="1220" y2="382"/>
+  </g>
+  <use href="#tick" xlink:href="#tick" x="1170" y="143" width="30" height="30"/>
+  <use href="#tick" xlink:href="#tick" x="1170" y="205" width="30" height="30"/>
+  <use href="#tick" xlink:href="#tick" x="1170" y="267" width="30" height="30"/>
+  <use href="#tick" xlink:href="#tick" x="1170" y="329" width="30" height="30"/>
+  <use href="#cross" xlink:href="#cross" x="1170" y="391" width="30" height="30"/>
+
+  <line x1="1235" y1="265" x2="1290" y2="265" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g font-size="24" text-anchor="middle">
+    <text x="1430" y="240" font-weight="bold">pass / fail</text>
+    <text x="1430" y="272" fill="#555555">(or a number)</text>
+    <text x="1430" y="320" fill="#555555">4 checks out of 5</text>
+  </g>
+
+  <!-- ===== across cases ===== -->
+  <text x="20" y="530" font-size="26" font-weight="bold">across test cases (relational)</text>
+  <path d="M20 560 H200 L215 575 V640 H20 Z" fill="#dcf0e0" stroke="#3a9e4f" stroke-width="2"/>
+  <path d="M240 560 H420 L435 575 V640 H240 Z" fill="#dcf0e0" stroke="#3a9e4f" stroke-width="2"/>
+  <g font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="18">
+    <text x="30" y="592">Rossi:</text>
+    <text x="30" y="622">"score": 5</text>
+    <text x="250" y="592">Ali:</text>
+    <text x="250" y="622">"score": 3</text>
+  </g>
+  <line x1="435" y1="600" x2="490" y2="600" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="495" y="565" width="740" height="70" rx="12" fill="#ffffff" stroke="#2690e7" stroke-width="3"/>
+  <use href="#gear" xlink:href="#gear" x="508" y="578" width="44" height="44"/>
+  <text x="570" y="608" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="20">out[Rossi].score &gt; out[Ali].score</text>
+  <use href="#tick" xlink:href="#tick" x="1170" y="585" width="30" height="30"/>
+  <line x1="1235" y1="600" x2="1290" y2="600" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="1430" y="608" font-size="24" font-weight="bold" text-anchor="middle">pass / fail</text>
+</svg>
