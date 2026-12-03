@@ -14,7 +14,7 @@ outputs = ["Reveal"]
 
 ## Outline
 
-1. [The general concept](#/validation): why LLM-based software is hard to test, and what an _evaluation_ is made of: [test dataset](#/test-dataset), [system under test](#/system-under-test), scorers ([deterministic](#/scorers-deterministic), [statistical](#/scorers-statistical), [LLM-as-a-Judge](#/llm-as-a-judge), [humans](#/scorers-humans))
+1. [The general concept](#/validation): why LLM-based software is hard to test, and what an _evaluation_ is made of: [test dataset](#/test-dataset), [system under test](#/system-under-test), scorers ([deterministic](#/scorers-deterministic), [statistical](#/scorers-statistical), [LLM-as-a-Judge](#/llm-as-a-judge) and [G-Eval](#/g-eval), [humans](#/scorers-humans)), [measuring agreement](#/cohens-kappa)
 2. [How much evidence](#/evidence) is needed, and the [technological landscape](#/eval-frameworks) of evaluation frameworks
 3. Examples: testing the letter-scoring system with [DeepEval](#/test-deepeval) and [MLflow](#/evaluate-mlflow)
 4. Exercises on the running example: [complete the test suite of the letter-scoring system](#/exercise-all-fields), [testing infrastructure for ID documents extraction](#/exercise-id-tests)
@@ -168,7 +168,7 @@ outputs = ["Reveal"]
 - Idea: use a (strong) LLM to _grade_ outputs, according to some _criteria_ (cf. [Zheng et al. (2023)](https://arxiv.org/abs/2306.05685), and the survey by [Gu et al. (2024)](https://arxiv.org/abs/2411.15594))
     + _pointwise_ (grade one output on a scale), or _pairwise_ (which of two outputs is better?), with or without a _reference_ answer
     + the judge's prompt is a _rubric_, and its answer is (ideally) a __structured output__: score + rationale
-    + asking for the _rationale first_ helps (cf. [chain-of-thought](../prompting/#/letter-tone)); [G-Eval](https://arxiv.org/abs/2303.16634) goes further, by first generating _evaluation steps_ from the criteria
+    + asking for the _rationale first_ helps (cf. [chain-of-thought](../prompting/#/letter-tone)); [G-Eval](#/g-eval) goes further, by first generating _evaluation steps_ from the criteria
 {{% /col %}}
 {{% col class="col-6" %}}
 - Known __biases__ of judges:
@@ -178,8 +178,33 @@ outputs = ["Reveal"]
     + use a _different_ (and possibly stronger) model as judge, with _low_ temperature
     + prefer _narrow_, _binary_ criteria (e.g. "is every strength supported by the letter?") over vague ones (e.g. "is it good?")
     + __validate the judge__: compare its grades with _human_ grades, on a small sample, before trusting it
-        * measure _agreement_: raw accuracy, plus [Cohen's κ](https://en.wikipedia.org/wiki/Cohen%27s_kappa) $= (p_o - p_e)/(1 - p_e)$, which discounts _chance_ agreement (cf. [Thakur et al., 2024](https://arxiv.org/abs/2406.12624))
+        * measure _agreement_: raw accuracy, plus [Cohen's κ](#/cohens-kappa), which discounts _chance_ agreement (cf. [Thakur et al., 2024](https://arxiv.org/abs/2406.12624))
     + use judges only for what _cannot_ be checked with code
+{{% /col %}}
+{{% /multicol %}}
+{{% /small %}}
+
+---
+
+{{< slide id="g-eval" >}}
+
+## Ingredient 3: scorers (pt. 4) — LLM-as-a-Judge, by example: G-Eval
+
+{{< image src="./g-eval.svg" max-h="42vh" alt="G-Eval in three steps: 1) once per metric, the judge LLM turns the criteria written by the developer (the output describes the author-applicant relationship consistently with the expected one; penalise contradictions, omissions, invented facts) into numbered evaluation steps; 2) for each test case, the judge receives the evaluation steps, the actual output and the expected output, and answers with a score from 0 to 10 and a reason; 3) the probabilities of each score token (0.05 for 6, 0.20 for 7, 0.55 for 8, 0.15 for 9, 0.05 for 10) are used to compute the weighted score 7.95, normalised to 0.80, which passes the 0.7 threshold; without token probabilities, the plain score 8/10 is used" >}}
+
+{{% small "90%" %}}
+{{% multicol %}}
+{{% col class="col-6" %}}
+- [G-Eval](https://arxiv.org/abs/2303.16634) (Liu et al., 2023) is a _recipe_ for LLM judges, implemented by DeepEval's `GEval` metric (used in [Example 1](#/test-deepeval)):
+    1. you write the _criteria_, in natural language; the judge expands them into _evaluation steps_ (a chain of thought), __once__ per metric
+    2. for each test case, the judge reads the steps and the _selected_ fields of the case (`evaluation_params`), and answers with a _score_ (0–10 in DeepEval) and a _reason_
+    3. the final score is the __average__ of the possible scores, _weighted_ by the probability the judge gives to each of them, normalised to $[0, 1]$
+{{% /col %}}
+{{% col class="col-6" %}}
+- Why weighting? A single integer is coarse (many ties); the weighted average is _finer-grained_ and tells how _sure_ the judge is
+    + it needs the _log-probabilities_ of tokens (`logprobs`), which not all providers expose: otherwise the plain score is used
+- Generated steps may _vary_ across runs: for reproducibility, write them yourself (`evaluation_steps=[...]` instead of `criteria=...`)
+- The _reason_ comes for free: it is the failure message of the test
 {{% /col %}}
 {{% /multicol %}}
 {{% /small %}}
@@ -188,7 +213,7 @@ outputs = ["Reveal"]
 
 {{< slide id="scorers-humans" >}}
 
-## Ingredient 3: scorers (pt. 4) — humans
+## Ingredient 3: scorers (pt. 5) — humans
 
 {{< image src="./scorer-humans.svg" max-h="38vh" alt="Human scorers: a sample of outputs and annotation guidelines (criteria, scale, examples) are given to three annotators, A, B and C, who label each output pass or fail; the majority label is taken, and agreement among annotators is measured with Fleiss' kappa, low agreement meaning an ill-defined criterion; the resulting human labels, the gold standard, are used to score what nothing else can, to validate LLM judges and calibrate thresholds, and to become expectations of the test dataset" >}}
 
@@ -198,7 +223,7 @@ outputs = ["Reveal"]
 - People grade a _sample_ of outputs, following written __guidelines__ (criteria, scale, examples: the same _rubric_ a judge would get)
     + _domain experts_ (e.g. the committee), _crowd_ annotators, or _users_ (thumbs up/down, edits, acceptance rate, in production)
     + _pointwise_ grades, or _pairwise_ preferences (e.g. [Chatbot Arena](https://arxiv.org/abs/2403.04132))
-- Several annotators per output: measure their _agreement_ ([Cohen's κ](https://en.wikipedia.org/wiki/Cohen%27s_kappa) for 2, [Fleiss' κ](https://en.wikipedia.org/wiki/Fleiss%27_kappa) for more)
+- Several annotators per output: measure their _agreement_ ([Cohen's κ](#/cohens-kappa) for 2, [Fleiss' κ](https://en.wikipedia.org/wiki/Fleiss%27_kappa) for more)
     + low agreement means the _criterion_ is ill-defined, rather than that the system is bad
 {{% /col %}}
 {{% col class="col-6" %}}
@@ -214,9 +239,36 @@ outputs = ["Reveal"]
 
 ---
 
+{{< slide id="cohens-kappa" >}}
+
+## Measuring agreement among scorers: Cohen's κ
+
+{{< image src="./cohens-kappa.svg" max-h="36vh" alt="Cohen's kappa in three steps: 1) a contingency table of 20 outputs graded by a human and by a judge: both pass 14, both fail 2, disagreements 2 and 2, each rater passing 16 out of 20; 2) observed agreement p_o = 0.80, chance agreement p_e = 0.8 times 0.8 plus 0.2 times 0.2 = 0.68, shown as a bar where 0.68 is due to chance, 0.12 is agreement beyond chance, out of a room beyond chance of 0.32; kappa = 0.12 / 0.32, about 0.38; 3) kappa 1 means perfect agreement, 0 no better than chance, below 0 worse than chance; a judge always saying pass also has p_o = 0.80, but p_e = 0.80, hence kappa = 0; on the conventional Landis and Koch scale (slight, fair, moderate, substantial, almost perfect), our judge's 0.38 is fair" >}}
+
+{{% small "90%" %}}
+{{% multicol %}}
+{{% col class="col-6" %}}
+- Two scorers $A$ and $B$ (a judge and a human, or two humans) label the _same_ $N$ outputs, with labels $\ell \in L$ (e.g. $L = \lbrace \text{pass}, \text{fail} \rbrace$): how much do they __agree__?
+- _Observed_ agreement: $p_o = \frac{1}{N} \sum_{i=1}^{N} [a_i = b_i]$, i.e. the share of outputs with the _same_ label (diagonal of the table, over $N$)
+- _Chance_ agreement: $p_e = \sum_{\ell \in L} p_A(\ell) \cdot p_B(\ell)$, i.e. how often $A$ and $B$ would agree by labelling _independently_, each at their own rates
+    + $p_A(\ell)$ = share of outputs that $A$ labels $\ell$ (row total, over $N$); $p_B(\ell)$ likewise (column total, over $N$)
+{{% /col %}}
+{{% col class="col-6" %}}
+- [Cohen's κ](https://en.wikipedia.org/wiki/Cohen%27s_kappa) ([Cohen, 1960](https://doi.org/10.1177/001316446002000104)): $\kappa = (p_o - p_e)/(1 - p_e)$, the share of the _room beyond chance_ actually achieved
+    + $1$ = perfect, $0$ = chance, $< 0$ = systematic disagreement
+    + the bands of [Landis & Koch (1977)](https://doi.org/10.2307/2529310) are a _convention_, not a law
+- Why not just $p_o$? It is misleading when one label is much more frequent: a judge always saying "pass" agrees on every output that _should_ pass
+- Variants: [Fleiss' κ](https://en.wikipedia.org/wiki/Fleiss%27_kappa) (more than 2 scorers), _weighted_ κ (_ordinal_ scales, e.g. 1–5: near-misses count less), _correlation_ (e.g. Spearman's, for continuous scores)
+- On a small sample, κ is itself an _estimate_, with [wide uncertainty](#/evidence)
+{{% /col %}}
+{{% /multicol %}}
+{{% /small %}}
+
+---
+
 ## Validating generative software: an intuitive example
 
-{{< image src="./evaluation-pipeline.svg" max-h="65vh" alt="An evaluation pipeline: a test dataset of three letters with expectations goes through the prompt template and model; outputs are checked by deterministic, relational and LLM-as-a-judge scorers, and the pass/fail report feeds back into the prompt" >}}
+{{< image src="./evaluation-pipeline.svg" max-h="65vh" alt="An evaluation pipeline: a test dataset of three letters with expectations goes through the system under test (prompt template, model, and the LetterInfo Pydantic model defining the output schema); outputs are checked by deterministic, relational and LLM-as-a-judge scorers, and the pass/fail report feeds back into the system under test" >}}
 
 ---
 
