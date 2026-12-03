@@ -9,7 +9,6 @@ Configure via env vars: OPENAI_BASE_URL, OPENAI_API_KEY, OPENAI_MODEL (system un
 import os
 import sys
 from datetime import datetime
-from typing import Literal
 import mlflow
 from mlflow.genai import scorer
 from mlflow.genai.judges import make_judge
@@ -34,23 +33,23 @@ def names_and_email(outputs, expectations) -> bool:  # exact match
 def score_in_range(outputs, expectations) -> bool:  # tolerant match
     return expectations.get("min_score", 0) <= outputs["score"] <= expectations.get("max_score", 5)
 
-# 4. LLM-as-a-judge (MLflow reads the API key from OPENAI_API_KEY: the same as the system under test, even if typed in)
+# 4. LLM-as-a-judge (MLflow reads the API key from OPENAI_API_KEY; base_url must be the full chat-completions endpoint)
 os.environ.setdefault("OPENAI_API_KEY", api_key)
-judge_options = dict(model=f"openai:/{os.environ.get('JUDGE_MODEL', 'google/gemma-4-31b-it:free')}", base_url=base_url,
-                     feedback_value_type=Literal["yes", "no"], generate_rationale_first=True)
+judge_options = dict(model=f"openai:/{os.environ.get('JUDGE_MODEL', 'google/gemma-4-31b-it:free')}", base_url=f"{base_url.rstrip('/')}/chat/completions",
+                     feedback_value_type=bool, generate_rationale_first=True)  # bool verdicts: aggregated as pass rates
 
 relationship = make_judge(  # reference-based: the judge compares outputs with expectations
     name="relationship",
     instructions="The {{ outputs }} contain the information extracted from a recommendation letter, and the {{ expectations }} what a human expects. "
-                 "Answer 'yes' if the author's relationship_with_applicant in the outputs is consistent with the relationship_with_applicant "
-                 "in the expectations (no contradictions, no omitted key facts, no invented facts), 'no' otherwise.",
+                 "Answer true if the author's relationship_with_applicant in the outputs is consistent with the relationship_with_applicant "
+                 "in the expectations (no contradictions, no omitted key facts, no invented facts), false otherwise.",
     **judge_options,
 )
 
 groundedness = make_judge(  # reference-free: the judge compares outputs with inputs
     name="groundedness",
     instructions="The {{ inputs }} contain a recommendation letter, and the {{ outputs }} the information extracted from it. "
-                 "Answer 'yes' if every skill, strength, and weakness of the applicant in the outputs is explicitly supported by the letter, 'no' otherwise.",
+                 "Answer true if every skill, strength, and weakness of the applicant in the outputs is explicitly supported by the letter, false otherwise.",
     **judge_options,
 )
 

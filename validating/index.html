@@ -15,7 +15,7 @@
 <link href="https://cdn.jsdelivr.net/gh/DanySK/css-blur-animation/blur.css" rel="stylesheet" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous">
 <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
-<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1796299023"></script>
+<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1796301506"></script>
 
   </head>
   <body>
@@ -676,6 +676,62 @@
 </ul>
 </li>
 </ol>
+</section>
+<section data-noprocess="" data-shortcode-slide="" id="test-deepeval-output">
+<h2 id="example-1-testing-the-letter-scoring-system-with-deepeval-pt-7">Example 1: Testing the Letter Scoring System with DeepEval (pt. 7)</h2>
+<div class="container w-100 m-0 p-0">
+    <div class="row "><div class="col col-7" style="text-align: left;"><div style="font-size: 70%;">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="nohighlight" data-noescape=""><span style="display:flex;"><span>$ poetry run python -m snippets -l validating -e 1 -v
+</span></span><span style="display:flex;"><span>…/test_letter_scoring.py::test_names_and_email[Mario Rossi] PASSED              [  7%]
+</span></span><span style="display:flex;"><span>…/test_letter_scoring.py::test_names_and_email[Jean Dupont] FAILED              [ 15%]
+</span></span><span style="display:flex;"><span>…/test_letter_scoring.py::test_names_and_email[Mohammed Ali] PASSED             [ 23%]
+</span></span><span style="display:flex;"><span>…/test_letter_scoring.py::test_score_in_range[Mario Rossi] FAILED               [ 30%]
+</span></span><span style="display:flex;"><span>…/test_letter_scoring.py::test_score_in_range[Jean Dupont] FAILED               [ 38%]
+</span></span><span style="display:flex;"><span>…/test_letter_scoring.py::test_score_in_range[Mohammed Ali] FAILED              [ 46%]
+</span></span><span style="display:flex;"><span>…/test_letter_scoring.py::test_best_letter_is_mario_rossi FAILED                [ 53%]
+</span></span><span style="display:flex;"><span>…/test_letter_scoring.py::test_relationship[Mario Rossi] PASSED                 [ 61%]
+</span></span><span style="display:flex;"><span>…/test_letter_scoring.py::test_relationship[Jean Dupont] FAILED                 [ 69%]
+</span></span><span style="display:flex;"><span>…/test_letter_scoring.py::test_relationship[Mohammed Ali] FAILED                [ 76%]
+</span></span><span style="display:flex;"><span>…/test_letter_scoring.py::test_skills_strengths_weaknesses[Mario Rossi] FAILED  [ 84%]
+</span></span><span style="display:flex;"><span>…
+</span></span><span style="display:flex;"><span>__________________ test_score_in_range[Mohammed Ali] __________________
+</span></span><span style="display:flex;"><span>E   AssertionError: assert 35 &lt;= 3
+</span></span><span style="display:flex;"><span>E    +  where 35 = LetterInfo(applicant=ApplicantInfo(name='Mohammed Ali', …), …).score
+</span></span><span style="display:flex;"><span>__________________ test_best_letter_is_mario_rossi ____________________
+</span></span><span style="display:flex;"><span>E   AssertionError: assert 85 == 3300
+</span></span><span style="display:flex;"><span>E    +  where 3300 = max(dict_values([85, 3300, 35]))
+</span></span><span style="display:flex;"><span>__________________ test_relationship[Jean Dupont] _____________________
+</span></span><span style="display:flex;"><span>E   AssertionError: Metrics: Relationship [GEval] (score: 0.5, threshold: 0.7, …
+</span></span><span style="display:flex;"><span>E     reason: … it omits key facts present in the Expected Output: the Master's
+</span></span><span style="display:flex;"><span>E     level of the course and the specific course title (Apprentissage
+</span></span><span style="display:flex;"><span>E     automatique), as well as the temporal sequencing ('then') …)
+</span></span><span style="display:flex;"><span>…
+</span></span><span style="display:flex;"><span>=========== 10 failed, 3 passed, 6 warnings in 1085.58s (0:18:05) ===========
+</span></span></code></pre></div>
+</div>
+</div>
+<div class="col " style="text-align: left;"><div style="font-size: 85%;">
+<ul>
+<li>An <em>excerpt</em> of a real run (December 2026): system under test <code>nvidia/nemotron-3-ultra-550b-a55b:free</code>, judge <code>baidu/ernie-5.5-flash-preview:free</code></li>
+<li>One line per test <em>and</em> per case (thanks to <code>ids=</code>), then one section per failure:
+<ul>
+<li>plain <code>assert</code>s: <code>pytest</code> shows the <em>values</em> on both sides</li>
+<li>judges: <em>score</em>, <em>threshold</em>, and the judge’s <em>reason</em></li>
+</ul>
+</li>
+<li>What this run tells us:
+<ul>
+<li>scores <strong>85</strong>, <strong>3300</strong>, <strong>35</strong>: the model ignored the 0–5 scale, and <code>LetterInfo</code> does not <em>bound</em> <code>score</code> (e.g. <code>Field(ge=0, le=5)</code> would make Pydantic <em>reject</em> them)</li>
+<li><code>test_names_and_email[Jean Dupont]</code> failed as the model hit its <em>output length</em> limit (<code>LengthFinishReasonError</code>)</li>
+<li>the <code>test_skills_strengths_weaknesses</code> failures were <em>rate limits</em> of the free judge (HTTP 429): <em>infrastructure</em> errors look like failures too, read the reason <strong>before</strong> changing the prompt</li>
+</ul>
+</li>
+<li>18 minutes for 13 tests: free models are <em>slow</em>, hence the cache, and few test cases</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 
 </section>
 </section>
@@ -690,7 +746,6 @@
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="nohighlight" data-noescape=""><span style="display:flex;"><span><span style="color:#204a87;font-weight:bold">import</span> <span style="color:#000">os</span>
 </span></span><span style="display:flex;"><span><span style="color:#204a87;font-weight:bold">import</span> <span style="color:#000">sys</span>
 </span></span><span style="display:flex;"><span><span style="color:#204a87;font-weight:bold">from</span> <span style="color:#000">datetime</span> <span style="color:#204a87;font-weight:bold">import</span> <span style="color:#000">datetime</span>
-</span></span><span style="display:flex;"><span><span style="color:#204a87;font-weight:bold">from</span> <span style="color:#000">typing</span> <span style="color:#204a87;font-weight:bold">import</span> <span style="color:#000">Literal</span>
 </span></span><span style="display:flex;"><span><span style="color:#204a87;font-weight:bold">import</span> <span style="color:#000">mlflow</span>
 </span></span><span style="display:flex;"><span><span style="color:#204a87;font-weight:bold">from</span> <span style="color:#000">mlflow.genai</span> <span style="color:#204a87;font-weight:bold">import</span> <span style="color:#000">scorer</span>
 </span></span><span style="display:flex;"><span><span style="color:#204a87;font-weight:bold">from</span> <span style="color:#000">mlflow.genai.judges</span> <span style="color:#204a87;font-weight:bold">import</span> <span style="color:#000">make_judge</span>
@@ -731,28 +786,28 @@
 <li>
 <p>Judges are created via <code>make_judge</code>, with <em>template variables</em> in the instructions, and a <em>structured</em> feedback type:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="nohighlight" data-noescape=""><span style="display:flex;"><span><span style="color:#000">os</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">environ</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">setdefault</span><span style="color:#000;font-weight:bold">(</span><span style="color:#4e9a06">"OPENAI_API_KEY"</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">api_key</span><span style="color:#000;font-weight:bold">)</span>
-</span></span><span style="display:flex;"><span><span style="color:#000">judge_options</span> <span style="color:#ce5c00;font-weight:bold">=</span> <span style="color:#204a87">dict</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000">model</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#4e9a06">f</span><span style="color:#4e9a06">"openai:/</span><span style="color:#4e9a06">{</span><span style="color:#000">os</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">environ</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">get</span><span style="color:#000;font-weight:bold">(</span><span style="color:#4e9a06">'JUDGE_MODEL'</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#4e9a06">'google/gemma-4-31b-it:free'</span><span style="color:#000;font-weight:bold">)</span><span style="color:#4e9a06">}</span><span style="color:#4e9a06">"</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">base_url</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#000">base_url</span><span style="color:#000;font-weight:bold">,</span>
-</span></span><span style="display:flex;"><span>                     <span style="color:#000">feedback_value_type</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#000">Literal</span><span style="color:#000;font-weight:bold">[</span><span style="color:#4e9a06">"yes"</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#4e9a06">"no"</span><span style="color:#000;font-weight:bold">],</span> <span style="color:#000">generate_rationale_first</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#204a87;font-weight:bold">True</span><span style="color:#000;font-weight:bold">)</span>
+</span></span><span style="display:flex;"><span><span style="color:#000">judge_options</span> <span style="color:#ce5c00;font-weight:bold">=</span> <span style="color:#204a87">dict</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000">model</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#4e9a06">f</span><span style="color:#4e9a06">"openai:/</span><span style="color:#4e9a06">{</span><span style="color:#000">os</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">environ</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">get</span><span style="color:#000;font-weight:bold">(</span><span style="color:#4e9a06">'JUDGE_MODEL'</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#4e9a06">'google/gemma-4-31b-it:free'</span><span style="color:#000;font-weight:bold">)</span><span style="color:#4e9a06">}</span><span style="color:#4e9a06">"</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">base_url</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#4e9a06">f</span><span style="color:#4e9a06">"</span><span style="color:#4e9a06">{</span><span style="color:#000">base_url</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">rstrip</span><span style="color:#000;font-weight:bold">(</span><span style="color:#4e9a06">'/'</span><span style="color:#000;font-weight:bold">)</span><span style="color:#4e9a06">}</span><span style="color:#4e9a06">/chat/completions"</span><span style="color:#000;font-weight:bold">,</span>
+</span></span><span style="display:flex;"><span>                     <span style="color:#000">feedback_value_type</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#204a87">bool</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">generate_rationale_first</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#204a87;font-weight:bold">True</span><span style="color:#000;font-weight:bold">)</span>  <span style="color:#8f5902;font-style:italic"># bool verdicts: aggregated as pass rates</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#000">relationship</span> <span style="color:#ce5c00;font-weight:bold">=</span> <span style="color:#000">make_judge</span><span style="color:#000;font-weight:bold">(</span>  <span style="color:#8f5902;font-style:italic"># reference-based: the judge compares outputs with expectations</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#000">name</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#4e9a06">"relationship"</span><span style="color:#000;font-weight:bold">,</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#000">instructions</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#4e9a06">"The {{ outputs }} contain the information extracted from a recommendation letter, and the {{ expectations }} what a human expects. "</span>
-</span></span><span style="display:flex;"><span>                 <span style="color:#4e9a06">"Answer 'yes' if the author's relationship_with_applicant in the outputs is consistent with the relationship_with_applicant "</span>
-</span></span><span style="display:flex;"><span>                 <span style="color:#4e9a06">"in the expectations (no contradictions, no omitted key facts, no invented facts), 'no' otherwise."</span><span style="color:#000;font-weight:bold">,</span>
+</span></span><span style="display:flex;"><span>                 <span style="color:#4e9a06">"Answer true if the author's relationship_with_applicant in the outputs is consistent with the relationship_with_applicant "</span>
+</span></span><span style="display:flex;"><span>                 <span style="color:#4e9a06">"in the expectations (no contradictions, no omitted key facts, no invented facts), false otherwise."</span><span style="color:#000;font-weight:bold">,</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#ce5c00;font-weight:bold">**</span><span style="color:#000">judge_options</span><span style="color:#000;font-weight:bold">,</span>
 </span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">)</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#000">groundedness</span> <span style="color:#ce5c00;font-weight:bold">=</span> <span style="color:#000">make_judge</span><span style="color:#000;font-weight:bold">(</span>  <span style="color:#8f5902;font-style:italic"># reference-free: the judge compares outputs with inputs</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#000">name</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#4e9a06">"groundedness"</span><span style="color:#000;font-weight:bold">,</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#000">instructions</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#4e9a06">"The {{ inputs }} contain a recommendation letter, and the {{ outputs }} the information extracted from it. "</span>
-</span></span><span style="display:flex;"><span>                 <span style="color:#4e9a06">"Answer 'yes' if every skill, strength, and weakness of the applicant in the outputs is explicitly supported by the letter, 'no' otherwise."</span><span style="color:#000;font-weight:bold">,</span>
+</span></span><span style="display:flex;"><span>                 <span style="color:#4e9a06">"Answer true if every skill, strength, and weakness of the applicant in the outputs is explicitly supported by the letter, false otherwise."</span><span style="color:#000;font-weight:bold">,</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#ce5c00;font-weight:bold">**</span><span style="color:#000">judge_options</span><span style="color:#000;font-weight:bold">,</span>
 </span></span><span style="display:flex;"><span><span style="color:#000;font-weight:bold">)</span>
 </span></span></code></pre></div><ul>
 <li><code>{{ expectations }}</code> makes the judge <em>reference-based</em> (<code>relationship</code>), <code>{{ inputs }}</code> makes it <em>reference-free</em> (<code>groundedness</code>)</li>
 <li><code>generate_rationale_first=True</code>: rationale <em>before</em> verdict (cf. <a href="../prompting/#/letter-tone">chain-of-thought</a>)</li>
-<li><code>model</code> is a URI (<code>&lt;provider&gt;:/&lt;model&gt;</code>); <code>base_url</code> redirects it to any OpenAI-compatible API (the key, read from <code>OPENAI_API_KEY</code>, is the same as the system under test’s)</li>
-<li><code>feedback_value_type</code>: the type of the verdict, here a <code>Literal</code> (cf. <a href="../prompting/#/structured-output">structured outputs</a>) admitting only <code>"yes"</code> or <code>"no"</code></li>
+<li><code>model</code> is a URI (<code>&lt;provider&gt;:/&lt;model&gt;</code>); <code>base_url</code> redirects it to any OpenAI-compatible API, and must be the <em>full</em> endpoint (<code>.../chat/completions</code>); the key, read from <code>OPENAI_API_KEY</code>, is the same as the system under test’s</li>
+<li><code>feedback_value_type</code>: the type of the verdict (cf. <a href="../prompting/#/structured-output">structured outputs</a>), here a <code>bool</code>, so that verdicts are aggregated into pass rates</li>
 </ul>
 </li>
 </ol>
@@ -773,7 +828,7 @@
 <li><code>mlflow.set_experiment(name)</code>: selects (or creates) the <em>experiment</em>, i.e. the group of runs to be compared</li>
 <li><code>mlflow.start_run(run_name=...)</code>: a context manager opening a <em>run</em>, i.e. one execution whose parameters, traces, and results are logged</li>
 <li><code>mlflow.genai.evaluate(...)</code>: calls <code>predict_fn</code> on each entry’s <code>inputs</code>, then applies every scorer, and logs everything in the run</li>
-<li><code>results.metrics</code> reports, for each scorer, the <em>fraction</em> of test cases passing it (judges’ <code>"yes"</code> count as 1)</li>
+<li><code>results.metrics</code> reports, for each scorer, the <em>fraction</em> of test cases passing it (judges’ <code>True</code> count as 1)</li>
 <li>if some scorer does not pass on <em>every</em> test case, the script fails (non-zero exit code), just like a failing test suite</li>
 </ul>
 </li>
@@ -808,9 +863,32 @@
 <p>Let’s run it (full code <a href="../lab-snippets/snippets/lecture_validating/example1bis/evaluate_mlflow.py">here</a>), from the project’s root directory:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="nohighlight" data-noescape=""><span style="display:flex;"><span>poetry run python -m snippets -l validating -e 1bis   <span style="color:#8f5902;font-style:italic"># prints metrics, e.g. {'score_in_range/mean': 0.67, ...}, then: Failed scorers: [...]</span>
 </span></span><span style="display:flex;"><span>poetry run mlflow ui                                  <span style="color:#8f5902;font-style:italic"># then open http://localhost:5000, to browse runs, traces, and judges' rationales</span>
-</span></span></code></pre></div> <img src="./todo-mlflow-ui.png" alt="TODO picture: screenshot of the MLflow UI, 'letter-scoring' experiment, 'Evaluations' tab of a run: a table with one row per letter (Mario Rossi, Jean Dupont, Mohammed Ali), columns for the inputs (truncated letter text), the outputs (truncated JSON), and one column per scorer (names_and_email, score_in_range, relationship, groundedness) with pass/fail or yes/no badges; the groundedness cell of one row is expanded, showing the judge's rationale." style="max-width: calc(95 * 19.2px); max-height: calc(25 * 10.8px); object-fit: contain;">
-</li>
+</span></span></code></pre></div></li>
 </ol>
+</div>
+</section>
+<section data-noprocess="" data-shortcode-slide="" id="evaluate-mlflow-ui">
+<h2 id="example-1-bis-evaluating-the-letter-scoring-system-with-mlflow-pt-5">Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 5)</h2>
+<div class="container w-100 m-0 p-0">
+    <div class="row "><div class="col col-8" style="text-align: left;"><img src="./mlflow-ui.png" alt="Screenshot of the MLflow UI (version 3.17): the trace of Mohammed Ali's letter in a run of the 'letter-scoring' experiment. In the middle, the inputs (system prompt, and the letter to score) and outputs (the extracted JSON) of the call to nvidia/nemotron-3-ultra-550b-a55b:free. On the right, the Assessments panel: feedback from the four scorers (relationship: True; groundedness: False; score_in_range: False; names_and_email: True), with the groundedness judge (baidu/ernie-5.5-flash-preview) expanded to show its rationale, explaining that some weaknesses describe the recommender's limited involvement rather than the applicant; below, the expectations of the test case (applicant_name, author_email, ...)." style="max-width: calc(95 * 19.2px); max-height: calc(66 * 10.8px); object-fit: contain;">
+</div>
+<div class="col " style="text-align: left;"><div style="font-size: 85%;">
+<ul>
+<li><code>poetry run mlflow ui</code>, then: <em>experiment</em> <code>letter-scoring</code> → <em>Evaluation runs</em> → a run → <em>Traces</em> → a test case</li>
+<li>Each trace shows:
+<ul>
+<li>what the system under test <em>received</em> and <em>returned</em> (prompt, model, response)</li>
+<li>the <em>feedback</em> of each scorer: code ones (<code>&lt;&gt;</code>) and judges (✧), with the judge’s <em>rationale</em></li>
+<li>the <em>expectations</em> of the test case</li>
+</ul>
+</li>
+<li>Here, the judge flags weaknesses which are about the <em>recommender</em> (e.g. “no direct supervision”), not about the applicant</li>
+<li><code>score_in_range</code> fails as the model scored the letter <strong>35</strong> (out of 5!)</li>
+<li>Runs can be <em>compared</em> (“compare to”), e.g. before and after a prompt change</li>
+</ul>
+</div>
+</div>
+</div>
 </div>
 </section><section>
 <h2 id="deepeval-vs-mlflow-analogies-and-differences">DeepEval vs. MLflow: analogies and differences</h2>
