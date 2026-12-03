@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 660" width="1600" height="660" font-family="'Signika Negative', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#222222">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222222"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a2a2"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a9e4f"/>
+    </marker>
+    <symbol id="tick" viewBox="-15 -15 30 30">
+      <path d="M-10 0 L-3 8 L11 -9" fill="none" stroke="#3a9e4f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+
+  <!-- texts -->
+  <rect x="20" y="60" width="440" height="140" rx="10" fill="#dcf0e0" stroke="#3a9e4f" stroke-width="2"/>
+  <text x="30" y="45" font-size="24" font-weight="bold">output</text>
+  <g font-size="22">
+    <text x="36" y="105"><tspan font-weight="bold" fill="#0f7a7a">taught the applicant</tspan> ML,</text>
+    <text x="36" y="140">then <tspan font-weight="bold" fill="#0f7a7a">supervised</tspan> the</text>
+    <text x="36" y="175"><tspan font-weight="bold" fill="#0f7a7a">thesis</tspan></text>
+  </g>
+  <rect x="20" y="270" width="440" height="140" rx="10" fill="#eceef1" stroke="#222222" stroke-width="2"/>
+  <text x="30" y="255" font-size="24" font-weight="bold">reference (expected text)</text>
+  <g font-size="22">
+    <text x="36" y="315"><tspan font-weight="bold" fill="#0f7a7a">taught the applicant</tspan> a Master's</text>
+    <text x="36" y="350">course, then <tspan font-weight="bold" fill="#0f7a7a">supervised</tspan> their</text>
+    <text x="36" y="385">Master's <tspan font-weight="bold" fill="#0f7a7a">thesis</tspan></text>
+  </g>
+  <g stroke="#222222" stroke-width="2.5" fill="none">
+    <path d="M460 130 H500 M460 340 H500 M500 130 V340 M500 235 H520 M520 120 V350"/>
+  </g>
+  <g stroke="#222222" stroke-width="2.5" marker-end="url(#arr)">
+    <line x1="520" y1="120" x2="560" y2="120"/>
+    <line x1="520" y1="350" x2="560" y2="350"/>
+  </g>
+
+  <!-- n-gram overlap -->
+  <rect x="565" y="40" width="520" height="160" rx="14" fill="#ffffff" stroke="#16a2a2" stroke-width="3"/>
+  <text x="585" y="80" font-size="25" font-weight="bold">word (n-gram) overlap</text>
+  <text x="585" y="112" font-size="21" fill="#555555">BLEU, ROUGE, edit distance, …</text>
+  <text x="585" y="150" font-size="21">shared words and phrases,</text>
+  <text x="585" y="178" font-size="21">over all words</text>
+  <rect x="955" y="95" width="110" height="56" rx="10" fill="#d4f1f1"/>
+  <text x="1010" y="133" font-size="28" font-weight="bold" text-anchor="middle">0.41</text>
+
+  <!-- embedding similarity -->
+  <rect x="565" y="240" width="520" height="220" rx="14" fill="#ffffff" stroke="#16a2a2" stroke-width="3"/>
+  <text x="585" y="280" font-size="25" font-weight="bold">embedding similarity</text>
+  <text x="585" y="312" font-size="21" fill="#555555">cosine, BERTScore, …</text>
+  <g stroke="#8a8f98" stroke-width="2">
+    <line x1="610" y1="440" x2="810" y2="440"/>
+    <line x1="610" y1="440" x2="610" y2="330"/>
+  </g>
+  <line x1="610" y1="440" x2="790" y2="370" stroke="#16a2a2" stroke-width="3.5" marker-end="url(#arrT)"/>
+  <line x1="610" y1="440" x2="760" y2="340" stroke="#3a9e4f" stroke-width="3.5" marker-end="url(#arrG)"/>
+  <path d="M690 409 A85 85 0 0 0 681 393" fill="none" stroke="#222222" stroke-width="2"/>
+  <text x="700" y="400" font-size="20">θ</text>
+  <text x="830" y="380" font-size="21">two vectors</text>
+  <text x="830" y="406" font-size="21">of meaning:</text>
+  <text x="830" y="432" font-size="21">score = cos θ</text>
+  <rect x="955" y="305" width="110" height="56" rx="10" fill="#d4f1f1"/>
+  <text x="1010" y="343" font-size="28" font-weight="bold" text-anchor="middle">0.89</text>
+
+  <!-- threshold -->
+  <g stroke="#222222" stroke-width="2.5" fill="none">
+    <path d="M1085 120 H1120 M1085 350 H1120 M1120 120 V350 M1120 235 H1140"/>
+  </g>
+  <line x1="1140" y1="235" x2="1160" y2="235" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M1265 165 L1365 235 L1265 305 L1165 235 Z" fill="#ffffff" stroke="#222222" stroke-width="2.5"/>
+  <text x="1265" y="230" font-size="22" text-anchor="middle">score ≥</text>
+  <text x="1265" y="258" font-size="22" text-anchor="middle">threshold?</text>
+  <line x1="1365" y1="235" x2="1420" y2="235" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="1505" y="243" font-size="24" font-weight="bold" text-anchor="middle">pass / fail</text>
+
+  <!-- pitfall -->
+  <rect x="20" y="510" width="1560" height="130" rx="12" fill="#fdecea" stroke="#d64541" stroke-width="2"/>
+  <text x="40" y="550" font-size="23" font-weight="bold" fill="#b03a2e">pitfall: similar words ≠ same meaning</text>
+  <g font-size="22">
+    <text x="40" y="590">"the applicant <tspan font-weight="bold">has</tspan> weaknesses"  vs.  "the applicant <tspan font-weight="bold">has no</tspan> weaknesses"</text>
+    <text x="40" y="622" fill="#555555">high overlap, high embedding similarity, opposite meaning (and vice versa: same meaning, different words, low overlap)</text>
+  </g>
+</svg>

@@ -87,15 +87,20 @@
 
   <!-- ===== 2. system under test ===== -->
   <line x1="400" y1="335" x2="440" y2="335" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
-  <rect x="445" y="200" width="200" height="270" rx="14" fill="#eceef1" stroke="#222222" stroke-width="2.5"/>
-  <rect x="465" y="220" width="160" height="96" rx="10" fill="#d6e8fb" stroke="#2690e7" stroke-width="2"/>
+  <rect x="445" y="150" width="200" height="370" rx="14" fill="#eceef1" stroke="#222222" stroke-width="2.5"/>
+  <rect x="465" y="166" width="160" height="84" rx="10" fill="#d6e8fb" stroke="#2690e7" stroke-width="2"/>
+  <rect x="465" y="282" width="160" height="72" rx="10" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+  <rect x="465" y="386" width="160" height="118" rx="10" fill="#dcf0e0" stroke="#3a9e4f" stroke-width="2"/>
   <g font-size="24" text-anchor="middle">
-    <text x="545" y="260">prompt</text>
-    <text x="545" y="290">template</text>
-    <text x="545" y="345" font-weight="bold">+</text>
+    <text x="545" y="202">prompt</text>
+    <text x="545" y="232">template</text>
+    <text x="545" y="274" font-weight="bold">+</text>
+    <text x="545" y="327" font-weight="bold">model</text>
+    <text x="545" y="378" font-weight="bold">+</text>
+    <text x="545" y="420">Pydantic</text>
+    <text x="545" y="448">model</text>
+    <text x="545" y="486" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="19">LetterInfo</text>
   </g>
-  <rect x="465" y="358" width="160" height="92" rx="10" fill="#ffffff" stroke="#222222" stroke-width="2"/>
-  <text x="545" y="413" font-size="24" font-weight="bold" text-anchor="middle">model</text>
 
   <!-- arrows to outputs -->
   <g stroke="#222222" stroke-width="2.5" fill="none" marker-end="url(#arr)">
@@ -202,6 +207,6 @@
   </g>
 
   <!-- feedback loop -->
-  <path d="M1470 500 V700 H545 V476" fill="none" stroke="#222222" stroke-width="2.5" stroke-dasharray="10 7" marker-end="url(#arr)"/>
-  <text x="1000" y="738" font-size="26" text-anchor="middle">change prompt or model, then re-run</text>
+  <path d="M1470 500 V700 H545 V526" fill="none" stroke="#222222" stroke-width="2.5" stroke-dasharray="10 7" marker-end="url(#arr)"/>
+  <text x="1000" y="738" font-size="26" text-anchor="middle">change prompt, model, or schema, then re-run</text>
 </svg>

@@ -15,7 +15,7 @@
 <link href="https://cdn.jsdelivr.net/gh/DanySK/css-blur-animation/blur.css" rel="stylesheet" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous">
 <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
-<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1796118285"></script>
+<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1796299023"></script>
 
   </head>
   <body>
@@ -31,14 +31,14 @@
 <h3 id="hahahugoshortcode1s2hbhb"><a href="mailto:giovanni.ciatto@unibo.it">Giovanni Ciatto</a></h3>
 <br>
 <br>
-<p>Compiled on: 2026-12-01
+<p>Compiled on: 2026-12-03
  — <a href="?print-pdf&amp;pdfSeparateFragments=false"><i class="fa fa-print" aria-hidden="true"></i> printable version</a></p>
 <p><a href="../#/toc"><i class="fa fa-undo" aria-hidden="true"></i> back to ToC</a></p>
 </section><section>
 <h2 id="outline">Outline</h2>
 <ol>
-<li><a href="#/validation">The general concept</a>: why LLM-based software is hard to test, and what an <em>evaluation</em> is made of</li>
-<li><a href="#/llm-as-a-judge">LLM-as-a-Judge</a>, and the <a href="#/eval-frameworks">technological landscape</a> of evaluation frameworks</li>
+<li><a href="#/validation">The general concept</a>: why LLM-based software is hard to test, and what an <em>evaluation</em> is made of: <a href="#/test-dataset">test dataset</a>, <a href="#/system-under-test">system under test</a>, scorers (<a href="#/scorers-deterministic">deterministic</a>, <a href="#/scorers-statistical">statistical</a>, <a href="#/llm-as-a-judge">LLM-as-a-Judge</a> and <a href="#/g-eval">G-Eval</a>, <a href="#/scorers-humans">humans</a>), <a href="#/cohens-kappa">measuring agreement</a></li>
+<li><a href="#/evidence">How much evidence</a> is needed, and the <a href="#/eval-frameworks">technological landscape</a> of evaluation frameworks</li>
 <li>Examples: testing the letter-scoring system with <a href="#/test-deepeval">DeepEval</a> and <a href="#/evaluate-mlflow">MLflow</a></li>
 <li>Exercises on the running example: <a href="#/exercise-all-fields">complete the test suite of the letter-scoring system</a>, <a href="#/exercise-id-tests">testing infrastructure for ID documents extraction</a></li>
 </ol>
@@ -69,63 +69,279 @@
 <li>
 <p>Ingredients of an evaluation:</p>
 <ol>
-<li>a <strong>test dataset</strong>: <em>known</em> inputs, each with the <em>expected</em> results (a.k.a. <em>expectations</em>), designed by <em>humans</em> <strong>before</strong> testing</li>
-<li>the <strong>system under test</strong> (prompt + model + code)</li>
-<li><strong>scorers</strong> (a.k.a. <em>metrics</em>), mapping each (input, output, expectation) to a <em>score</em> or a <em>pass/fail</em>:
+<li>a <a href="#/test-dataset"><strong>test dataset</strong></a>: <em>known</em> inputs, each with the <em>expected</em> results (a.k.a. <em>expectations</em>), designed by <em>humans</em> <strong>before</strong> testing</li>
+<li>the <a href="#/system-under-test"><strong>system under test</strong></a>: prompt + model + code, within <em>chosen</em> boundaries</li>
+<li><strong>scorers</strong> (a.k.a. <em>metrics</em>), mapping each (input, output, expectation) to a <em>score</em> or a <em>pass/fail</em>, by means of:
 <ul>
-<li><strong>deterministic</strong> scorers: schema validity, exact match, ranges, regular expressions, invariants and <em>relations</em> among outputs</li>
-<li><strong>statistical</strong> scorers: similarity to a reference (e.g. <a href="https://aclanthology.org/P02-1040/">BLEU</a>, <a href="https://aclanthology.org/W04-1013/">ROUGE</a>, embedding similarity)
-<ul>
-<li>they need a <em>reference</em> text, and correlate poorly with human judgement on open-ended outputs (cf. <a href="https://arxiv.org/abs/2303.16634">G-Eval</a>): not used here</li>
-</ul>
-</li>
-<li><strong>LLM-as-a-Judge</strong>: another LLM grades the output, according to a natural language <em>rubric</em></li>
-<li><strong>humans</strong>: the most reliable, and the most expensive</li>
+<li><a href="#/scorers-deterministic"><strong>deterministic</strong></a> code</li>
+<li><a href="#/scorers-statistical"><strong>statistical</strong></a> similarity to a reference text</li>
+<li><a href="#/llm-as-a-judge"><strong>LLM-as-a-Judge</strong></a>: another LLM grades the output, according to a natural language <em>rubric</em></li>
+<li><a href="#/scorers-humans"><strong>humans</strong></a></li>
 </ul>
 </li>
 <li>an <strong>aggregation</strong> (e.g. pass rate, mean score), to be compared across <em>versions</em> of the system (<em>regression testing</em>)</li>
 </ol>
 </li>
-<li>
-<p>Structured outputs make evaluation <em>much</em> easier: most fields can be checked with <em>code</em></p>
+</ul>
+</section>
+<section data-noprocess="" data-shortcode-slide="" id="test-dataset">
+<h2 id="ingredient-1-the-test-dataset-and-the-expected-results">Ingredient 1: the test dataset, and the expected results</h2>
+<img src="./test-dataset.svg" alt="A test dataset as a table, written by domain experts before testing: one row per test case (typical, edge case, adversarial, regression), with an input letter and its expected results; each expectation is tagged with the kind of check it is meant for (exact, range, reference text, property); the table is saved as a YAML data file, versioned with the code" style="max-width: calc(95 * 19.2px); max-height: calc(42 * 10.8px); object-fit: contain;">
+<div style="font-size: 90%;">
+<div class="container w-100 m-0 p-0">
+    <div class="row "><div class="col col-6" style="text-align: left;"><ul>
+<li>Written by <em>humans</em> who know the domain, <strong>before</strong> looking at the outputs (otherwise, one ends up <em>accepting</em> whatever the system does)</li>
+<li><strong>Cover</strong> the input space, not just the happy path:
+<ul>
+<li><em>typical</em> cases, <em>edge</em> cases (shallow, ambiguous, incomplete inputs)</li>
+<li><em>adversarial</em> cases (e.g. <a href="../agents/#/security">prompt injections</a> hidden in the input)</li>
+<li><em>regressions</em>: every bug found becomes a new test case</li>
+</ul>
 </li>
 </ul>
-</section><section>
-<h2 id="validating-generative-software-an-intuitive-example">Validating generative software: an intuitive example</h2>
-<img src="./evaluation-pipeline.svg" alt="An evaluation pipeline: a test dataset of three letters with expectations goes through the prompt template and model; outputs are checked by deterministic, relational and LLM-as-a-judge scorers, and the pass/fail report feeds back into the prompt" style="max-width: calc(95 * 19.2px); max-height: calc(65 * 10.8px); object-fit: contain;">
+</div>
+<div class="col col-6" style="text-align: left;"><ul>
+<li>Each expectation is meant for a <em>kind</em> of check: <strong>exact</strong> values, <strong>ranges</strong>, <strong>reference</strong> texts, or just <strong>properties</strong> (no expected value)</li>
+<li>Kept as a <em>data file</em> (YAML, JSON, CSV), <em>versioned</em> with the code</li>
+<li>Keep test cases <strong>out of the prompt</strong> (e.g. as few-shot examples): the system would just <em>memorise</em> them</li>
+<li>Start small (tens of cases), then grow: but small datasets give <a href="#/evidence">weak evidence</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section data-noprocess="" data-shortcode-slide="" id="system-under-test">
+<h2 id="ingredient-2-the-system-under-test-and-its-boundaries">Ingredient 2: the system under test, and its boundaries</h2>
+<img src="./system-under-test.svg" alt="Three nested, dashed boundaries around an LLM-based pipeline (test input, pre-processing, prompt template plus model, post-processing, output): the innermost is a single LLM call, the middle one the component including pre- and post-processing code, the outer one the end-to-end application including retrieval, tool calls, other agents, UI and databases; smaller boundaries are fast, cheap and make failures easy to locate, larger ones are realistic but slow and costly" style="max-width: calc(95 * 19.2px); max-height: calc(36 * 10.8px); object-fit: contain;">
+<div style="font-size: 90%;">
+<div class="container w-100 m-0 p-0">
+    <div class="row "><div class="col col-6" style="text-align: left;"><ul>
+<li>The <em>system under test</em> (SUT) is whatever turns a test <em>input</em> into an <em>output</em> to be scored: choosing its <strong>boundary</strong> is choosing <em>what</em> is tested
+<ul>
+<li><em>single LLM call</em>: is the prompt good, for this model?</li>
+<li><em>component</em>: does the code around the call do its job?</li>
+<li><em>end-to-end</em>: does the whole application work? (cf. evaluating <a href="../rag/">RAG</a> and <a href="../agents/">agents</a>)</li>
+</ul>
+</li>
+<li>Usually, <em>several</em> boundaries are tested (cf. <em>unit</em> vs. <em>integration</em> tests)</li>
+</ul>
+</div>
+<div class="col col-6" style="text-align: left;"><ul>
+<li><strong>Import</strong> the SUT <em>as is</em>: tests must not re-implement it</li>
+<li>What is <em>outside</em> the boundary should be <em>fixed</em> (e.g. a frozen document collection, stubbed tools), to make runs comparable</li>
+<li>A <strong>version</strong> of the SUT = prompt + <em>pinned</em> model (a <em>snapshot</em>, not an alias like <code>latest</code>) + parameters (e.g. temperature) + code
+<ul>
+<li>record it along with each result; change <em>one</em> thing at a time</li>
+</ul>
+</li>
+<li>Agents can also be scored on their <em>trajectories</em> (e.g. which tools were called), not only on final outputs</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section data-noprocess="" data-shortcode-slide="" id="scorers-deterministic">
+<h2 id="ingredient-3-scorers-pt-1--deterministic-scorers">Ingredient 3: scorers (pt. 1) — deterministic scorers</h2>
+<img src="./scorer-deterministic.svg" alt="A deterministic scorer is code: given an output and its expectations, it checks schema validity, exact match of normalised names, score within the expected range, e-mail format via a regular expression, and an invariant (issue date before expiry date), yielding pass/fail or the number of checks passed; relational checks compare outputs across test cases, e.g. Rossi's score must be higher than Ali's" style="max-width: calc(95 * 19.2px); max-height: calc(42 * 10.8px); object-fit: contain;">
+<div style="font-size: 90%;">
+<div class="container w-100 m-0 p-0">
+    <div class="row "><div class="col col-6" style="text-align: left;"><ul>
+<li><strong>Code</strong> that maps (input, output, expectation) to pass/fail, or to a number
+<ul>
+<li><em>schema validity</em> (e.g. parsing the output with Pydantic)</li>
+<li><em>exact match</em> (names, IDs, dates), possibly after <em>normalisation</em> (case, blanks, word order)</li>
+<li><em>tolerant match</em>: <em>ranges</em>, numeric tolerance, set inclusion</li>
+<li><em>format</em>: regular expressions (e-mails, codes)</li>
+<li><em>invariants</em>: hold whatever the expected values (e.g. issue date &lt; expiry date; quoted sentences occur in the input)</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="col col-6" style="text-align: left;"><ul>
+<li><strong>Relational</strong> (a.k.a. <em>metamorphic</em>) checks hold <em>across</em> test cases, or across runs:
+<ul>
+<li>“the strongest letter gets the highest score”; “a paraphrased letter gets the same score”; “$N$ runs agree on the name”</li>
+<li>robust to the variability of <em>single</em> outputs</li>
+</ul>
+</li>
+<li>Fast, free, reproducible, explainable: but only for what can be <em>specified</em> in code</li>
+<li><a href="../prompting/#/structured-output">Structured outputs</a> make <em>most</em> fields checkable with code</li>
+<li>Rule of thumb: check with code <strong>everything</strong> code can check</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section data-noprocess="" data-shortcode-slide="" id="scorers-statistical">
+<h2 id="ingredient-3-scorers-pt-2--statistical-scorers">Ingredient 3: scorers (pt. 2) — statistical scorers</h2>
+<img src="./scorer-statistical.svg" alt="A statistical scorer compares an output text with a reference text: word (n-gram) overlap metrics such as BLEU, ROUGE or edit distance give 0.41, embedding similarity (cosine of the angle between two meaning vectors) gives 0.89; the score is compared with a threshold to decide pass/fail; pitfall: 'the applicant has weaknesses' and 'the applicant has no weaknesses' are very similar for both metrics, yet opposite in meaning" style="max-width: calc(95 * 19.2px); max-height: calc(42 * 10.8px); object-fit: contain;">
+<div style="font-size: 90%;">
+<div class="container w-100 m-0 p-0">
+    <div class="row "><div class="col col-6" style="text-align: left;"><ul>
+<li>A <em>formula</em> measuring the <strong>similarity</strong> between the output and a <em>reference</em> text, in $[0, 1]$, then compared with a <em>threshold</em>
+<ul>
+<li><em>word overlap</em>: <a href="https://aclanthology.org/P02-1040/">BLEU</a> (precision of n-grams, born for translation), <a href="https://aclanthology.org/W04-1013/">ROUGE</a> (recall of n-grams, born for summarisation), edit distance (short strings)</li>
+<li><em>embedding similarity</em>: cosine of the <a href="../rag/#/embeddings">embeddings</a> of the two texts, <a href="https://arxiv.org/abs/1904.09675">BERTScore</a> (token by token)</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="col col-6" style="text-align: left;"><ul>
+<li>Cheap, reproducible, no LLM needed (except an <em>embedding</em> model)</li>
+<li>But:
+<ul>
+<li>a <em>reference</em> text is needed for each case</li>
+<li>they measure <em>surface</em> similarity, not correctness: negations, numbers, names may flip the meaning at almost no cost</li>
+<li>they correlate poorly with human judgement on open-ended outputs (cf. <a href="https://arxiv.org/abs/2303.16634">G-Eval</a>), and thresholds are arbitrary (calibrate them on human labels)</li>
+</ul>
+</li>
+<li>Useful as cheap <em>regression signals</em> (“did the output drift?”); not used in the examples of this lecture</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section data-noprocess="" data-shortcode-slide="" id="llm-as-a-judge">
-<h2 id="llm-as-a-judge">LLM-as-a-Judge</h2>
-<ul>
-<li>
-<p>Idea: use a (strong) LLM to <em>grade</em> outputs, according to some <em>criteria</em> (cf. <a href="https://arxiv.org/abs/2306.05685">Zheng et al. (2023)</a>, and the survey by <a href="https://arxiv.org/abs/2411.15594">Gu et al. (2024)</a>)</p>
+<h2 id="ingredient-3-scorers-pt-3--llm-as-a-judge">Ingredient 3: scorers (pt. 3) — LLM-as-a-Judge</h2>
+<img src="./scorer-llm-judge.svg" alt="LLM-as-a-Judge: a rubric (is every strength backed by a sentence of the letter? score 0-1, reasoning first), the input letter, the output, and an optional reference are given to a judge LLM (another model, low temperature), which returns a structured output with reasoning and score; the score is compared with a threshold, and the reasoning becomes the failure message; before trusting it, the judge is validated by comparing its grades with human grades on a small sample (accuracy, Cohen's kappa)" style="max-width: calc(95 * 19.2px); max-height: calc(38 * 10.8px); object-fit: contain;">
+<div style="font-size: 90%;">
+<div class="container w-100 m-0 p-0">
+    <div class="row "><div class="col col-6" style="text-align: left;"><ul>
+<li>Idea: use a (strong) LLM to <em>grade</em> outputs, according to some <em>criteria</em> (cf. <a href="https://arxiv.org/abs/2306.05685">Zheng et al. (2023)</a>, and the survey by <a href="https://arxiv.org/abs/2411.15594">Gu et al. (2024)</a>)
 <ul>
 <li><em>pointwise</em> (grade one output on a scale), or <em>pairwise</em> (which of two outputs is better?), with or without a <em>reference</em> answer</li>
 <li>the judge’s prompt is a <em>rubric</em>, and its answer is (ideally) a <strong>structured output</strong>: score + rationale</li>
-<li>asking for the <em>rationale first</em> helps (cf. <a href="../prompting/#/letter-tone">chain-of-thought</a>); <a href="https://arxiv.org/abs/2303.16634">G-Eval</a> goes further, by first generating <em>evaluation steps</em> from the criteria</li>
+<li>asking for the <em>rationale first</em> helps (cf. <a href="../prompting/#/letter-tone">chain-of-thought</a>); <a href="#/g-eval">G-Eval</a> goes further, by first generating <em>evaluation steps</em> from the criteria</li>
 </ul>
 </li>
-<li>
-<p>Known <strong>biases</strong> of judges:</p>
+</ul>
+</div>
+<div class="col col-6" style="text-align: left;"><ul>
+<li>Known <strong>biases</strong> of judges:
 <ul>
 <li><em>position</em> bias (preferring the first, or the second, option in pairwise comparisons), cf. <a href="https://arxiv.org/abs/2305.17926">Wang et al. (2023)</a></li>
 <li><em>verbosity</em> bias (preferring longer answers), and <em>self-preference</em> (preferring outputs of the <em>same</em> model family)</li>
 </ul>
 </li>
-<li>
-<p>Good practices:</p>
+<li>Good practices:
 <ul>
 <li>use a <em>different</em> (and possibly stronger) model as judge, with <em>low</em> temperature</li>
 <li>prefer <em>narrow</em>, <em>binary</em> criteria (e.g. “is every strength supported by the letter?”) over vague ones (e.g. “is it good?”)</li>
 <li><strong>validate the judge</strong>: compare its grades with <em>human</em> grades, on a small sample, before trusting it
 <ul>
-<li>measure <em>agreement</em>: raw accuracy, plus <a href="https://en.wikipedia.org/wiki/Cohen%27s_kappa">Cohen’s κ</a> $= (p_o - p_e)/(1 - p_e)$, which discounts <em>chance</em> agreement (cf. <a href="https://arxiv.org/abs/2406.12624">Thakur et al., 2024</a>)</li>
+<li>measure <em>agreement</em>: raw accuracy, plus <a href="#/cohens-kappa">Cohen’s κ</a>, which discounts <em>chance</em> agreement (cf. <a href="https://arxiv.org/abs/2406.12624">Thakur et al., 2024</a>)</li>
 </ul>
 </li>
 <li>use judges only for what <em>cannot</em> be checked with code</li>
 </ul>
 </li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section data-noprocess="" data-shortcode-slide="" id="g-eval">
+<h2 id="ingredient-3-scorers-pt-4--llm-as-a-judge-by-example-g-eval">Ingredient 3: scorers (pt. 4) — LLM-as-a-Judge, by example: G-Eval</h2>
+<img src="./g-eval.svg" alt="G-Eval in three steps: 1) once per metric, the judge LLM turns the criteria written by the developer (the output describes the author-applicant relationship consistently with the expected one; penalise contradictions, omissions, invented facts) into numbered evaluation steps; 2) for each test case, the judge receives the evaluation steps, the actual output and the expected output, and answers with a score from 0 to 10 and a reason; 3) the probabilities of each score token (0.05 for 6, 0.20 for 7, 0.55 for 8, 0.15 for 9, 0.05 for 10) are used to compute the weighted score 7.95, normalised to 0.80, which passes the 0.7 threshold; without token probabilities, the plain score 8/10 is used" style="max-width: calc(95 * 19.2px); max-height: calc(42 * 10.8px); object-fit: contain;">
+<div style="font-size: 90%;">
+<div class="container w-100 m-0 p-0">
+    <div class="row "><div class="col col-6" style="text-align: left;"><ul>
+<li><a href="https://arxiv.org/abs/2303.16634">G-Eval</a> (Liu et al., 2023) is a <em>recipe</em> for LLM judges, implemented by DeepEval’s <code>GEval</code> metric (used in <a href="#/test-deepeval">Example 1</a>):
+<ol>
+<li>you write the <em>criteria</em>, in natural language; the judge expands them into <em>evaluation steps</em> (a chain of thought), <strong>once</strong> per metric</li>
+<li>for each test case, the judge reads the steps and the <em>selected</em> fields of the case (<code>evaluation_params</code>), and answers with a <em>score</em> (0–10 in DeepEval) and a <em>reason</em></li>
+<li>the final score is the <strong>average</strong> of the possible scores, <em>weighted</em> by the probability the judge gives to each of them, normalised to $[0, 1]$</li>
+</ol>
+</li>
+</ul>
+</div>
+<div class="col col-6" style="text-align: left;"><ul>
+<li>Why weighting? A single integer is coarse (many ties); the weighted average is <em>finer-grained</em> and tells how <em>sure</em> the judge is
+<ul>
+<li>it needs the <em>log-probabilities</em> of tokens (<code>logprobs</code>), which not all providers expose: otherwise the plain score is used</li>
+</ul>
+</li>
+<li>Generated steps may <em>vary</em> across runs: for reproducibility, write them yourself (<code>evaluation_steps=[...]</code> instead of <code>criteria=...</code>)</li>
+<li>The <em>reason</em> comes for free: it is the failure message of the test</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section data-noprocess="" data-shortcode-slide="" id="scorers-humans">
+<h2 id="ingredient-3-scorers-pt-5--humans">Ingredient 3: scorers (pt. 5) — humans</h2>
+<img src="./scorer-humans.svg" alt="Human scorers: a sample of outputs and annotation guidelines (criteria, scale, examples) are given to three annotators, A, B and C, who label each output pass or fail; the majority label is taken, and agreement among annotators is measured with Fleiss' kappa, low agreement meaning an ill-defined criterion; the resulting human labels, the gold standard, are used to score what nothing else can, to validate LLM judges and calibrate thresholds, and to become expectations of the test dataset" style="max-width: calc(95 * 19.2px); max-height: calc(38 * 10.8px); object-fit: contain;">
+<div style="font-size: 90%;">
+<div class="container w-100 m-0 p-0">
+    <div class="row "><div class="col col-6" style="text-align: left;"><ul>
+<li>People grade a <em>sample</em> of outputs, following written <strong>guidelines</strong> (criteria, scale, examples: the same <em>rubric</em> a judge would get)
+<ul>
+<li><em>domain experts</em> (e.g. the committee), <em>crowd</em> annotators, or <em>users</em> (thumbs up/down, edits, acceptance rate, in production)</li>
+<li><em>pointwise</em> grades, or <em>pairwise</em> preferences (e.g. <a href="https://arxiv.org/abs/2403.04132">Chatbot Arena</a>)</li>
+</ul>
+</li>
+<li>Several annotators per output: measure their <em>agreement</em> (<a href="#/cohens-kappa">Cohen’s κ</a> for 2, <a href="https://en.wikipedia.org/wiki/Fleiss%27_kappa">Fleiss’ κ</a> for more)
+<ul>
+<li>low agreement means the <em>criterion</em> is ill-defined, rather than that the system is bad</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="col col-6" style="text-align: left;"><ul>
+<li>The most <em>reliable</em> for subjective or domain-specific qualities, and the <em>reference</em> for all other scorers</li>
+<li>But slow, costly, and not repeatable at each commit: hence used <strong>sparingly</strong>, to:
+<ul>
+<li>write the <em>expectations</em> of the test dataset</li>
+<li><em>validate</em> LLM judges, and <em>calibrate</em> thresholds</li>
+<li><em>spot-check</em> the system in production</li>
+</ul>
+</li>
+<li>Humans are biased too: fatigue, anchoring, and <em>automation bias</em> (trusting whatever the AI says)</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section data-noprocess="" data-shortcode-slide="" id="cohens-kappa">
+<h2 id="measuring-agreement-among-scorers-cohens-κ">Measuring agreement among scorers: Cohen’s κ</h2>
+<img src="./cohens-kappa.svg" alt="Cohen's kappa in three steps: 1) a contingency table of 20 outputs graded by a human and by a judge: both pass 14, both fail 2, disagreements 2 and 2, each rater passing 16 out of 20; 2) observed agreement p_o = 0.80, chance agreement p_e = 0.8 times 0.8 plus 0.2 times 0.2 = 0.68, shown as a bar where 0.68 is due to chance, 0.12 is agreement beyond chance, out of a room beyond chance of 0.32; kappa = 0.12 / 0.32, about 0.38; 3) kappa 1 means perfect agreement, 0 no better than chance, below 0 worse than chance; a judge always saying pass also has p_o = 0.80, but p_e = 0.80, hence kappa = 0; on the conventional Landis and Koch scale (slight, fair, moderate, substantial, almost perfect), our judge's 0.38 is fair" style="max-width: calc(95 * 19.2px); max-height: calc(36 * 10.8px); object-fit: contain;">
+<div style="font-size: 90%;">
+<div class="container w-100 m-0 p-0">
+    <div class="row "><div class="col col-6" style="text-align: left;"><ul>
+<li>Two scorers $A$ and $B$ (a judge and a human, or two humans) label the <em>same</em> $N$ outputs, with labels $\ell \in L$ (e.g. $L = \lbrace \text{pass}, \text{fail} \rbrace$): how much do they <strong>agree</strong>?</li>
+<li><em>Observed</em> agreement: $p_o = \frac{1}{N} \sum_{i=1}^{N} [a_i = b_i]$, i.e. the share of outputs with the <em>same</em> label (diagonal of the table, over $N$)</li>
+<li><em>Chance</em> agreement: $p_e = \sum_{\ell \in L} p_A(\ell) \cdot p_B(\ell)$, i.e. how often $A$ and $B$ would agree by labelling <em>independently</em>, each at their own rates
+<ul>
+<li>$p_A(\ell)$ = share of outputs that $A$ labels $\ell$ (row total, over $N$); $p_B(\ell)$ likewise (column total, over $N$)</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="col col-6" style="text-align: left;"><ul>
+<li><a href="https://en.wikipedia.org/wiki/Cohen%27s_kappa">Cohen’s κ</a> (<a href="https://doi.org/10.1177/001316446002000104">Cohen, 1960</a>): $\kappa = (p_o - p_e)/(1 - p_e)$, the share of the <em>room beyond chance</em> actually achieved
+<ul>
+<li>$1$ = perfect, $0$ = chance, $&lt; 0$ = systematic disagreement</li>
+<li>the bands of <a href="https://doi.org/10.2307/2529310">Landis &amp; Koch (1977)</a> are a <em>convention</em>, not a law</li>
+</ul>
+</li>
+<li>Why not just $p_o$? It is misleading when one label is much more frequent: a judge always saying “pass” agrees on every output that <em>should</em> pass</li>
+<li>Variants: <a href="https://en.wikipedia.org/wiki/Fleiss%27_kappa">Fleiss’ κ</a> (more than 2 scorers), <em>weighted</em> κ (<em>ordinal</em> scales, e.g. 1–5: near-misses count less), <em>correlation</em> (e.g. Spearman’s, for continuous scores)</li>
+<li>On a small sample, κ is itself an <em>estimate</em>, with <a href="#/evidence">wide uncertainty</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section><section>
+<h2 id="validating-generative-software-an-intuitive-example">Validating generative software: an intuitive example</h2>
+<img src="./evaluation-pipeline.svg" alt="An evaluation pipeline: a test dataset of three letters with expectations goes through the system under test (prompt template, model, and the LetterInfo Pydantic model defining the output schema); outputs are checked by deterministic, relational and LLM-as-a-judge scorers, and the pass/fail report feeds back into the system under test" style="max-width: calc(95 * 19.2px); max-height: calc(65 * 10.8px); object-fit: contain;">
 </section>
 <section data-noprocess="" data-shortcode-slide="" id="evidence">
 <h2 id="how-much-evidence">How much evidence?</h2>
@@ -1255,7 +1471,7 @@
 </section><section>
 <h1 id="lecture-is-over">Lecture is Over</h1>
 <br>
-<p>Compiled on: 2026-12-01
+<p>Compiled on: 2026-12-03
  — <a href="?print-pdf&amp;pdfSeparateFragments=false"><i class="fa fa-print" aria-hidden="true"></i> printable version</a></p>
 <p><a href="../#/toc"><i class="fa fa-undo" aria-hidden="true"></i> back to ToC</a></p>
 </section>
