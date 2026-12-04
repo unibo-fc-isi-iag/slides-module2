@@ -15,7 +15,7 @@
 <link href="https://cdn.jsdelivr.net/gh/DanySK/css-blur-animation/blur.css" rel="stylesheet" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous">
 <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
-<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1796375053"></script>
+<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1796376768"></script>
 
   </head>
   <body>
@@ -796,6 +796,13 @@
 </li>
 </ul>
 </li>
+</ol>
+</section>
+<section data-noprocess="" data-shortcode-slide="" id="evaluate-mlflow-deterministic">
+<h2 id="example-1-bis-evaluating-the-letter-scoring-system-with-mlflow-pt-2">Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 2)</h2>
+<div class="container w-100 m-0 p-0">
+    <div class="row "><div class="col col-5" style="text-align: left;"><div style="font-size: 85%;">
+<ol start="2">
 <li>
 <p>Deterministic scorers are <em>functions</em> decorated with <code>@scorer</code>, whose parameters are <em>named</em> after what they need (<code>inputs</code>, <code>outputs</code>, <code>expectations</code>, <code>trace</code>):</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="nohighlight" data-noescape=""><span style="display:flex;"><span><span style="color:#8f5902;font-style:italic"># 3. deterministic scorers, on some fields of the structured output</span>
@@ -808,10 +815,22 @@
 </span></span><span style="display:flex;"><span><span style="color:#5c35cc;font-weight:bold">@scorer</span>
 </span></span><span style="display:flex;"><span><span style="color:#204a87;font-weight:bold">def</span> <span style="color:#000">score_in_range</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000">outputs</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">expectations</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#ce5c00;font-weight:bold">-&gt;</span> <span style="color:#204a87">bool</span><span style="color:#000;font-weight:bold">:</span>  <span style="color:#8f5902;font-style:italic"># tolerant match</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#204a87;font-weight:bold">return</span> <span style="color:#000">expectations</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">get</span><span style="color:#000;font-weight:bold">(</span><span style="color:#4e9a06">"min_score"</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#0000cf;font-weight:bold">0</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#ce5c00;font-weight:bold">&lt;=</span> <span style="color:#000">outputs</span><span style="color:#000;font-weight:bold">[</span><span style="color:#4e9a06">"score"</span><span style="color:#000;font-weight:bold">]</span> <span style="color:#ce5c00;font-weight:bold">&lt;=</span> <span style="color:#000">expectations</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">get</span><span style="color:#000;font-weight:bold">(</span><span style="color:#4e9a06">"max_score"</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#0000cf;font-weight:bold">5</span><span style="color:#000;font-weight:bold">)</span>
-</span></span></code></pre></div></li>
+</span></span></code></pre></div><ul>
+<li>same checks as in <a href="#/test-deepeval-deterministic">Example 1</a>, but no <code>pytest</code>: <code>evaluate</code> loops over the entries of <code>data</code></li>
+<li>each entry is <em>split</em>: its <code>inputs</code> go to <code>predict_fn</code>, whose result becomes <code>outputs</code>; its <code>expectations</code> go to the scorers as they are</li>
+<li><code>outputs</code> is a plain <code>dict</code> (cf. <code>model_dump()</code>): fields are accessed as <code>outputs["author"]["name"]</code>, not <code>info.author.name</code></li>
+<li>scorers <em>return</em> verdicts (<code>True</code>/<code>False</code>) rather than <code>assert</code>ing them: a <code>False</code> does not stop the evaluation</li>
+</ul>
+</li>
 </ol>
+</div>
+</div>
+<div class="col col-7" style="text-align: left;"><img src="./mlflow-scorer-anatomy.svg" alt="Runtime content of the evaluation of one entry of data, for Mario Rossi. The entry is a dict with inputs (letter_text, the text of the letter) and expectations written by humans: applicant name Mario Rossi, author name Alessandro Bianchi, author email alessandro.bianchi@example.edu, min score 4. The inputs are passed as keyword arguments to predict_fn, the system under test, which calls the LLM and returns a plain dict via model_dump: outputs, with applicant name Mario Rossi, author name and email, and score 5. Below, MLflow calls each @scorer function filling its parameters by name with outputs and expectations: names_and_email compares the three fields with ==, joined by and, and returns True; score_in_range checks 4 <= 5 <= 5 and returns True. Unlike an assert, a scorer returns its verdict, which MLflow logs as feedback on the entry before going on with the other scorers and entries." style="max-width: 100%; max-height: calc(72 * 10.8px); object-fit: contain;">
+</div>
+</div>
+</div>
 </section><section>
-<h2 id="example-1-bis-evaluating-the-letter-scoring-system-with-mlflow-pt-2">Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 2)</h2>
+<h2 id="example-1-bis-evaluating-the-letter-scoring-system-with-mlflow-pt-3">Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 3)</h2>
 <ol start="3">
 <li>
 <p>Judges are created via <code>make_judge</code>, with <em>template variables</em> in the instructions, and a <em>structured</em> feedback type:</p>
@@ -842,7 +861,7 @@
 </li>
 </ol>
 </section><section>
-<h2 id="example-1-bis-evaluating-the-letter-scoring-system-with-mlflow-pt-3">Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 3)</h2>
+<h2 id="example-1-bis-evaluating-the-letter-scoring-system-with-mlflow-pt-4">Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 4)</h2>
 <ol start="4">
 <li>
 <p>Evaluation is a <em>single call</em>, whose results are logged as an MLflow <em>run</em> (named after the current date and time, in ISO format):</p>
@@ -864,7 +883,7 @@
 </li>
 </ol>
 </section><section>
-<h2 id="example-1-bis-evaluating-the-letter-scoring-system-with-mlflow-pt-4">Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 4)</h2>
+<h2 id="example-1-bis-evaluating-the-letter-scoring-system-with-mlflow-pt-5">Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 5)</h2>
 <div style="font-size: 90%;">
 <ol start="5">
 <li>
@@ -898,7 +917,7 @@
 </div>
 </section>
 <section data-noprocess="" data-shortcode-slide="" id="evaluate-mlflow-ui">
-<h2 id="example-1-bis-evaluating-the-letter-scoring-system-with-mlflow-pt-5">Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 5)</h2>
+<h2 id="example-1-bis-evaluating-the-letter-scoring-system-with-mlflow-pt-6">Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 6)</h2>
 <div class="container w-100 m-0 p-0">
     <div class="row "><div class="col col-8" style="text-align: left;"><img src="./mlflow-ui.png" alt="Screenshot of the MLflow UI (version 3.17): the trace of Mohammed Ali's letter in a run of the 'letter-scoring' experiment. In the middle, the inputs (system prompt, and the letter to score) and outputs (the extracted JSON) of the call to nvidia/nemotron-3-ultra-550b-a55b:free. On the right, the Assessments panel: feedback from the four scorers (relationship: True; groundedness: False; score_in_range: False; names_and_email: True), with the groundedness judge (baidu/ernie-5.5-flash-preview) expanded to show its rationale, explaining that some weaknesses describe the recommender's limited involvement rather than the applicant; below, the expectations of the test case (applicant_name, author_email, ...)." style="max-width: calc(95 * 19.2px); max-height: calc(66 * 10.8px); object-fit: contain;">
 </div>
