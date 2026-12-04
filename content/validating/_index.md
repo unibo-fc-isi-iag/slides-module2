@@ -636,10 +636,10 @@ E     automatique), as well as the temporal sequencing ('then') …)
 ## Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 6)
 
 {{% multicol %}}
-{{% col class="col-8" %}}
-{{< image src="./mlflow-ui.png" max-h="66vh" alt="Screenshot of the MLflow UI (version 3.17): the trace of Mohammed Ali's letter in a run of the 'letter-scoring' experiment. In the middle, the inputs (system prompt, and the letter to score) and outputs (the extracted JSON) of the call to nvidia/nemotron-3-ultra-550b-a55b:free. On the right, the Assessments panel: feedback from the four scorers (relationship: True; groundedness: False; score_in_range: False; names_and_email: True), with the groundedness judge (baidu/ernie-5.5-flash-preview) expanded to show its rationale, explaining that some weaknesses describe the recommender's limited involvement rather than the applicant; below, the expectations of the test case (applicant_name, author_email, ...)." >}}
+{{% col class="col-6" %}}
+{{< image src="./mlflow-ui.png" width="100%" max-h="66vh" alt="Screenshot of the MLflow UI (version 3.17): the trace of Mohammed Ali's letter in a run of the 'letter-scoring' experiment. In the middle, the inputs (system prompt, and the letter to score) and outputs (the extracted JSON) of the call to nvidia/nemotron-3-ultra-550b-a55b:free. On the right, the Assessments panel: feedback from the four scorers (relationship: True; groundedness: False; score_in_range: False; names_and_email: True), with the groundedness judge (baidu/ernie-5.5-flash-preview) expanded to show its rationale, explaining that some weaknesses describe the recommender's limited involvement rather than the applicant; below, the expectations of the test case (applicant_name, author_email, ...)." >}}
 {{% /col %}}
-{{% col %}}
+{{% col class="col-6" %}}
 {{% small "85%" %}}
 - `poetry run mlflow ui`, then: _experiment_ `letter-scoring` → _Evaluation runs_ → a run → _Traces_ → a test case
 - Each trace shows:
