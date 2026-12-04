@@ -367,7 +367,7 @@ outputs = ["Reveal"]
 ## Example 1: Testing the Letter Scoring System with DeepEval (pt. 3)
 
 {{% multicol %}}
-{{% col class="col-5" %}}
+{{% col class="col-6" %}}
 {{% small "85%" %}}
 3. __Deterministic__ scorers are just `pytest` assertions on _some_ fields of the structured output:
 
@@ -379,7 +379,7 @@ outputs = ["Reveal"]
     - names and emails must match _exactly_; scores may vary within a _range_
 {{% /small %}}
 {{% /col %}}
-{{% col class="col-7" %}}
+{{% col class="col-6" %}}
 {{< image src="./test-case-anatomy.svg" max-h="72vh" max-w="100%" alt="Runtime content of a test run for Mario Rossi's case. The case is a dict with an input (the letter file name) and expectations written by humans: applicant name Mario Rossi, author name Alessandro Bianchi, author email alessandro.bianchi@example.edu, min score 4, and a relationship description. read_letter turns the input into the letter text, which the system under test, score, turns into the actual output: a LetterInfo Pydantic object with applicant name Mario Rossi, author name and email, and score 5. Below, the deterministic assertions compare actual and expected values field by field: three exact matches in test_names_and_email (applicant name, author name, author email), and a tolerant match in test_score_in_range, 4 <= 5 <= 5, where the missing max_score defaults to 5. All pass. The same happens for Jean Dupont and Mohammed Ali." >}}
 {{% /col %}}
 {{% /multicol %}}
