@@ -542,13 +542,33 @@ E     automatique), as well as the temporal sequencing ('then') …)
     - the system under test is a _function_ (`predict_fn`), called with the `inputs` as keyword arguments
         * `model_dump()` turns the `LetterInfo` object into a plain `dict` (outputs must be _serialisable_, to be logged)
 
+---
+
+{{< slide id="evaluate-mlflow-deterministic" >}}
+
+## Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 2)
+
+{{% multicol %}}
+{{% col class="col-5" %}}
+{{% small "85%" %}}
 2. Deterministic scorers are _functions_ decorated with `@scorer`, whose parameters are _named_ after what they need (`inputs`, `outputs`, `expectations`, `trace`):
 
     {{% code path="static/lab-snippets/snippets/lecture_validating/example1bis/evaluate_mlflow.py" from="25" to="34" %}}
 
+    - same checks as in [Example 1](#/test-deepeval-deterministic), but no `pytest`: `evaluate` loops over the entries of `data`
+    - each entry is _split_: its `inputs` go to `predict_fn`, whose result becomes `outputs`; its `expectations` go to the scorers as they are
+    - `outputs` is a plain `dict` (cf. `model_dump()`): fields are accessed as `outputs["author"]["name"]`, not `info.author.name`
+    - scorers _return_ verdicts (`True`/`False`) rather than `assert`ing them: a `False` does not stop the evaluation
+{{% /small %}}
+{{% /col %}}
+{{% col class="col-7" %}}
+{{< image src="./mlflow-scorer-anatomy.svg" max-h="72vh" max-w="100%" alt="Runtime content of the evaluation of one entry of data, for Mario Rossi. The entry is a dict with inputs (letter_text, the text of the letter) and expectations written by humans: applicant name Mario Rossi, author name Alessandro Bianchi, author email alessandro.bianchi@example.edu, min score 4. The inputs are passed as keyword arguments to predict_fn, the system under test, which calls the LLM and returns a plain dict via model_dump: outputs, with applicant name Mario Rossi, author name and email, and score 5. Below, MLflow calls each @scorer function filling its parameters by name with outputs and expectations: names_and_email compares the three fields with ==, joined by and, and returns True; score_in_range checks 4 <= 5 <= 5 and returns True. Unlike an assert, a scorer returns its verdict, which MLflow logs as feedback on the entry before going on with the other scorers and entries." >}}
+{{% /col %}}
+{{% /multicol %}}
+
 ---
 
-## Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 2)
+## Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 3)
 
 3. Judges are created via `make_judge`, with _template variables_ in the instructions, and a _structured_ feedback type:
 
@@ -561,7 +581,7 @@ E     automatique), as well as the temporal sequencing ('then') …)
 
 ---
 
-## Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 3)
+## Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 4)
 
 4. Evaluation is a _single call_, whose results are logged as an MLflow _run_ (named after the current date and time, in ISO format):
 
@@ -575,7 +595,7 @@ E     automatique), as well as the temporal sequencing ('then') …)
 
 ---
 
-## Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 4)
+## Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 5)
 
 {{% small "90%" %}}
 
@@ -613,7 +633,7 @@ E     automatique), as well as the temporal sequencing ('then') …)
 
 {{< slide id="evaluate-mlflow-ui" >}}
 
-## Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 5)
+## Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 6)
 
 {{% multicol %}}
 {{% col class="col-8" %}}
