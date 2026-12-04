@@ -15,7 +15,7 @@
 <link href="https://cdn.jsdelivr.net/gh/DanySK/css-blur-animation/blur.css" rel="stylesheet" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous">
 <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
-<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1796376768"></script>
+<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1796377232"></script>
 
   </head>
   <body>
@@ -801,7 +801,7 @@
 <section data-noprocess="" data-shortcode-slide="" id="evaluate-mlflow-deterministic">
 <h2 id="example-1-bis-evaluating-the-letter-scoring-system-with-mlflow-pt-2">Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 2)</h2>
 <div class="container w-100 m-0 p-0">
-    <div class="row "><div class="col col-5" style="text-align: left;"><div style="font-size: 85%;">
+    <div class="row "><div class="col col-6" style="text-align: left;"><div style="font-size: 85%;">
 <ol start="2">
 <li>
 <p>Deterministic scorers are <em>functions</em> decorated with <code>@scorer</code>, whose parameters are <em>named</em> after what they need (<code>inputs</code>, <code>outputs</code>, <code>expectations</code>, <code>trace</code>):</p>
@@ -825,7 +825,7 @@
 </ol>
 </div>
 </div>
-<div class="col col-7" style="text-align: left;"><img src="./mlflow-scorer-anatomy.svg" alt="Runtime content of the evaluation of one entry of data, for Mario Rossi. The entry is a dict with inputs (letter_text, the text of the letter) and expectations written by humans: applicant name Mario Rossi, author name Alessandro Bianchi, author email alessandro.bianchi@example.edu, min score 4. The inputs are passed as keyword arguments to predict_fn, the system under test, which calls the LLM and returns a plain dict via model_dump: outputs, with applicant name Mario Rossi, author name and email, and score 5. Below, MLflow calls each @scorer function filling its parameters by name with outputs and expectations: names_and_email compares the three fields with ==, joined by and, and returns True; score_in_range checks 4 <= 5 <= 5 and returns True. Unlike an assert, a scorer returns its verdict, which MLflow logs as feedback on the entry before going on with the other scorers and entries." style="max-width: 100%; max-height: calc(72 * 10.8px); object-fit: contain;">
+<div class="col col-6" style="text-align: left;"><img src="./mlflow-scorer-anatomy.svg" alt="Runtime content of the evaluation of one entry of data, for Mario Rossi. The entry is a dict with inputs (letter_text, the text of the letter) and expectations written by humans: applicant name Mario Rossi, author name Alessandro Bianchi, author email alessandro.bianchi@example.edu, min score 4. The inputs are passed as keyword arguments to predict_fn, the system under test, which calls the LLM and returns a plain dict via model_dump: outputs, with applicant name Mario Rossi, author name and email, and score 5. Below, MLflow calls each @scorer function filling its parameters by name with outputs and expectations: names_and_email compares the three fields with ==, joined by and, and returns True; score_in_range checks 4 <= 5 <= 5 and returns True. Unlike an assert, a scorer returns its verdict, which MLflow logs as feedback on the entry before going on with the other scorers and entries." style="max-width: 100%; max-height: calc(72 * 10.8px); object-fit: contain;">
 </div>
 </div>
 </div>
@@ -938,6 +938,27 @@
 </div>
 </div>
 </div>
+</div>
+</section>
+<section data-noprocess="" data-shortcode-slide="" id="evaluate-mlflow-ui-traces">
+<h2 id="example-1-bis-evaluating-the-letter-scoring-system-with-mlflow-pt-7">Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 7)</h2>
+<img src="./mlflow-ui-evals.png" alt="Screenshot of the MLflow UI (version 3.17), Traces page of the letter-scoring experiment: a table with one row per trace, i.e. per letter scored in each of three evaluation runs (Mario Rossi, Jean Dupont, Mohammed Ali, three times each). Besides duration (12 to 30 seconds), state (OK) and tokens (about 1200 to 1500), there is one column per expectation (applicant_name, author_email, author_name, max_score, min_score, relationship_with_applicant) and one per scorer (groundedness, names_and_email, relationship, score_in_range). names_and_email is True everywhere but once; score_in_range is False everywhere; judges' verdicts vary across runs (True, False, or Yes in an older run), and are empty in the runs where the judge call failed." style="max-width: 100%; max-height: calc(45 * 10.8px); object-fit: contain;">
+<div style="font-size: 85%;">
+<ul>
+<li><em>Traces</em> page of the experiment: one row per <em>trace</em>, i.e. per letter scored, across <strong>all</strong> runs (here: 3 runs $\times$ 3 letters)
+<ul>
+<li>one column per <em>expectation</em> (<code>applicant_name</code>, <code>min_score</code>, …) and per <em>scorer</em> (<code>groundedness</code>, <code>names_and_email</code>, …)</li>
+</ul>
+</li>
+<li>Reading the table by <em>column</em> shows how each scorer behaves across letters <em>and</em> runs:
+<ul>
+<li><code>score_in_range</code> is <code>False</code> everywhere: a <em>systematic</em> defect (the model ignores the 0–5 scale), not bad luck</li>
+<li><code>names_and_email</code> fails only once: a <em>flaky</em> extraction, which only repetition reveals</li>
+<li>judges’ verdicts change across runs for the same letter: both the judged outputs <em>and</em> the judges are <em>non-deterministic</em></li>
+<li>empty cells: the judge call <em>failed</em> (an error, not a <code>False</code>), so there is <em>no</em> verdict; <code>Yes</code> instead of <code>True</code>: an older run, where verdicts were strings</li>
+</ul>
+</li>
+</ul>
 </div>
 </section><section>
 <h2 id="deepeval-vs-mlflow-analogies-and-differences">DeepEval vs. MLflow: analogies and differences</h2>
