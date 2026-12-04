@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="'Signika Negative', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#222222">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222222"/>
+    </marker>
+  </defs>
+
+  <!-- parametrisation: one run per case -->
+  <text x="20" y="30" font-size="24"><tspan font-weight="bold">case</tspan>: one of <tspan font-family="'JetBrains Mono', Menlo, Consolas, monospace">TEST_CASES</tspan>, i.e. one run per case (<tspan font-family="'JetBrains Mono', Menlo, Consolas, monospace">@for_each_case</tspan>)</text>
+  <rect x="44" y="68" width="680" height="350" rx="12" fill="#f6f7f9" stroke="#8a8f98" stroke-width="2"/>
+  <rect x="32" y="56" width="680" height="350" rx="12" fill="#f6f7f9" stroke="#8a8f98" stroke-width="2"/>
+  <rect x="20" y="44" width="680" height="350" rx="12" fill="#ffffff" stroke="#222222" stroke-width="2.5"/>
+
+  <!-- expectations highlight -->
+  <rect x="34" y="130" width="656" height="240" rx="8" fill="#fbeceb" stroke="#c0392b" stroke-width="2" stroke-dasharray="8 5"/>
+  <!-- input highlight -->
+  <rect x="34" y="92" width="440" height="32" rx="6" fill="#eceef1"/>
+
+  <g font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="20" xml:space="preserve" style="white-space:pre">
+    <text x="40" y="80">case = {</text>
+    <text x="40" y="115">&#160;&#160;"input": "letter-mario-rossi.txt",</text>
+    <text x="40" y="155">&#160;&#160;"expectations": {</text>
+    <text x="40" y="190">&#160;&#160;&#160;&#160;"applicant_name": <tspan fill="#c0392b">"Mario Rossi"</tspan>,</text>
+    <text x="40" y="225">&#160;&#160;&#160;&#160;"author_name": <tspan fill="#c0392b">"Alessandro Bianchi"</tspan>,</text>
+    <text x="40" y="260">&#160;&#160;&#160;&#160;"author_email":</text>
+    <text x="40" y="290">&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan fill="#c0392b">"alessandro.bianchi@example.edu"</tspan>,</text>
+    <text x="40" y="325">&#160;&#160;&#160;&#160;"min_score": <tspan fill="#c0392b">4</tspan>,</text>
+    <text x="40" y="360">&#160;&#160;&#160;&#160;"relationship_with_applicant": "…" }</text>
+    <text x="40" y="390">}</text>
+  </g>
+  <text x="680" y="304" font-size="22" text-anchor="end" font-weight="bold" fill="#c0392b">expected</text>
+  <text x="680" y="328" font-size="17" text-anchor="end" fill="#c0392b">(written by humans)</text>
+
+  <!-- input to letter -->
+  <path d="M474 108 H760" fill="none" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="617" y="98" font-size="16" text-anchor="middle" font-family="'JetBrains Mono', Menlo, Consolas, monospace">read_letter(case)</text>
+  <!-- letter icon -->
+  <g transform="translate(766,78)">
+    <path d="M2 2 H34 L48 16 V62 H2 Z" fill="#ffffff" stroke="#222222" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M34 2 V16 H48" fill="none" stroke="#222222" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M10 26 H40 M10 36 H40 M10 46 H30" stroke="#8a8f98" stroke-width="2.5"/>
+  </g>
+  <text x="791" y="166" font-size="18" text-anchor="middle">letter (str)</text>
+  <path d="M791 176 V214" fill="none" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- system under test -->
+  <rect x="724" y="220" width="134" height="118" rx="10" fill="#d6e8fb" stroke="#222222" stroke-width="2.5"/>
+  <text x="791" y="258" font-size="20" text-anchor="middle" font-weight="bold">system</text>
+  <text x="791" y="282" font-size="20" text-anchor="middle" font-weight="bold">under test</text>
+  <text x="791" y="312" font-size="18" text-anchor="middle" font-family="'JetBrains Mono', Menlo, Consolas, monospace">score(…)</text>
+  <text x="791" y="362" font-size="17" text-anchor="middle" fill="#555555">LLM call,</text>
+  <text x="791" y="382" font-size="17" text-anchor="middle" fill="#555555">cached</text>
+  <path d="M858 279 H896" fill="none" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- actual output -->
+  <rect x="900" y="44" width="680" height="350" rx="12" fill="#ffffff" stroke="#222222" stroke-width="2.5"/>
+  <g font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="20" xml:space="preserve" style="white-space:pre">
+    <text x="920" y="80">info = LetterInfo(</text>
+    <text x="920" y="115">&#160;&#160;applicant=ApplicantInfo(</text>
+    <text x="920" y="145">&#160;&#160;&#160;&#160;name=<tspan fill="#d35400">"Mario Rossi"</tspan>,</text>
+    <text x="920" y="175">&#160;&#160;&#160;&#160;skills=[…], strengths=[…], …),</text>
+    <text x="920" y="210">&#160;&#160;author=AuthorInfo(</text>
+    <text x="920" y="240">&#160;&#160;&#160;&#160;name=<tspan fill="#d35400">"Alessandro Bianchi"</tspan>,</text>
+    <text x="920" y="270">&#160;&#160;&#160;&#160;email=<tspan fill="#d35400">"alessandro.bianchi@example.edu"</tspan>,</text>
+    <text x="920" y="300">&#160;&#160;&#160;&#160;relationship_with_applicant="…", …),</text>
+    <text x="920" y="335">&#160;&#160;application_for="…",</text>
+    <text x="920" y="370">&#160;&#160;score=<tspan fill="#d35400">5</tspan>)</text>
+  </g>
+  <text x="1560" y="80" font-size="22" text-anchor="end" font-weight="bold" fill="#d35400">actual output</text>
+  <text x="1560" y="106" font-size="18" text-anchor="end" fill="#d35400">(a Pydantic object)</text>
+
+  <text x="40" y="445" font-size="18" fill="#555555">(same for Jean Dupont, Mohammed Ali)</text>
+  <text x="460" y="445" font-size="18" fill="#c0392b" font-family="'JetBrains Mono', Menlo, Consolas, monospace">expected = case["expectations"]</text>
+  <text x="1120" y="445" font-size="18" fill="#d35400" font-family="'JetBrains Mono', Menlo, Consolas, monospace">info = score(read_letter(case))</text>
+  <!-- assertions -->
+  <line x1="440" y1="420" x2="440" y2="452" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1100" y1="396" x2="1100" y2="452" stroke="#d35400" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="20" y="458" width="1560" height="430" rx="12" fill="#ffffff" stroke="#2690e7" stroke-width="2.5"/>
+  <path d="M20 500 V470 Q20 458 32 458 H1568 Q1580 458 1580 470 V500 Z" fill="#d6e8fb"/>
+  <text x="40" y="488" font-size="22" font-weight="bold" fill="#1a5d99">deterministic assertions: compare actual vs. expected, field by field</text>
+
+  <g font-size="20" fill="#555555">
+    <text x="40" y="535" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-weight="bold" fill="#222222">test_names_and_email(case)</text>
+    <text x="1560" y="535" text-anchor="end" font-style="italic">exact match</text>
+    <text x="40" y="755" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-weight="bold" fill="#222222">test_score_in_range(case)</text>
+    <text x="1560" y="755" text-anchor="end" font-style="italic">tolerant match (a range)</text>
+  </g>
+
+  <g font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="19" xml:space="preserve" style="white-space:pre">
+    <rect x="40" y="550" width="1520" height="48" rx="8" fill="#f6f7f9"/>
+    <text x="56" y="581">assert <tspan fill="#d35400">info.applicant.name</tspan> == <tspan fill="#c0392b">expected["applicant_name"]</tspan></text>
+    <text x="1040" y="581"><tspan fill="#d35400">"Mario Rossi"</tspan> == <tspan fill="#c0392b">"Mario Rossi"</tspan></text>
+
+    <rect x="40" y="606" width="1520" height="48" rx="8" fill="#f6f7f9"/>
+    <text x="56" y="637">assert <tspan fill="#d35400">info.author.name</tspan> == <tspan fill="#c0392b">expected["author_name"]</tspan></text>
+    <text x="1040" y="637"><tspan fill="#d35400">"Alessandro…"</tspan> == <tspan fill="#c0392b">"Alessandro…"</tspan></text>
+
+    <rect x="40" y="662" width="1520" height="48" rx="8" fill="#f6f7f9"/>
+    <text x="56" y="693">assert <tspan fill="#d35400">info.author.email</tspan> == <tspan fill="#c0392b">expected["author_email"]</tspan></text>
+    <text x="1040" y="693"><tspan fill="#d35400">"alessandro…"</tspan> == <tspan fill="#c0392b">"alessandro…"</tspan></text>
+
+    <rect x="40" y="770" width="1520" height="48" rx="8" fill="#f6f7f9"/>
+    <text x="56" y="801">assert <tspan fill="#c0392b">expected.get("min_score", 0)</tspan> &lt;= <tspan fill="#d35400">info.score</tspan> &lt;= <tspan fill="#c0392b">expected.get("max_score", 5)</tspan></text>
+    <text x="1180" y="801"><tspan fill="#c0392b">4</tspan> &lt;= <tspan fill="#d35400">5</tspan> &lt;= <tspan fill="#c0392b">5</tspan></text>
+  </g>
+  <g font-size="30" font-weight="bold" fill="#1e8449" text-anchor="middle">
+    <text x="1530" y="585">✔</text>
+    <text x="1530" y="641">✔</text>
+    <text x="1530" y="697">✔</text>
+    <text x="1530" y="805">✔</text>
+  </g>
+  <text x="56" y="858" font-size="19" fill="#555555">no "max_score" in Mario Rossi's expectations: the default (5) applies · a failing <tspan font-family="'JetBrains Mono', Menlo, Consolas, monospace">assert</tspan> stops the test, which fails for that case only</text>
+</svg>

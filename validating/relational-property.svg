@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 790" width="1600" height="790" font-family="'Signika Negative', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#222222">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222222"/>
+    </marker>
+  </defs>
+
+  <!-- TEST_CASES -->
+  <text x="20" y="30" font-size="24"><tspan font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-weight="bold">TEST_CASES</tspan>: <tspan fill="#555555">the whole list, in a single test</tspan></text>
+  <rect x="20" y="44" width="680" height="366" rx="12" fill="#ffffff" stroke="#222222" stroke-width="2.5"/>
+  <g font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="17" xml:space="preserve" style="white-space:pre">
+    <text x="36" y="78">[</text>
+    <rect x="44" y="92" width="640" height="84" rx="8" fill="#f6f7f9" stroke="#8a8f98" stroke-width="1.5"/>
+    <text x="56" y="124">{"input": "letter-mario-rossi.txt",</text>
+    <text x="56" y="158">&#160;"expectations": {"applicant_name": <tspan fill="#c0392b">"Mario Rossi"</tspan>, …}},</text>
+    <rect x="44" y="190" width="640" height="84" rx="8" fill="#f6f7f9" stroke="#8a8f98" stroke-width="1.5"/>
+    <text x="56" y="222">{"input": "letter-jean-dupont.txt",</text>
+    <text x="56" y="256">&#160;"expectations": {"applicant_name": <tspan fill="#c0392b">"Jean Dupont"</tspan>, …}},</text>
+    <rect x="44" y="288" width="640" height="84" rx="8" fill="#f6f7f9" stroke="#8a8f98" stroke-width="1.5"/>
+    <text x="56" y="320">{"input": "letter-mohammed-ali.txt",</text>
+    <text x="56" y="354">&#160;"expectations": {"applicant_name": <tspan fill="#c0392b">"Mohammed Ali"</tspan>, …}}</text>
+    <text x="36" y="398">]</text>
+  </g>
+
+  <!-- system under test -->
+  <rect x="750" y="92" width="180" height="280" rx="10" fill="#d6e8fb" stroke="#222222" stroke-width="2.5"/>
+  <text x="840" y="200" font-size="22" text-anchor="middle" font-weight="bold">system</text>
+  <text x="840" y="226" font-size="22" text-anchor="middle" font-weight="bold">under test</text>
+  <text x="840" y="258" font-size="17" text-anchor="middle" fill="#555555">cached: no new LLM</text>
+  <text x="840" y="280" font-size="17" text-anchor="middle" fill="#555555">calls, if the other</text>
+  <text x="840" y="302" font-size="17" text-anchor="middle" fill="#555555">tests already ran</text>
+  <g stroke="#222222" stroke-width="2.5" fill="none" marker-end="url(#arr)">
+    <path d="M684 134 H746"/>
+    <path d="M684 232 H746"/>
+    <path d="M684 330 H746"/>
+    <path d="M930 134 H1006"/>
+    <path d="M930 232 H1006"/>
+    <path d="M930 330 H1006"/>
+  </g>
+  <text x="840" y="70" font-size="16" text-anchor="middle" font-family="'JetBrains Mono', Menlo, Consolas, monospace">score(read_letter(c)).score</text>
+  <text x="840" y="398" font-size="17" text-anchor="middle" fill="#555555">for c in TEST_CASES</text>
+
+  <!-- scores -->
+  <rect x="1010" y="44" width="570" height="366" rx="12" fill="#ffffff" stroke="#222222" stroke-width="2.5"/>
+  <g font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="22" xml:space="preserve" style="white-space:pre">
+    <text x="1028" y="80">scores = {</text>
+    <text x="1028" y="141">&#160;&#160;<tspan fill="#c0392b">"Mario Rossi"</tspan>:  <tspan fill="#d35400" font-weight="bold">5</tspan>,</text>
+    <text x="1028" y="239">&#160;&#160;<tspan fill="#c0392b">"Jean Dupont"</tspan>:  <tspan fill="#d35400" font-weight="bold">4</tspan>,</text>
+    <text x="1028" y="337">&#160;&#160;<tspan fill="#c0392b">"Mohammed Ali"</tspan>: <tspan fill="#d35400" font-weight="bold">2</tspan>,</text>
+    <text x="1028" y="390">}</text>
+  </g>
+  <text x="1560" y="80" font-size="20" text-anchor="end" fill="#555555">a dict comprehension:</text>
+  <text x="1560" y="104" font-size="20" text-anchor="end" fill="#555555">applicant name → score</text>
+
+  <!-- assertion -->
+  <line x1="1295" y1="412" x2="1295" y2="452" stroke="#222222" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="20" y="458" width="1560" height="320" rx="12" fill="#ffffff" stroke="#2690e7" stroke-width="2.5"/>
+  <path d="M20 500 V470 Q20 458 32 458 H1568 Q1580 458 1580 470 V500 Z" fill="#d6e8fb"/>
+  <text x="40" y="488" font-size="22" font-weight="bold" fill="#1a5d99">relational assertion: compares outputs with each other, not with an expected value</text>
+  <text x="40" y="540" font-size="22" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-weight="bold" xml:space="preserve" style="white-space:pre">assert scores["Mario Rossi"] == max(scores.values())</text>
+  <text x="1560" y="540" font-size="20" text-anchor="end" font-style="italic" fill="#555555">a.k.a. metamorphic testing</text>
+
+  <g font-size="20">
+    <rect x="40" y="560" width="1520" height="56" rx="8" fill="#f6f7f9"/>
+    <text x="56" y="595">this run</text>
+    <text x="330" y="595" font-family="'JetBrains Mono', Menlo, Consolas, monospace" xml:space="preserve" style="white-space:pre"><tspan fill="#d35400">5</tspan> == max(<tspan fill="#d35400">5, 4, 2</tspan>) == 5</text>
+    <text x="800" y="595" fill="#555555">Mario Rossi's letter is the best one</text>
+
+    <rect x="40" y="624" width="1520" height="56" rx="8" fill="#f6f7f9"/>
+    <text x="56" y="659">another run</text>
+    <text x="330" y="659" font-family="'JetBrains Mono', Menlo, Consolas, monospace" xml:space="preserve" style="white-space:pre"><tspan fill="#d35400">4</tspan> == max(<tspan fill="#d35400">4, 3, 3</tspan>) == 4</text>
+    <text x="800" y="659" fill="#555555">single scores changed, the ranking did not: still passes</text>
+
+    <rect x="40" y="688" width="1520" height="56" rx="8" fill="#f6f7f9"/>
+    <text x="56" y="723">a real run (pt. 8)</text>
+    <text x="330" y="723" font-family="'JetBrains Mono', Menlo, Consolas, monospace" xml:space="preserve" style="white-space:pre"><tspan fill="#d35400">85</tspan> != max(<tspan fill="#d35400">85, 3300, 35</tspan>) == 3300</text>
+    <text x="800" y="723" fill="#555555">Jean Dupont ranked above Mario Rossi: fails</text>
+  </g>
+  <g font-size="30" font-weight="bold" text-anchor="middle">
+    <text x="1530" y="600" fill="#1e8449">✔</text>
+    <text x="1530" y="664" fill="#1e8449">✔</text>
+    <text x="1530" y="728" fill="#c0392b">✘</text>
+  </g>
+</svg>
