@@ -362,22 +362,55 @@ outputs = ["Reveal"]
 
 ---
 
+{{< slide id="test-deepeval-deterministic" >}}
+
 ## Example 1: Testing the Letter Scoring System with DeepEval (pt. 3)
 
+{{% multicol %}}
+{{% col class="col-5" %}}
+{{% small "85%" %}}
 3. __Deterministic__ scorers are just `pytest` assertions on _some_ fields of the structured output:
 
     {{% code path="static/lab-snippets/snippets/lecture_validating/example1/test_letter_scoring.py" from="23" to="34" %}}
 
     - `pytest` _collects_ and runs every `test_*` function: a failing `assert` (or exception) is a failing test
+    - `@for_each_case` runs each test once per `case`, i.e. per entry of `test_data.yml`
+    - each test _splits_ the case: its `"input"` is scored by the system under test (`info`), its `"expectations"` are what the committee wants (`expected`)
     - names and emails must match _exactly_; scores may vary within a _range_
+{{% /small %}}
+{{% /col %}}
+{{% col class="col-7" %}}
+{{< image src="./test-case-anatomy.svg" max-h="72vh" max-w="100%" alt="Runtime content of a test run for Mario Rossi's case. The case is a dict with an input (the letter file name) and expectations written by humans: applicant name Mario Rossi, author name Alessandro Bianchi, author email alessandro.bianchi@example.edu, min score 4, and a relationship description. read_letter turns the input into the letter text, which the system under test, score, turns into the actual output: a LetterInfo Pydantic object with applicant name Mario Rossi, author name and email, and score 5. Below, the deterministic assertions compare actual and expected values field by field: three exact matches in test_names_and_email (applicant name, author name, author email), and a tolerant match in test_score_in_range, 4 <= 5 <= 5, where the missing max_score defaults to 5. All pass. The same happens for Jean Dupont and Mohammed Ali." >}}
+{{% /col %}}
+{{% /multicol %}}
 
+---
+
+{{< slide id="test-deepeval-relational" >}}
+
+## Example 1: Testing the Letter Scoring System with DeepEval (pt. 4)
+
+{{% multicol %}}
+{{% col class="col-5" %}}
+{{% small "85%" %}}
 4. __Relational__ properties hold _across_ inputs (a.k.a. _metamorphic_ testing): they are robust to the variability of single scores
 
     {{% code path="static/lab-snippets/snippets/lecture_validating/example1/test_letter_scoring.py" from="37" to="40" %}}
 
+    - _not_ parametrized: a single test, looping over _all_ of `TEST_CASES`
+    - `scores` maps each applicant's name to the score of their letter (a _dict comprehension_)
+    - no expected score is needed: the assertion only requires Mario Rossi's letter to be (one of) the _best_
+    - thanks to the cache, re-scoring the letters costs no LLM calls, if the other tests already scored them
+{{% /small %}}
+{{% /col %}}
+{{% col class="col-7" %}}
+{{< image src="./relational-property.svg" max-h="62vh" max-w="100%" alt="Runtime content of test_best_letter_is_mario_rossi. TEST_CASES is the list of the three cases (Mario Rossi, Jean Dupont, Mohammed Ali). Each one goes through the cached system under test, as score(read_letter(c)).score, giving the dict scores = Mario Rossi: 5, Jean Dupont: 4, Mohammed Ali: 2. The relational assertion, scores of Mario Rossi == max(scores.values()), compares outputs with each other rather than with expected values. In this run 5 == max(5, 4, 2) passes; in another run with scores 4, 3, 3 it still passes, as the ranking did not change; in the real run shown later, with scores 85, 3300, 35, it fails since Jean Dupont ranked above Mario Rossi." >}}
+{{% /col %}}
+{{% /multicol %}}
+
 ---
 
-## Example 1: Testing the Letter Scoring System with DeepEval (pt. 4)
+## Example 1: Testing the Letter Scoring System with DeepEval (pt. 5)
 
 5. __LLM-as-a-Judge__, via DeepEval's _G-Eval_ metric: the judge scores (in $[0, 1]$) how much the output satisfies the _criteria_, and the test passes if the score is above the _threshold_
 
@@ -392,7 +425,7 @@ outputs = ["Reveal"]
 
 ---
 
-## Example 1: Testing the Letter Scoring System with DeepEval (pt. 5)
+## Example 1: Testing the Letter Scoring System with DeepEval (pt. 6)
 
 6. Judges are used within tests, via `assert_test`, on _test cases_ (`LLMTestCase`) built from _some_ fields of the structured output:
 
@@ -405,7 +438,7 @@ outputs = ["Reveal"]
 
 ---
 
-## Example 1: Testing the Letter Scoring System with DeepEval (pt. 6)
+## Example 1: Testing the Letter Scoring System with DeepEval (pt. 7)
 
 7. Files of this example, in the [`lab-snippets`]({{< github-url repo="lab-snippets" >}}) repository (cf. [how to set it up, and run snippets](../#/lab-snippets)):
 
@@ -442,7 +475,7 @@ outputs = ["Reveal"]
 
 {{< slide id="test-deepeval-output" >}}
 
-## Example 1: Testing the Letter Scoring System with DeepEval (pt. 7)
+## Example 1: Testing the Letter Scoring System with DeepEval (pt. 8)
 
 {{% multicol %}}
 {{% col class="col-7" %}}
