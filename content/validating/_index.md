@@ -549,7 +549,7 @@ E     automatique), as well as the temporal sequencing ('then') …)
 ## Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 2)
 
 {{% multicol %}}
-{{% col class="col-5" %}}
+{{% col class="col-6" %}}
 {{% small "85%" %}}
 2. Deterministic scorers are _functions_ decorated with `@scorer`, whose parameters are _named_ after what they need (`inputs`, `outputs`, `expectations`, `trace`):
 
@@ -561,7 +561,7 @@ E     automatique), as well as the temporal sequencing ('then') …)
     - scorers _return_ verdicts (`True`/`False`) rather than `assert`ing them: a `False` does not stop the evaluation
 {{% /small %}}
 {{% /col %}}
-{{% col class="col-7" %}}
+{{% col class="col-6" %}}
 {{< image src="./mlflow-scorer-anatomy.svg" max-h="72vh" max-w="100%" alt="Runtime content of the evaluation of one entry of data, for Mario Rossi. The entry is a dict with inputs (letter_text, the text of the letter) and expectations written by humans: applicant name Mario Rossi, author name Alessandro Bianchi, author email alessandro.bianchi@example.edu, min score 4. The inputs are passed as keyword arguments to predict_fn, the system under test, which calls the LLM and returns a plain dict via model_dump: outputs, with applicant name Mario Rossi, author name and email, and score 5. Below, MLflow calls each @scorer function filling its parameters by name with outputs and expectations: names_and_email compares the three fields with ==, joined by and, and returns True; score_in_range checks 4 <= 5 <= 5 and returns True. Unlike an assert, a scorer returns its verdict, which MLflow logs as feedback on the entry before going on with the other scorers and entries." >}}
 {{% /col %}}
 {{% /multicol %}}
@@ -652,6 +652,24 @@ E     automatique), as well as the temporal sequencing ('then') …)
 {{% /small %}}
 {{% /col %}}
 {{% /multicol %}}
+
+---
+
+{{< slide id="evaluate-mlflow-ui-traces" >}}
+
+## Example 1 (bis): Evaluating the Letter Scoring System with MLflow (pt. 7)
+
+{{< image src="./mlflow-ui-evals.png" max-h="45vh" max-w="100%" alt="Screenshot of the MLflow UI (version 3.17), Traces page of the letter-scoring experiment: a table with one row per trace, i.e. per letter scored in each of three evaluation runs (Mario Rossi, Jean Dupont, Mohammed Ali, three times each). Besides duration (12 to 30 seconds), state (OK) and tokens (about 1200 to 1500), there is one column per expectation (applicant_name, author_email, author_name, max_score, min_score, relationship_with_applicant) and one per scorer (groundedness, names_and_email, relationship, score_in_range). names_and_email is True everywhere but once; score_in_range is False everywhere; judges' verdicts vary across runs (True, False, or Yes in an older run), and are empty in the runs where the judge call failed." >}}
+
+{{% small "85%" %}}
+- _Traces_ page of the experiment: one row per _trace_, i.e. per letter scored, across __all__ runs (here: 3 runs $\times$ 3 letters)
+    + one column per _expectation_ (`applicant_name`, `min_score`, ...) and per _scorer_ (`groundedness`, `names_and_email`, ...)
+- Reading the table by _column_ shows how each scorer behaves across letters _and_ runs:
+    + `score_in_range` is `False` everywhere: a _systematic_ defect (the model ignores the 0–5 scale), not bad luck
+    + `names_and_email` fails only once: a _flaky_ extraction, which only repetition reveals
+    + judges' verdicts change across runs for the same letter: both the judged outputs _and_ the judges are _non-deterministic_
+    + empty cells: the judge call _failed_ (an error, not a `False`), so there is _no_ verdict; `Yes` instead of `True`: an older run, where verdicts were strings
+{{% /small %}}
 
 ---
 
