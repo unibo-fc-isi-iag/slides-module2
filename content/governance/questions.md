@@ -51,23 +51,25 @@ Labels identify the primary learning target: **notions** (knowledge), **reasonin
 
 16. **[reasoning; theoretical]** Why might a model that leads a public benchmark or leaderboard perform poorly in your application? Discuss benchmark saturation, contamination, changing test conditions, task mismatch, and the difference between a reported capability and a dependable workflow outcome.
 
-17. **[know-how; practical]** How would you compare several models for scoring applicants' letters? Design a small evaluation that considers a human reference, repeated runs, disagreement, invalid outputs, latency, and cost, and explain how you would choose a model and know when to revisit the choice.
+17. **[reasoning; theoretical]** What can an agentic benchmark establish about an agent's capabilities? Discuss the influence of the harness, task representation, repeated-run reliability, and the way the goal was achieved.
+
+18. **[know-how; practical]** How would you compare several models for scoring applicants' letters? Design a small evaluation that considers a human reference, repeated runs, disagreement, invalid outputs, latency, and cost, and explain how you would choose a model and know when to revisit the choice.
 
 ## Human responsibility and oversight
 
-18. **[reasoning; theoretical]** What does it mean to adapt a process or its users to an AI system? Contrast an explicit, contestable change to an admission procedure with a silent change that favours what the model handles well. Who should be able to notice and challenge such adaptations?
+19. **[reasoning; theoretical]** What does it mean to adapt a process or its users to an AI system? Contrast an explicit, contestable change to an admission procedure with a silent change that favours what the model handles well. Who should be able to notice and challenge such adaptations?
 
-19. **[reasoning; theoretical]** Why can placing a human “in the loop” fail to provide meaningful oversight? Explain the responsibility gap, automation bias, artificial salience, and false certainty, and how a nominal approver can end up bearing blame without real control.
+20. **[reasoning; theoretical]** Why can placing a human “in the loop” fail to provide meaningful oversight? Explain the responsibility gap, automation bias, artificial salience, and false certainty, and how a nominal approver can end up bearing blame without real control.
 
-20. **[know-how; practical]** Design the committee's review of AI-extracted facts and suggested scores so that members can exercise independent judgement. Explain what evidence they see, when they see the AI's ranking, how uncertainty and overrides are handled, and how you would detect rubber-stamping over time.
+21. **[know-how; practical]** Design the committee's review of AI-extracted facts and suggested scores so that members can exercise independent judgement. Explain what evidence they see, when they see the AI's ranking, how uncertainty and overrides are handled, and how you would detect rubber-stamping over time.
 
-21. **[know-how; practical]** What would you put in a governance decision record before deploying an admission assistant? Explain how a colleague could reconstruct the regulatory classification, alternatives, deployment and model choice, evaluation evidence, human responsibilities, monitoring plan, and conditions that trigger reconsideration.
+22. **[know-how; practical]** What would you put in a governance decision record before deploying an admission assistant? Explain how a colleague could reconstruct the regulatory classification, alternatives, deployment and model choice, evaluation evidence, human responsibilities, monitoring plan, and conditions that trigger reconsideration.
 
 ## Scope and coverage
 
 | Topic | Questions |
 |---|---|
-| Governance as explicit engineering choices; five trade-off dimensions; decision record | 1–2, 21 |
+| Governance as explicit engineering choices; five trade-off dimensions; decision record | 1–2, 22 |
 | Cloud, hosted open models, on-premise and hybrid deployment; cost and data flows | 3–4 |
 | GDPR, AI Act, national rules, institutional policies, contracts and their interaction | 5–9 |
 | Personal data, provider arrangements, transfers, retention, impact and automated decisions | 6 |
@@ -76,8 +78,9 @@ Labels identify the primary learning target: **notions** (knowledge), **reasonin
 | Exact-checkpoint licensing, derivatives, data and distribution | 12 |
 | Sovereignty, European and Italian model initiatives, capability evidence and maintenance | 13 |
 | Agentic technique selection and its trade-offs | 14 |
-| Model documentation, constraints, benchmarks and task-specific comparison | 15–17 |
-| Enveloping, accountability, biases and meaningful human oversight | 18–20 |
-| Comparing models and writing a governance decision record (lecture exercises) | 17, 21 |
+| Model documentation, constraints, benchmarks and task-specific comparison | 15–18 |
+| Agentic benchmarks, harness effects, representation, pass^k, saturation and contamination | 17 |
+| Enveloping, accountability, biases and meaningful human oversight | 19–21 |
+| Comparing models and writing a governance decision record (lecture exercises) | 18, 22 |
 
 The coverage guide identifies areas to consider when studying; it is not a required answer outline. Current prices, provider offerings, legal deadlines, model releases, benchmark scores, and initiative names are examples to verify when applying the ideas, not facts to recite from the slides.

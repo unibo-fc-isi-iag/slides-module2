@@ -767,7 +767,7 @@ As models _saturate_ classic benchmarks, new ones try to measure what models __c
 {{% small "90%" %}}
 - __ARC-AGI__ ([Chollet, 2019](https://arxiv.org/abs/1911.01547)): intelligence as _skill-acquisition efficiency_, measured on visual puzzles that are easy for humans, and require _abstracting_ rules from a few examples
     + [ARC-AGI-2](https://arxiv.org/abs/2505.11831) (2025) raised the difficulty; the [ARC Prize 2025](https://arcprize.org/blog/arc-prize-2025-results-analysis) grand prize went _unclaimed_
-    + [ARC-AGI-3](https://arcprize.org/blog/arc-agi-3-launch) (March 2026) is _interactive_: cf. the [agentic benchmarks](../agents/#/agentic-benchmarks) of the agents lecture, and the [leaderboard](#/arc-agi-3-leaderboard) below
+    + [ARC-AGI-3](https://arcprize.org/blog/arc-agi-3-launch) (March 2026) is _interactive_, i.e. an [agentic benchmark](#/agentic-benchmarks): cf. the [leaderboard](#/arc-agi-3-leaderboard) below
 - __Humanity's Last Exam__ ([Phan et al., 2025](https://arxiv.org/abs/2501.14249)): 2,500 expert-written questions across disciplines, designed to be _un-googleable_
     + best models went from single digits (early 2025) to ~60% (cf. [Artificial Analysis](https://artificialanalysis.ai/evaluations/humanitys-last-exam), September 2026)
 - __METR's time horizon__ ([Kwa et al., 2025](https://arxiv.org/abs/2503.14499)): the _length_ of tasks (in human-expert time) that an agent completes with 50% success
@@ -826,6 +826,35 @@ As models _saturate_ classic benchmarks, new ones try to measure what models __c
     + at a cost of thousands to tens of thousands of dollars per full run; humans solve all environments
 
 <small>Source: [ARC Prize leaderboard](https://arcprize.org/leaderboard), retrieved October 2026</small>
+
+---
+
+{{< slide id="agentic-benchmarks" >}}
+
+## Agentic benchmarks: how good are [agents](../agents/), in general?
+
+{{% small "90%" %}}
+
+{{% small "80%" %}}
+
+| Benchmark | What the agent must do | At release |
+|---|---|---|
+| [GAIA](https://arxiv.org/abs/2311.12983) (2023) | answer real-world questions, combining Web search, files, and tools | humans 92%, GPT-4 with plugins 15% |
+| [WebArena](https://arxiv.org/abs/2307.13854) (2023) | complete tasks on realistic (self-hosted) Web sites, keeping track of the task state | humans 78%, best GPT-4 agent 14% |
+| [AgentBench](https://arxiv.org/abs/2308.03688) (2023) | pursue goals in 8 environments (OS, databases, games, Web, ...) over many turns | large gap between commercial and open models |
+| [SWE-bench](https://www.swebench.com/) (2023) | fix _real_ GitHub issues, i.e. build a working model of a code base | a few % (now much higher, cf. coding agents) |
+| [$\tau$-bench](https://arxiv.org/abs/2406.12045) (2024) | serve simulated users via tools, following domain _policies_ | pass$^8$ < 25% in retail |
+| [ARC-AGI-3](https://arcprize.org/arc-agi/3) (2026) | explore _novel_ interactive environments, infer goals and dynamics, plan | humans 100%, frontier AI < 1% ([March 2026](https://arxiv.org/abs/2603.24621)); best verified in Oct 2026: 62.7% ([leaderboard](https://arcprize.org/leaderboard)) |
+
+{{% /small %}}
+
+- __Representation__ is the bottleneck: agents fail when they cannot _build_, _maintain_, _verify_, and _revise_ the right representation of the task (its state, goals, rules, and the effects of actions)
+    + e.g. on a variant of the ARC-AGI-3 environment TR87, Claude Opus 4.6 scores 0% with no harness and 97.1% within a _hand-crafted_ harness, yet 0% under both on BP35 ([ARC-AGI-3 report](https://arxiv.org/abs/2603.24621), §4): a hand-crafted harness can make or break a task, but does not _generalise_
+    + whereas a _general-purpose_ harness (keeping reasoning state, compacting the conversation) lifts GPT-6 Astra from 54.8% to 99.9% on the whole benchmark ([leaderboard](https://arcprize.org/leaderboard), Oct 2026): the surrounding software matters as much as the model
+- __Success__ without governance is not trustworthy _agency_: success rates say nothing about _how_ the goal was reached (policies, side effects, costs)
+- Benchmarks _saturate_ and leak into training data: they help _choosing_ models, but __your own__ evaluations (cf. [evaluating agents](../agents/#/evaluating-agents)) are what tells whether _your_ agent works
+
+{{% /small %}}
 
 ---
 
@@ -1529,7 +1558,9 @@ Files of this solution, in the [`lab-snippets`]({{< github-url repo="lab-snippet
 
 16. [_reasoning, theoretical_] Why might a model that leads a public benchmark or leaderboard perform poorly in your application? Discuss benchmark saturation, contamination, changing test conditions, task mismatch, and the difference between a reported capability and a dependable workflow outcome.
 
-17. [_know-how, practical_] How would you compare several models for scoring applicants' letters? Design a small evaluation that considers a human reference, repeated runs, disagreement, invalid outputs, latency, and cost, and explain how you would choose a model and know when to revisit the choice.
+17. [_reasoning, theoretical_] What can an agentic benchmark establish about an agent's capabilities? Discuss the influence of the harness, task representation, repeated-run reliability, and the way the goal was achieved.
+
+18. [_know-how, practical_] How would you compare several models for scoring applicants' letters? Design a small evaluation that considers a human reference, repeated runs, disagreement, invalid outputs, latency, and cost, and explain how you would choose a model and know when to revisit the choice.
 
 {{% /small %}}
 
@@ -1541,13 +1572,13 @@ Files of this solution, in the [`lab-snippets`]({{< github-url repo="lab-snippet
 
 {{% small "80%" %}}
 
-18. [_reasoning, theoretical_] What does it mean to adapt a process or its users to an AI system? Contrast an explicit, contestable change to an admission procedure with a silent change that favours what the model handles well. Who should be able to notice and challenge such adaptations?
+19. [_reasoning, theoretical_] What does it mean to adapt a process or its users to an AI system? Contrast an explicit, contestable change to an admission procedure with a silent change that favours what the model handles well. Who should be able to notice and challenge such adaptations?
 
-19. [_reasoning, theoretical_] Why can placing a human “in the loop” fail to provide meaningful oversight? Explain the responsibility gap, automation bias, artificial salience, and false certainty, and how a nominal approver can end up bearing blame without real control.
+20. [_reasoning, theoretical_] Why can placing a human “in the loop” fail to provide meaningful oversight? Explain the responsibility gap, automation bias, artificial salience, and false certainty, and how a nominal approver can end up bearing blame without real control.
 
-20. [_know-how, practical_] Design the committee's review of AI-extracted facts and suggested scores so that members can exercise independent judgement. Explain what evidence they see, when they see the AI's ranking, how uncertainty and overrides are handled, and how you would detect rubber-stamping over time.
+21. [_know-how, practical_] Design the committee's review of AI-extracted facts and suggested scores so that members can exercise independent judgement. Explain what evidence they see, when they see the AI's ranking, how uncertainty and overrides are handled, and how you would detect rubber-stamping over time.
 
-21. [_know-how, practical_] What would you put in a governance decision record before deploying an admission assistant? Explain how a colleague could reconstruct the regulatory classification, alternatives, deployment and model choice, evaluation evidence, human responsibilities, monitoring plan, and conditions that trigger reconsideration.
+22. [_know-how, practical_] What would you put in a governance decision record before deploying an admission assistant? Explain how a colleague could reconstruct the regulatory classification, alternatives, deployment and model choice, evaluation evidence, human responsibilities, monitoring plan, and conditions that trigger reconsideration.
 
 {{% /small %}}
 

@@ -13,7 +13,7 @@ Covered but not in this map: `genai` (Generative AI 101, intro lecture; incl. ag
                 - [x] quantization (e.g. GGUF) and model size vs. VRAM/RAM — `llmaas`
         * [x] Model zoo — `llmaas`
             + [x] how to choose a model for a given task — `governance`
-                - [x] how to evaluate models — `governance` (benchmarks, leaderboards, task-specific evaluation; exercise 1)
+                - [x] how to evaluate models — `governance` (benchmarks, leaderboards, agentic benchmarks, task-specific evaluation; exercise 1)
             + [x] italian / european initiatives for open-models (maturity, issues, etc.) — `governance`
                 - [x] eg. OpenLLM, ALT-EDIC, LLMs4EU, Minerva — `governance`
             + [x] open weights vs. open source: licensing of models _(proposed)_ — `governance`
@@ -41,7 +41,9 @@ Covered but not in this map: `genai` (Generative AI 101, intro lecture; incl. ag
     - Topics:
         * [x] Agentic metaphor: tools for perception&actuation, LLM for deliberation, agents as controllers — `agents`
             + [x] excursis classical agents vs. LLM agents: autonomy, BDI-style perceive/deliberate/act, what LLMs actually replace — `agents`
-            + [x] LLMs are not agents by themselves: agent = controller + LLM + tools + memory + policies; intelligence vs. autonomy vs. agency (Floridi 2025) — `agents` (recalled from `genai`)
+            + [x] perception and actuation as function/procedure calls, backed by physical devices or other software; deliberation from memory + current percepts + goals — `agents` (robot-vacuum figures)
+            + [x] how complex a world representation can be (geometric, topological, semantic, BDI), and why hand-written ones are costly — `agents` (robot-vacuum figure)
+            + [x] LLMs are not agents by themselves: agent = controller + LLM + tools + memory + policies; LLM-based agents commonly employ a ReAct-like loop — `agents` (recalled from `genai`)
         * [x] Spectrum of autonomy: workflows (code controls the flow) vs. agents (LLM controls the flow); least autonomy that does the job (cf. Anthropic's "Building effective agents") — `agents`
         * [x] Functions as tools (importance of documentation) — `agents` (good-tools table, cross-provider landscape)
         * [x] Building an agent that calls a tool from scratch — `agents` (example 1)
@@ -49,7 +51,7 @@ Covered but not in this map: `genai` (Generative AI 101, intro lecture; incl. ag
         * [x] MCP protocol, MCP gateway — `agents` (example 2: FastMCP server, MCP Inspector, langchain-mcp-adapters)
         * [x] Agents with tools with LangChain — `agents` (example 1 bis, `create_agent`)
         * [x] Evaluating agents: trajectories, tool-call correctness, regression tests — `agents` (example 3, pytest)
-            + [x] agentic benchmarks (GAIA, WebArena, AgentBench, SWE-bench, ARC-AGI-3): representation as the bottleneck; success without governance is not trustworthy agency — `agents` (+ τ-bench, harness effect on ARC-AGI-3) (cf. keynote "From Language to Agency", SKILLED-LLMs 2026)
+            + [x] agentic benchmarks (GAIA, WebArena, AgentBench, SWE-bench, ARC-AGI-3): representation as the bottleneck; success without governance is not trustworthy agency — `governance` (+ τ-bench, harness effect on ARC-AGI-3; pointed to from `agents`) (cf. keynote "From Language to Agency", SKILLED-LLMs 2026)
         * [x] LLMs can't plan, but can help planning (LLM-Modulo, PlanBench): plans vs. plan-shaped text; LLMs as translators, critics, heuristic sources; external validation — `agents` (+ plan before acting) (cf. keynote "From Language to Agency", SKILLED-LLMs 2026)
         * [x] Security of agentic systems: prompt injection, least privilege for tools, sandboxing tool execution, secrets out of context — `agents` (+ lethal trifecta)
             + [x] tools change the risk profile: read-only (information), write-enabled (action), external (dependency), institutional (accountability) risks — `agents` (cf. keynote "From Language to Agency", SKILLED-LLMs 2026)
@@ -110,7 +112,7 @@ Covered but not in this map: `genai` (Generative AI 101, intro lecture; incl. ag
             + [x] regulation: EU AI Act, GDPR, UniBo GenAI policy — `governance` (+ Italian L. 132/2025)
         * [x] guidelines for technology selection upon use case patterns — `governance`
             + [x] prompting vs. RAG vs. fine-tuning — `governance`
-        * [x] detail on model evaluation: model cards and model evaluation (maybe mention ARC-AGI, and other benchmarks?) — `governance`
+        * [x] detail on model evaluation: model cards and model evaluation (maybe mention ARC-AGI, and other benchmarks?) — `governance` (frontier benchmarks: ARC-AGI, HLE, METR time horizons; agentic benchmarks)
         * [x] Enveloping (Floridi): the world adapting to AI; bad (silent adaptation) vs. good (explicit, contestable representations) enveloping _(proposed)_ (cf. keynote "From Language to Agency", SKILLED-LLMs 2026) — `governance` (+ examples in the LLM era, running example)
         * [x] Responsibility remains human: biases in LLM-agent use (over-trust, artificial salience, false certainty) and countermeasures _(proposed)_ (cf. keynote "From Language to Agency", SKILLED-LLMs 2026) — `governance` (+ responsibility gap, moral crumple zone, AI Act Art. 14(4)(b); Exercise 2 extended)
     - Exercises:

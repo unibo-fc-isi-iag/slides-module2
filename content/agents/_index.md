@@ -18,7 +18,7 @@ outputs = ["Reveal"]
 2. [Tools](#/tools-concept): functions the LLM can _ask_ to call, and why their _documentation_ matters
 3. [The ReAct loop](#/react): building an agent [from scratch](#/agent-openai), then [with LangChain](#/agent-langchain)
 4. [The Model Context Protocol (MCP)](#/mcp): tools as _servers_, hosts as _clients_, and gateways
-5. [Evaluating agents](#/evaluating-agents): trajectories, tool-call correctness, and [agentic benchmarks](#/agentic-benchmarks)
+5. [Evaluating agents](#/evaluating-agents): trajectories and tool-call correctness (for agentic _benchmarks_, cf. the [governance lecture](../governance/#/agentic-benchmarks))
 6. [Can LLM agents plan?](#/planning): plan-shaped text vs. plans, and the LLM-Modulo approach
 7. [Security of agentic systems](#/security): risk profiles of tools, prompt injection, mitigations
 8. Exercises on the [running example](../#/running-example): [read-only tools to inspect applications](#/exercise-inspect), [tools to take decisions](#/exercise-decide), [MCP gateway](#/exercise-gateway)
@@ -703,35 +703,6 @@ Files of this example, in the [`lab-snippets`]({{< github-url repo="lab-snippets
     - checking that answers are _grounded_ on tool results (and that the agent admits what it does not know) is a job for [LLM-as-a-Judge](../validating/#/llm-as-a-judge)
 
 5. Off-the-shelf support for agent evaluation: [DeepEval](https://deepeval.com/docs/metrics-tool-correctness) (tool correctness, task completion), [agentevals](https://github.com/langchain-ai/agentevals) (trajectory matching, LLM-judged trajectories), [MLflow tracing](https://mlflow.org/docs/latest/genai/tracing/) (inspect and score traces)
-
----
-
-{{< slide id="agentic-benchmarks" >}}
-
-## Agentic benchmarks: how good are agents, in general?
-
-{{% small "90%" %}}
-
-{{% small "80%" %}}
-
-| Benchmark | What the agent must do | At release |
-|---|---|---|
-| [GAIA](https://arxiv.org/abs/2311.12983) (2023) | answer real-world questions, combining Web search, files, and tools | humans 92%, GPT-4 with plugins 15% |
-| [WebArena](https://arxiv.org/abs/2307.13854) (2023) | complete tasks on realistic (self-hosted) Web sites, keeping track of the task state | humans 78%, best GPT-4 agent 14% |
-| [AgentBench](https://arxiv.org/abs/2308.03688) (2023) | pursue goals in 8 environments (OS, databases, games, Web, ...) over many turns | large gap between commercial and open models |
-| [SWE-bench](https://www.swebench.com/) (2023) | fix _real_ GitHub issues, i.e. build a working model of a code base | a few % (now much higher, cf. coding agents) |
-| [$\tau$-bench](https://arxiv.org/abs/2406.12045) (2024) | serve simulated users via tools, following domain _policies_ | pass$^8$ < 25% in retail |
-| [ARC-AGI-3](https://arcprize.org/arc-agi/3) (2026) | explore _novel_ interactive environments, infer goals and dynamics, plan | humans 100%, frontier AI < 1% ([March 2026](https://arxiv.org/abs/2603.24621)); best verified in Oct 2026: 62.7% ([leaderboard](https://arcprize.org/leaderboard)) |
-
-{{% /small %}}
-
-- __Representation__ is the bottleneck: agents fail when they cannot _build_, _maintain_, _verify_, and _revise_ the right representation of the task (its state, goals, rules, and the effects of actions)
-    + e.g. on a variant of the ARC-AGI-3 environment TR87, Claude Opus 4.6 scores 0% with no harness and 97.1% within a _hand-crafted_ harness, yet 0% under both on BP35 ([ARC-AGI-3 report](https://arxiv.org/abs/2603.24621), §4): a hand-crafted harness can make or break a task, but does not _generalise_
-    + whereas a _general-purpose_ harness (keeping reasoning state, compacting the conversation) lifts GPT-6 Astra from 54.8% to 99.9% on the whole benchmark ([leaderboard](https://arcprize.org/leaderboard), Oct 2026): the surrounding software matters as much as the model
-- __Success__ without governance is not trustworthy _agency_: success rates say nothing about _how_ the goal was reached (policies, side effects, costs)
-- Benchmarks _saturate_ and leak into training data: they help _choosing_ models (cf. the [governance lecture](../governance/)), but __your own__ evaluations are what tells whether _your_ agent works
-
-{{% /small %}}
 
 {{% /section %}}
 
@@ -1499,11 +1470,9 @@ Files of this solution, on the `master` branch of [`lab-snippets`]({{< github-ur
 
 16. [_know-how, practical_] How would you test an agent's tool selection, arguments, efficiency, and handling of unavailable information? Explain how you would separate agent failures from tool or external-service failures.
 
-17. [_reasoning, theoretical_] What can an agentic benchmark establish about an agent's capabilities? Discuss the influence of the harness, task representation, repeated-run reliability, and the way the goal was achieved.
+17. [_reasoning, theoretical_] What distinguishes an executable plan from a plausible description of steps? Explain how explicit states, preconditions, and effects help assess a proposed plan.
 
-18. [_reasoning, theoretical_] What distinguishes an executable plan from a plausible description of steps? Explain how explicit states, preconditions, and effects help assess a proposed plan.
-
-19. [_know-how, theoretical_] How could you combine an LLM with external planners or validators to solve a planning task? Explain the generate–test–critique approach and the limits of the guarantees it provides.
+18. [_know-how, theoretical_] How could you combine an LLM with external planners or validators to solve a planning task? Explain the generate–test–critique approach and the limits of the guarantees it provides.
 
 {{% /small %}}
 
@@ -1515,15 +1484,15 @@ Files of this solution, on the `master` branch of [`lab-snippets`]({{< github-ur
 
 {{% small "80%" %}}
 
-20. [_reasoning, theoretical_] How does adding tools change an LLM-based system's risks? Is an agent with only read-only tools necessarily harmless?
+19. [_reasoning, theoretical_] How does adding tools change an LLM-based system's risks? Is an agent with only read-only tools necessarily harmless?
 
-21. [_know-how, theoretical_] How would you protect an agent that reads untrusted documents, accesses private data, and communicates externally? Explain direct and indirect prompt injection, and distinguish prompt-level mitigations from enforced restrictions.
+20. [_know-how, theoretical_] How would you protect an agent that reads untrusted documents, accesses private data, and communicates externally? Explain direct and indirect prompt injection, and distinguish prompt-level mitigations from enforced restrictions.
 
-22. [_know-how, practical_] How would you implement human approval for selected tool calls in an agent framework? Explain what the reviewer must see and how approval, editing, and rejection affect execution.
+21. [_know-how, practical_] How would you implement human approval for selected tool calls in an agent framework? Explain what the reviewer must see and how approval, editing, and rejection affect execution.
 
-23. [_reasoning, theoretical_] Why does idempotency matter for tools that change state? Compare recording a decision with sending a notification, and explain what could go wrong after a timeout or retry.
+22. [_reasoning, theoretical_] Why does idempotency matter for tools that change state? Compare recording a decision with sending a notification, and explain what could go wrong after a timeout or retry.
 
-24. [_know-how, theoretical_] How would you test that an agent cannot perform an unauthorised action, even if a document tells it the action was already approved? Distinguish testing the agent's proposals from testing the actual effects and the controls around execution.
+23. [_know-how, theoretical_] How would you test that an agent cannot perform an unauthorised action, even if a document tells it the action was already approved? Distinguish testing the agent's proposals from testing the actual effects and the controls around execution.
 
 {{% /small %}}
 

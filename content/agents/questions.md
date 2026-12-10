@@ -49,23 +49,21 @@ Labels identify the primary learning target: **notions** (knowledge), **reasonin
 
 16. **[know-how; practical]** How would you test an agent's tool selection, arguments, efficiency, and handling of unavailable information? Explain how you would separate agent failures from tool or external-service failures.
 
-17. **[reasoning; theoretical]** What can an agentic benchmark establish about an agent's capabilities? Discuss the influence of the harness, task representation, repeated-run reliability, and the way the goal was achieved.
+17. **[reasoning; theoretical]** What distinguishes an executable plan from a plausible description of steps? Explain how explicit states, preconditions, and effects help assess a proposed plan.
 
-18. **[reasoning; theoretical]** What distinguishes an executable plan from a plausible description of steps? Explain how explicit states, preconditions, and effects help assess a proposed plan.
-
-19. **[know-how; theoretical]** How could you combine an LLM with external planners or validators to solve a planning task? Explain the generate–test–critique approach and the limits of the guarantees it provides.
+18. **[know-how; theoretical]** How could you combine an LLM with external planners or validators to solve a planning task? Explain the generate–test–critique approach and the limits of the guarantees it provides.
 
 ## Security and actions with consequences
 
-20. **[reasoning; theoretical]** How does adding tools change an LLM-based system's risks? Is an agent with only read-only tools necessarily harmless?
+19. **[reasoning; theoretical]** How does adding tools change an LLM-based system's risks? Is an agent with only read-only tools necessarily harmless?
 
-21. **[know-how; theoretical]** How would you protect an agent that reads untrusted documents, accesses private data, and communicates externally? Explain direct and indirect prompt injection, and distinguish prompt-level mitigations from enforced restrictions.
+20. **[know-how; theoretical]** How would you protect an agent that reads untrusted documents, accesses private data, and communicates externally? Explain direct and indirect prompt injection, and distinguish prompt-level mitigations from enforced restrictions.
 
-22. **[know-how; practical]** How would you implement human approval for selected tool calls in an agent framework? Explain what the reviewer must see and how approval, editing, and rejection affect execution.
+21. **[know-how; practical]** How would you implement human approval for selected tool calls in an agent framework? Explain what the reviewer must see and how approval, editing, and rejection affect execution.
 
-23. **[reasoning; theoretical]** Why does idempotency matter for tools that change state? Compare recording a decision with sending a notification, and explain what could go wrong after a timeout or retry.
+22. **[reasoning; theoretical]** Why does idempotency matter for tools that change state? Compare recording a decision with sending a notification, and explain what could go wrong after a timeout or retry.
 
-24. **[know-how; theoretical]** How would you test that an agent cannot perform an unauthorised action, even if a document tells it the action was already approved? Distinguish testing the agent's proposals from testing the actual effects and the controls around execution.
+23. **[know-how; theoretical]** How would you test that an agent cannot perform an unauthorised action, even if a document tells it the action was already approved? Distinguish testing the agent's proposals from testing the actual effects and the controls around execution.
 
 ## Scope and coverage
 
@@ -77,7 +75,7 @@ Labels identify the primary learning target: **notions** (knowledge), **reasonin
 | Tool names, descriptions, schemas, units, useful results, actionable errors | 4, 7 |
 | Tool overload, deferred discovery, selection, tools exposed as code | 5 |
 | ReAct, call IDs, history ordering, multiple calls, dependencies, recovery, bounded execution | 6 |
-| Strict arguments versus valid values, allow-lists, path/query restrictions | 7, 9, 21 |
+| Strict arguments versus valid values, allow-lists, path/query restrictions | 7, 9, 20 |
 | From-scratch controller versus LangChain, schema derivation, middleware, limits, message state | 6, 8 |
 | Read-only document tools, extraction inside tools, multimodality, caching, deterministic computations | 9 |
 | MCP interoperability, host/client/server, tools/resources/prompts, discovery and invocation | 10, 11 |
@@ -86,17 +84,16 @@ Labels identify the primary learning target: **notions** (knowledge), **reasonin
 | Gateways, aggregation, name clashes, profiles, secrets, logs, server outages, enforcement boundaries | 13 |
 | Third-party dependencies, tool poisoning, changing descriptions, pinning and review | 14 |
 | Final answers versus trajectories, grounding, forbidden calls, order, strict/unordered/partial matching | 15, 16 |
-| Tool isolation, mocked services, regression tests, repeated runs, unavailable or ambiguous information | 16, 24 |
-| Agentic benchmarks, task diversity, harness effects, representation, pass^k, saturation and contamination | 17 |
-| Classical planning, explicit world models, executable plans versus generated text, formal-domain evaluation | 18 |
-| LLM-Modulo, hard/soft/policy critics, translators, heuristics, model drafting, verification before action | 19 |
-| Information, action, dependency, institutional and physical risks | 20 |
-| Direct/indirect injection, private data plus untrusted content plus external communication | 21 |
-| Least privilege, sandboxing, validation, secrets out of context, delimiters, logging | 7, 13, 21 |
-| Human approval in the controller, pause/resume, reviewed arguments, rejection handling | 22, 24 |
-| Write-enabled tools, idempotent updates, non-idempotent effects, retry hazards | 23 |
-| Simulated human decisions, temporary outputs, adversarial documents, deterministic gateway-policy tests | 24 |
-| Exercises: document inspection, decision tools, and a shared MCP gateway | 9, 13, 16, 21–24 |
+| Tool isolation, mocked services, regression tests, repeated runs, unavailable or ambiguous information | 16, 23 |
+| Classical planning, explicit world models, executable plans versus generated text, formal-domain evaluation | 17 |
+| LLM-Modulo, hard/soft/policy critics, translators, heuristics, model drafting, verification before action | 18 |
+| Information, action, dependency, institutional and physical risks | 19 |
+| Direct/indirect injection, private data plus untrusted content plus external communication | 20 |
+| Least privilege, sandboxing, validation, secrets out of context, delimiters, logging | 7, 13, 20 |
+| Human approval in the controller, pause/resume, reviewed arguments, rejection handling | 21, 23 |
+| Write-enabled tools, idempotent updates, non-idempotent effects, retry hazards | 22 |
+| Simulated human decisions, temporary outputs, adversarial documents, deterministic gateway-policy tests | 23 |
+| Exercises: document inspection, decision tools, and a shared MCP gateway | 9, 13, 16, 20–23 |
 
 The coverage guide identifies areas to consider when studying; it is not a required answer outline. Questions concern reusable designs and failure modes, rather than recall of particular tools, candidates, or benchmark results.
 
