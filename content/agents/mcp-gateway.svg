@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" font-family="Signika Negative, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#222">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 700" font-family="Signika Negative, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#222">
+<!-- icons: Font Awesome Free (fontawesome.com, CC BY 4.0); MCP logo (modelcontextprotocol.io) -->
+<defs id="icons"><symbol id="i-cloud" viewBox="0 0 576 512"><path d="M0 336c0 79.5 64.5 144 144 144l304 0c70.7 0 128-57.3 128-128 0-51.6-30.5-96.1-74.5-116.3 6.7-13.1 10.5-28 10.5-43.7 0-53-43-96-96-96-17.7 0-34.2 4.8-48.4 13.1-24.1-45.8-72.2-77.1-127.6-77.1-79.5 0-144 64.5-144 144 0 8 .7 15.9 1.9 23.5-56.9 19.2-97.9 73.1-97.9 136.5z"/></symbol><symbol id="i-laptop-code" viewBox="0 0 640 512"><path d="M64 96c0-35.3 28.7-64 64-64l384 0c35.3 0 64 28.7 64 64l0 240-64 0 0-240-384 0 0 240-64 0 0-240zM0 403.2C0 392.6 8.6 384 19.2 384l601.6 0c10.6 0 19.2 8.6 19.2 19.2 0 42.4-34.4 76.8-76.8 76.8L76.8 480C34.4 480 0 445.6 0 403.2zM281 209l-31 31 31 31c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-48-48c-9.4-9.4-9.4-24.6 0-33.9l48-48c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9zM393 175l48 48c9.4 9.4 9.4 24.6 0 33.9l-48 48c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l31-31-31-31c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"/></symbol><symbol id="i-mcp" viewBox="14 10 150 160" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"><path d="M23.6 85.25L86.2 22.65C94.85 14 108.86 14 117.5 22.65C126.15 31.29 126.15 45.31 117.5 53.95L70.23 101.23"/><path d="M70.88 100.58L117.5 53.95C126.15 45.31 140.16 45.31 148.81 53.95L149.13 54.28C157.78 62.92 157.78 76.94 149.13 85.58L92.51 142.2C89.63 145.08 89.63 149.75 92.51 152.63L104.14 164.26"/><path d="M101.85 38.3L55.55 84.6C46.91 93.24 46.91 107.26 55.55 115.9C64.2 124.55 78.21 124.55 86.85 115.9L133.15 69.6"/></symbol><symbol id="i-server" viewBox="0 0 448 512"><path d="M64 32C28.7 32 0 60.7 0 96l0 64c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-64c0-35.3-28.7-64-64-64L64 32zm216 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64l0 64c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-64c0-35.3-28.7-64-64-64L64 288zm216 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></symbol></defs>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
 <text x="390" y="40" font-size="28" font-weight="600">(a) direct connections</text>
 <text x="1200" y="40" font-size="28" font-weight="600">(b) via an MCP gateway</text>
@@ -21,7 +23,7 @@
 <text x="935" y="320" font-size="24" font-weight="600">MCP host</text>
 <rect x="850" y="350" width="170" height="60" rx="10" fill="#fff" stroke="#3a9a5b" stroke-width="2"/><text x="935" y="388" font-size="20">1 MCP client</text>
 <rect x="1100" y="150" width="200" height="400" rx="14" fill="#7e57c2" fill-opacity="0.15" stroke="#7e57c2" stroke-width="3"/>
-<text x="1200" y="195" font-size="24" font-weight="600">MCP gateway</text>
+<text x="1200" y="218" font-size="24" font-weight="600">MCP gateway</text>
 <g font-size="18"><text x="1200" y="250">aggregates tools</text><text x="1200" y="290">filters / renames</text><text x="1200" y="330">authenticates</text><text x="1200" y="370">stores secrets</text><text x="1200" y="410">logs every call</text><text x="1200" y="450">rate-limits</text><text x="1200" y="490">sandboxes servers</text></g>
 <line x1="1020" y1="380" x2="1100" y2="350" stroke="#555" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/>
 <g font-size="20"><rect x="1360" y="175" width="220" height="100" rx="10" fill="#e7a626" fill-opacity="0.15" stroke="#e7a626" stroke-width="3"/><text x="1470" y="232" font-weight="600">simple-tools</text>
@@ -30,4 +32,16 @@
 <g stroke="#555" stroke-width="3"><line x1="1300" y1="250" x2="1360" y2="225" marker-start="url(#a)" marker-end="url(#a)"/><line x1="1300" y1="375" x2="1360" y2="375" marker-start="url(#a)" marker-end="url(#a)"/><line x1="1300" y1="500" x2="1360" y2="525" marker-start="url(#a)" marker-end="url(#a)"/></g>
 <text x="1200" y="625" font-size="18" fill="#555">1 endpoint for the host: config, auth, and</text>
 <text x="1200" y="650" font-size="18" fill="#555">policies managed in one place</text>
+<g>
+<use href="#i-mcp" xlink:href="#i-mcp" x="1000" y="16" width="30" height="32" color="#222"/>
+<use href="#i-laptop-code" xlink:href="#i-laptop-code" x="70" y="96" width="36" height="28" fill="#3a9a5b"/>
+<use href="#i-laptop-code" xlink:href="#i-laptop-code" x="840" y="300" width="32" height="25" fill="#3a9a5b"/>
+<use href="#i-mcp" xlink:href="#i-mcp" x="1184" y="160" width="32" height="34" color="#7e57c2"/>
+<use href="#i-server" xlink:href="#i-server" x="497" y="198" width="22" height="24" fill="#b8650f"/>
+<use href="#i-server" xlink:href="#i-server" x="531" y="348" width="22" height="24" fill="#b8650f"/>
+<use href="#i-cloud" xlink:href="#i-cloud" x="516" y="498" width="28" height="24" fill="#b8650f"/>
+<use href="#i-server" xlink:href="#i-server" x="1380" y="212" width="22" height="24" fill="#b8650f"/>
+<use href="#i-server" xlink:href="#i-server" x="1412" y="362" width="22" height="24" fill="#b8650f"/>
+<use href="#i-cloud" xlink:href="#i-cloud" x="1396" y="512" width="28" height="24" fill="#b8650f"/>
+</g>
 </svg>
