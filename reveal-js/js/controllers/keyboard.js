@@ -1,4 +1,4 @@
-import { enterFullscreen } from '../utils/util'
+import { enterFullscreen } from '../utils/util.js'
 
 /**
  * Handles all reveal.js keyboard interactions.
