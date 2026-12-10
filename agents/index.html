@@ -15,7 +15,7 @@
 <link href="https://cdn.jsdelivr.net/gh/DanySK/css-blur-animation/blur.css" rel="stylesheet" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous">
 <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
-<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1796897611"></script>
+<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1796900420"></script>
 
   </head>
   <body>
@@ -41,7 +41,7 @@
 <li><a href="#/tools-concept">Tools</a>: functions the LLM can <em>ask</em> to call, and why their <em>documentation</em> matters</li>
 <li><a href="#/react">The ReAct loop</a>: building an agent <a href="#/agent-openai">from scratch</a>, then <a href="#/agent-langchain">with LangChain</a></li>
 <li><a href="#/mcp">The Model Context Protocol (MCP)</a>: tools as <em>servers</em>, hosts as <em>clients</em>, and gateways</li>
-<li><a href="#/evaluating-agents">Evaluating agents</a>: trajectories, tool-call correctness, and <a href="#/agentic-benchmarks">agentic benchmarks</a></li>
+<li><a href="#/evaluating-agents">Evaluating agents</a>: trajectories and tool-call correctness (for agentic <em>benchmarks</em>, cf. the <a href="../governance/#/agentic-benchmarks">governance lecture</a>)</li>
 <li><a href="#/planning">Can LLM agents plan?</a>: plan-shaped text vs. plans, and the LLM-Modulo approach</li>
 <li><a href="#/security">Security of agentic systems</a>: risk profiles of tools, prompt injection, mitigations</li>
 <li>Exercises on the <a href="../#/running-example">running example</a>: <a href="#/exercise-inspect">read-only tools to inspect applications</a>, <a href="#/exercise-decide">tools to take decisions</a>, <a href="#/exercise-gateway">MCP gateway</a></li>
@@ -89,6 +89,36 @@
 </li>
 </ul>
 </section>
+<section data-noprocess="" data-shortcode-slide="" id="perception-actuation">
+<h2 id="perception-and-actuation-technically">Perception and actuation, technically</h2>
+<img src="./vacuum-perception-actuation.svg" alt="A robot vacuum as an agent: on the left, perception functions returning data (bumper, cliff, dirt level, battery level, each backed by a physical sensor, plus the cleaning schedule, read from the user's app); in the middle, the agent program, a loop calling them (if the battery is below 20 go to the dock, else if the bumper is pressed turn, else if the floor is dirty clean, else drive on); on the right, actuation procedures (drive, clean, go to dock, each backed by a physical actuator, plus notify the user via the app, and save the map to the cloud)" style="max-width: calc(95 * 19.2px); max-height: calc(55 * 10.8px); object-fit: contain;">
+<ul>
+<li>To the agent program, <strong>perception</strong> and <strong>actuation</strong> are just <em>function calls</em>:
+<ul>
+<li><em>perception</em> $\rightarrow$ functions <strong>returning data</strong> (about the environment)</li>
+<li><em>actuation</em> $\rightarrow$ procedures with <strong>side effects</strong> (on the environment)</li>
+</ul>
+</li>
+<li>Behind each call: a <em>physical</em> device (via drivers), or <strong>other software</strong> (apps, Web APIs, databases, …)
+<ul>
+<li>for software agents, there is <strong>only</strong> other software: this is what <em>tools</em> will be, for LLM-based agents</li>
+</ul>
+</li>
+</ul>
+</section>
+<section data-noprocess="" data-shortcode-slide="" id="deliberation">
+<h2 id="deliberation-memory--percepts-rightarrow-next-action">Deliberation: memory + percepts $\rightarrow$ next action</h2>
+<img src="./vacuum-deliberation.svg" alt="Deliberation in a robot vacuum: the memory holds a map built from past percepts (cleaned cells, cells yet to clean, obstacles such as a couch, the dock), plus a log of past bumps and where to resume cleaning; the current percepts are battery 18, bumper false, dirt level 0.1; the goals are to clean every room, never run out of battery, and not hit obstacles; deliberation combines them: the battery is below 20 percent, so recharge first, planning the shortest path to the dock on the map, avoiding the couch, and remembering where to resume; the resulting action is go to dock, via the path; deliberation also updates the memory" style="max-width: calc(95 * 19.2px); max-height: calc(52 * 10.8px); object-fit: contain;">
+<ul>
+<li>Deliberation rarely depends on the <em>current</em> percepts only:
+<ul>
+<li><strong>memory</strong> of <em>past</em> percepts (the map, where it bumped, where to resume) is needed to decide <em>well</em></li>
+<li><strong>goals</strong> may <em>compete</em> (clean everything vs. never run out of battery): deliberation must <em>prioritise</em></li>
+</ul>
+</li>
+<li>Deliberation also <em>updates</em> the memory: the agent’s <strong>state</strong> persists across iterations of the loop</li>
+</ul>
+</section>
 <section data-noprocess="" data-shortcode-slide="" id="agents-history">
 <h2 id="agents-an-idea-at-least-30-years-old">Agents: an idea at least 30 years old</h2>
 <img src="./agents-timeline.svg" alt="Timeline 1990-2026: in 1995, AI as the study of agents (Russell and Norvig), intelligent agents (Wooldridge and Jennings), and the BDI architecture (Rao and Georgeff); in the 2000s, multi-agent systems, platforms and languages (JADE, Jason), and FIPA standards; until about 2021, world representation and deliberation are hand-written (logic, rules, ontologies, plans), costly, brittle, and for narrow domains; from 2022-23, ReAct and Toolformer, LLMs that reason and use tools, from natural language; in 2024-25, the term Agentic AI" style="max-width: calc(95 * 19.2px); max-height: calc(26 * 10.8px); object-fit: contain;">
@@ -110,6 +140,14 @@
 <p><strong>Beware</strong>: <em>agent</em> $\neq$ <em>LLM</em>: many of today’s “agentic” ideas come from the wide literature (and active research) on agents <strong>not</strong> based on LLMs (e.g. BDI, multi-agent systems, reinforcement learning)</p>
 </blockquote>
 </span>
+</section>
+<section data-noprocess="" data-shortcode-slide="" id="world-representation">
+<h2 id="how-complex-can-a-world-representation-be">How complex can a world representation be?</h2>
+<img src="./vacuum-world-representation.svg" alt="The same house, as seen by a robot vacuum, at four levels of representation: geometric (an occupancy grid: where can I move?), topological (a graph of rooms connected by doors, with the dock: how do I get there?), semantic (ontology facts such as kitchen is a room, carpet is a kind of floor, cable is a kind of obstacle, plus logic rules such as: clean dirty rooms that are not occupied, do not clean where the baby sleeps), and mental attitudes (BDI: beliefs such as the kitchen is dirty and the baby sleeps in the bedroom, desires such as all rooms clean and a quiet bedroom, intentions such as the plan to charge, then clean the kitchen, skipping the bedroom); below, the user's request, clean the kitchen after dinner but not while the baby sleeps, had to be formalised by hand into all of the above, which is costly, brittle, and narrow" style="max-width: calc(95 * 19.2px); max-height: calc(50 * 10.8px); object-fit: contain;">
+<ul>
+<li>Each level needs its own <em>formalism</em>, <em>algorithms</em>, and <strong>hand-written</strong> knowledge: and they must stay <em>consistent</em></li>
+<li>LLMs can handle (part of) the <em>semantic</em> and <em>mental</em> levels <strong>directly from natural language</strong>, though not necessarily <em>soundly</em>; the <em>geometric</em> ones still need classical robotics</li>
+</ul>
 </section><section>
 <h2 id="agents-built-around-llms-the-agentic-metaphor">Agents built around LLMs: the agentic metaphor</h2>
 <img src="./agent-architecture.svg" alt="Agent architecture: a user talks to the agent; inside the agent, a controller (your code) runs the loop, an LLM deliberates, memory stores history and state, policies constrain behaviour; the controller calls perception, reasoning, and actuation tools, which read from and write to the environment" style="max-width: calc(95 * 19.2px); max-height: calc(60 * 10.8px); object-fit: contain;">
@@ -121,27 +159,22 @@
 </section><section>
 <h2 id="llms-are-not-agents-by-themselves">LLMs are not agents by themselves</h2>
 <ul>
-<li>
-<p>Recall from the <a href="../genai/#/language-to-action">introductory lecture</a>: LLMs produce <strong>text</strong>, not <em>action</em></p>
+<li>Recall from the <a href="../genai/#/language-to-action">introductory lecture</a>: LLMs produce <strong>text</strong>, not <em>action</em>
 <ul>
 <li>they do not perceive nor act on environments <em>directly</em></li>
 <li>they do not <em>persistently</em> manage goals and state</li>
 </ul>
 </li>
-<li>
-<p>The “agent” is mostly the <strong>surrounding software</strong>: <em>agent</em> $\approx$ <em>controller</em> + <em>LLM</em> + <em>tools</em> + <em>memory</em> + <em>policies</em></p>
-</li>
-<li>
-<p>What LLMs actually <strong>replace</strong>, w.r.t. classical agents, is (part of) the <em>deliberation</em>:</p>
+<li>The “agent” is mostly the <strong>surrounding software</strong>: <em>agent</em> $\approx$ <em>controller</em> + <em>LLM</em> + <em>tools</em> + <em>memory</em> + <em>policies</em></li>
+<li>What LLMs actually <strong>replace</strong>, w.r.t. classical agents, is (part of) the <em>deliberation</em>:
 <ul>
 <li>no need to <em>formalise</em> goals, beliefs, and plans in advance: the LLM handles <em>vague</em> goals, written in natural language</li>
 <li>yet deliberation becomes <em>generated text</em>: plausible, not necessarily <em>sound</em>, and hard to <em>verify</em></li>
 </ul>
 </li>
-<li>
-<p>Recall: <em>intelligence</em>, <em>autonomy</em>, and <em>agency</em> are <strong>separable</strong> dimensions (cf. <a href="https://doi.org/10.1007/s13347-025-00858-9">Floridi, 2025</a>, and the <a href="../genai/#/language-to-action">introductory lecture</a>)</p>
-</li>
+<li>LLM-based agents commonly employ a <strong>ReAct</strong>-like <em>loop</em> (cf. <a href="#/react">the ReAct loop</a>):</li>
 </ul>
+<img src="./react-steps.svg" alt="The ReAct loop, in abstract: the user gives a goal or question; 1, reason: the LLM picks the next action, a tool call or the final answer; 2, act: the controller executes the tool call; 3, observe: the tool result is added to the context; then back to reason, up to a maximum number of steps; when the LLM makes no tool calls, the loop stops with the final answer" style="max-width: calc(95 * 19.2px); max-height: calc(28 * 10.8px); object-fit: contain;">
 </section>
 <section data-noprocess="" data-shortcode-slide="" id="autonomy-spectrum">
 <h2 id="the-spectrum-of-autonomy">The spectrum of autonomy</h2>
@@ -1074,64 +1107,6 @@
 <p>Off-the-shelf support for agent evaluation: <a href="https://deepeval.com/docs/metrics-tool-correctness">DeepEval</a> (tool correctness, task completion), <a href="https://github.com/langchain-ai/agentevals">agentevals</a> (trajectory matching, LLM-judged trajectories), <a href="https://mlflow.org/docs/latest/genai/tracing/">MLflow tracing</a> (inspect and score traces)</p>
 </li>
 </ol>
-</section>
-<section data-noprocess="" data-shortcode-slide="" id="agentic-benchmarks">
-<h2 id="agentic-benchmarks-how-good-are-agents-in-general">Agentic benchmarks: how good are agents, in general?</h2>
-<div style="font-size: 90%;">
-<div style="font-size: 80%;">
-<table>
-	<thead>
-			<tr>
-					<th>Benchmark</th>
-					<th>What the agent must do</th>
-					<th>At release</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><a href="https://arxiv.org/abs/2311.12983">GAIA</a> (2023)</td>
-					<td>answer real-world questions, combining Web search, files, and tools</td>
-					<td>humans 92%, GPT-4 with plugins 15%</td>
-			</tr>
-			<tr>
-					<td><a href="https://arxiv.org/abs/2307.13854">WebArena</a> (2023)</td>
-					<td>complete tasks on realistic (self-hosted) Web sites, keeping track of the task state</td>
-					<td>humans 78%, best GPT-4 agent 14%</td>
-			</tr>
-			<tr>
-					<td><a href="https://arxiv.org/abs/2308.03688">AgentBench</a> (2023)</td>
-					<td>pursue goals in 8 environments (OS, databases, games, Web, …) over many turns</td>
-					<td>large gap between commercial and open models</td>
-			</tr>
-			<tr>
-					<td><a href="https://www.swebench.com/">SWE-bench</a> (2023)</td>
-					<td>fix <em>real</em> GitHub issues, i.e. build a working model of a code base</td>
-					<td>a few % (now much higher, cf. coding agents)</td>
-			</tr>
-			<tr>
-					<td><a href="https://arxiv.org/abs/2406.12045">$\tau$-bench</a> (2024)</td>
-					<td>serve simulated users via tools, following domain <em>policies</em></td>
-					<td>pass$^8$ &lt; 25% in retail</td>
-			</tr>
-			<tr>
-					<td><a href="https://arcprize.org/arc-agi/3">ARC-AGI-3</a> (2026)</td>
-					<td>explore <em>novel</em> interactive environments, infer goals and dynamics, plan</td>
-					<td>humans 100%, frontier AI &lt; 1% (<a href="https://arxiv.org/abs/2603.24621">March 2026</a>); best verified in Oct 2026: 62.7% (<a href="https://arcprize.org/leaderboard">leaderboard</a>)</td>
-			</tr>
-	</tbody>
-</table>
-</div>
-<ul>
-<li><strong>Representation</strong> is the bottleneck: agents fail when they cannot <em>build</em>, <em>maintain</em>, <em>verify</em>, and <em>revise</em> the right representation of the task (its state, goals, rules, and the effects of actions)
-<ul>
-<li>e.g. on a variant of the ARC-AGI-3 environment TR87, Claude Opus 4.6 scores 0% with no harness and 97.1% within a <em>hand-crafted</em> harness, yet 0% under both on BP35 (<a href="https://arxiv.org/abs/2603.24621">ARC-AGI-3 report</a>, §4): a hand-crafted harness can make or break a task, but does not <em>generalise</em></li>
-<li>whereas a <em>general-purpose</em> harness (keeping reasoning state, compacting the conversation) lifts GPT-6 Astra from 54.8% to 99.9% on the whole benchmark (<a href="https://arcprize.org/leaderboard">leaderboard</a>, Oct 2026): the surrounding software matters as much as the model</li>
-</ul>
-</li>
-<li><strong>Success</strong> without governance is not trustworthy <em>agency</em>: success rates say nothing about <em>how</em> the goal was reached (policies, side effects, costs)</li>
-<li>Benchmarks <em>saturate</em> and leak into training data: they help <em>choosing</em> models (cf. the <a href="../governance/">governance lecture</a>), but <strong>your own</strong> evaluations are what tells whether <em>your</em> agent works</li>
-</ul>
-</div>
 
 </section>
 </section>
@@ -2304,9 +2279,6 @@
 <p>[<em>know-how, practical</em>] How would you test an agent’s tool selection, arguments, efficiency, and handling of unavailable information? Explain how you would separate agent failures from tool or external-service failures.</p>
 </li>
 <li>
-<p>[<em>reasoning, theoretical</em>] What can an agentic benchmark establish about an agent’s capabilities? Discuss the influence of the harness, task representation, repeated-run reliability, and the way the goal was achieved.</p>
-</li>
-<li>
 <p>[<em>reasoning, theoretical</em>] What distinguishes an executable plan from a plausible description of steps? Explain how explicit states, preconditions, and effects help assess a proposed plan.</p>
 </li>
 <li>
@@ -2318,7 +2290,7 @@
 <h2 id="check-your-understanding-55">Check your understanding (5/5)</h2>
 <h3 id="security-and-actions-with-consequences">Security and actions with consequences</h3>
 <div style="font-size: 80%;">
-<ol start="20">
+<ol start="19">
 <li>
 <p>[<em>reasoning, theoretical</em>] How does adding tools change an LLM-based system’s risks? Is an agent with only read-only tools necessarily harmless?</p>
 </li>

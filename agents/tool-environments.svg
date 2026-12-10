@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 735" font-family="Signika Negative, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#222">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 735" font-family="Signika Negative, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#222">
+<!-- icons: Font Awesome Free (fontawesome.com, CC BY 4.0); MCP logo (modelcontextprotocol.io) -->
+<defs id="icons"><symbol id="i-building" viewBox="0 0 384 512"><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-384c0-35.3-28.7-64-64-64L64 0zM176 352l32 0c17.7 0 32 14.3 32 32l0 80-96 0 0-80c0-17.7 14.3-32 32-32zM96 112c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32zM240 96l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16zM96 240c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32zm144-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16z"/></symbol><symbol id="i-cloud" viewBox="0 0 576 512"><path d="M0 336c0 79.5 64.5 144 144 144l304 0c70.7 0 128-57.3 128-128 0-51.6-30.5-96.1-74.5-116.3 6.7-13.1 10.5-28 10.5-43.7 0-53-43-96-96-96-17.7 0-34.2 4.8-48.4 13.1-24.1-45.8-72.2-77.1-127.6-77.1-79.5 0-144 64.5-144 144 0 8 .7 15.9 1.9 23.5-56.9 19.2-97.9 73.1-97.9 136.5z"/></symbol><symbol id="i-mcp" viewBox="14 10 150 160" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"><path d="M23.6 85.25L86.2 22.65C94.85 14 108.86 14 117.5 22.65C126.15 31.29 126.15 45.31 117.5 53.95L70.23 101.23"/><path d="M70.88 100.58L117.5 53.95C126.15 45.31 140.16 45.31 148.81 53.95L149.13 54.28C157.78 62.92 157.78 76.94 149.13 85.58L92.51 142.2C89.63 145.08 89.63 149.75 92.51 152.63L104.14 164.26"/><path d="M101.85 38.3L55.55 84.6C46.91 93.24 46.91 107.26 55.55 115.9C64.2 124.55 78.21 124.55 86.85 115.9L133.15 69.6"/></symbol><symbol id="i-microchip" viewBox="0 0 512 512"><path d="M176 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40c-35.3 0-64 28.7-64 64l-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0c0 35.3 28.7 64 64 64l0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40c35.3 0 64-28.7 64-64l40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0c0-35.3-28.7-64-64-64l0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40zM160 128l192 0c17.7 0 32 14.3 32 32l0 192c0 17.7-14.3 32-32 32l-192 0c-17.7 0-32-14.3-32-32l0-192c0-17.7 14.3-32 32-32zm16 48l0 160 160 0 0-160-160 0z"/></symbol><symbol id="i-screwdriver-wrench" viewBox="0 0 576 512"><path d="M70.8-6.7c5.4-5.4 13.8-6.2 20.2-2L209.9 70.5c8.9 5.9 14.2 15.9 14.2 26.6l0 49.6 90.8 90.8c33.3-15 73.9-8.9 101.2 18.5L542.2 382.1c18.7 18.7 18.7 49.1 0 67.9l-60.1 60.1c-18.7 18.7-49.1 18.7-67.9 0L288.1 384c-27.4-27.4-33.5-67.9-18.5-101.2l-90.8-90.8-49.6 0c-10.7 0-20.7-5.3-26.6-14.2L23.4 58.9c-4.2-6.3-3.4-14.8 2-20.2L70.8-6.7zm145 303.5c-6.3 36.9 2.3 75.9 26.2 107.2l-94.9 95c-28.1 28.1-73.7 28.1-101.8 0s-28.1-73.7 0-101.8l135.4-135.5 35.2 35.1zM384.1 0c20.1 0 39.4 3.7 57.1 10.5 10 3.8 11.8 16.5 4.3 24.1L388.8 91.3c-3 3-4.7 7.1-4.7 11.3l0 41.4c0 8.8 7.2 16 16 16l41.4 0c4.2 0 8.3-1.7 11.3-4.7l56.7-56.7c7.6-7.5 20.3-5.7 24.1 4.3 6.8 17.7 10.5 37 10.5 57.1 0 43.2-17.2 82.3-45 111.1l-49.1-49.1c-33.1-33-78.5-45.7-121.1-38.4l-56.8-56.8 0-29.7-.2-5c-.8-12.4-4.4-24.3-10.5-34.9 29.4-35 73.4-57.2 122.7-57.3z"/></symbol></defs>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
 <text x="275" y="40" font-size="28" font-weight="600">(a) local tool</text>
 <rect x="25" y="65" width="500" height="215" rx="10" fill="#2b6cb0" fill-opacity="0.08" stroke="#2b6cb0" stroke-width="3" />
-<text text-anchor="start" x="45" y="95" font-size="20" font-weight="600" fill="#2b6cb0">LLM provider (cloud)</text>
+<text text-anchor="start" x="83" y="95" font-size="20" font-weight="600" fill="#2b6cb0">LLM provider (cloud)</text>
 <rect x="25" y="320" width="500" height="300" rx="10" fill="#3a9a5b" fill-opacity="0.08" stroke="#3a9a5b" stroke-width="3" />
-<text text-anchor="start" x="45" y="605" font-size="20" font-weight="600" fill="#3a9a5b">organisation</text>
+<text text-anchor="start" x="73" y="605" font-size="20" font-weight="600" fill="#3a9a5b">organisation</text>
 <rect x="185" y="140" width="180" height="70" rx="10" fill="#2b6cb0" fill-opacity="0.18" stroke="#2b6cb0" stroke-width="3" /><text x="275" y="183" font-size="22" font-weight="600">LLM</text>
 <rect x="55" y="380" width="440" height="90" rx="10" fill="#3a9a5b" fill-opacity="0.15" stroke="#3a9a5b" stroke-width="3" />
 <text x="145" y="432" font-size="20">application</text>
@@ -15,9 +17,9 @@
 <text x="275" y="660" font-size="19">sees what the application sees:</text><text x="275" y="686" font-size="19">files, internal network, secrets</text>
 <text x="800" y="40" font-size="28" font-weight="600">(b) remote tool</text>
 <rect x="550" y="65" width="500" height="215" rx="10" fill="#2b6cb0" fill-opacity="0.08" stroke="#2b6cb0" stroke-width="3" />
-<text text-anchor="start" x="570" y="95" font-size="20" font-weight="600" fill="#2b6cb0">LLM provider (cloud)</text>
+<text text-anchor="start" x="608" y="95" font-size="20" font-weight="600" fill="#2b6cb0">LLM provider (cloud)</text>
 <rect x="550" y="320" width="500" height="300" rx="10" fill="#3a9a5b" fill-opacity="0.08" stroke="#3a9a5b" stroke-width="3" />
-<text text-anchor="start" x="570" y="605" font-size="20" font-weight="600" fill="#3a9a5b">organisation</text>
+<text text-anchor="start" x="598" y="605" font-size="20" font-weight="600" fill="#3a9a5b">organisation</text>
 <rect x="710" y="140" width="180" height="70" rx="10" fill="#2b6cb0" fill-opacity="0.18" stroke="#2b6cb0" stroke-width="3" /><text x="800" y="183" font-size="22" font-weight="600">LLM</text>
 <rect x="580" y="400" width="170" height="80" rx="10" fill="#3a9a5b" fill-opacity="0.15" stroke="#3a9a5b" stroke-width="3" /><text x="665" y="447" font-size="20">application</text>
 <rect x="790" y="250" width="240" height="340" rx="12" fill="#fff" fill-opacity="0.9" stroke="#888" stroke-width="3" stroke-dasharray="8,6"/>
@@ -31,9 +33,9 @@
 <text x="800" y="660" font-size="19">sees only its own environment</text><text x="800" y="686" font-size="19">and the arguments it receives</text>
 <text x="1325" y="40" font-size="28" font-weight="600">(c) provider's tool</text>
 <rect x="1075" y="65" width="500" height="215" rx="10" fill="#2b6cb0" fill-opacity="0.08" stroke="#2b6cb0" stroke-width="3" />
-<text text-anchor="start" x="1095" y="95" font-size="20" font-weight="600" fill="#2b6cb0">LLM provider (cloud)</text>
+<text text-anchor="start" x="1133" y="95" font-size="20" font-weight="600" fill="#2b6cb0">LLM provider (cloud)</text>
 <rect x="1075" y="320" width="500" height="300" rx="10" fill="#3a9a5b" fill-opacity="0.08" stroke="#3a9a5b" stroke-width="3" />
-<text text-anchor="start" x="1095" y="605" font-size="20" font-weight="600" fill="#3a9a5b">organisation</text>
+<text text-anchor="start" x="1123" y="605" font-size="20" font-weight="600" fill="#3a9a5b">organisation</text>
 <rect x="1115" y="140" width="180" height="70" rx="10" fill="#2b6cb0" fill-opacity="0.18" stroke="#2b6cb0" stroke-width="3" /><text x="1205" y="183" font-size="22" font-weight="600">LLM</text>
 <rect x="1355" y="115" width="190" height="70" rx="10" fill="#e7a626" fill-opacity="0.25" stroke="#e7a626" stroke-width="3" /><text x="1450" y="157" font-size="20" font-weight="600">tool</text>
 <text x="1450" y="215" font-size="16">provider's sandbox,</text><text x="1450" y="238" font-size="16">Web, uploaded files</text>
@@ -47,4 +49,19 @@
 <line x1="537.5" y1="20" x2="537.5" y2="700" stroke="#999" stroke-width="2" stroke-dasharray="6,6"/>
 <line x1="1062.5" y1="20" x2="1062.5" y2="700" stroke="#999" stroke-width="2" stroke-dasharray="6,6"/>
 <line x1="1240" y1="715" x2="1290" y2="715" stroke="#d9534f" stroke-width="4" stroke-dasharray="12,7"/><text text-anchor="start" x="1300" y="721" font-size="18">environment visible to the tool</text>
+<g>
+<use href="#i-cloud" xlink:href="#i-cloud" x="45" y="74" width="30" height="26" fill="#2b6cb0"/>
+<use href="#i-building" xlink:href="#i-building" x="47" y="584" width="20" height="26" fill="#3a9a5b"/>
+<use href="#i-microchip" xlink:href="#i-microchip" x="212" y="159" width="30" height="30" fill="#2b6cb0"/>
+<use href="#i-cloud" xlink:href="#i-cloud" x="570" y="74" width="30" height="26" fill="#2b6cb0"/>
+<use href="#i-building" xlink:href="#i-building" x="572" y="584" width="20" height="26" fill="#3a9a5b"/>
+<use href="#i-microchip" xlink:href="#i-microchip" x="737" y="159" width="30" height="30" fill="#2b6cb0"/>
+<use href="#i-cloud" xlink:href="#i-cloud" x="1095" y="74" width="30" height="26" fill="#2b6cb0"/>
+<use href="#i-building" xlink:href="#i-building" x="1097" y="584" width="20" height="26" fill="#3a9a5b"/>
+<use href="#i-microchip" xlink:href="#i-microchip" x="1142" y="159" width="30" height="30" fill="#2b6cb0"/>
+<use href="#i-screwdriver-wrench" xlink:href="#i-screwdriver-wrench" x="262" y="413" width="24" height="24" fill="#b8650f"/>
+<use href="#i-screwdriver-wrench" xlink:href="#i-screwdriver-wrench" x="858" y="343" width="26" height="26" fill="#b8650f"/>
+<use href="#i-screwdriver-wrench" xlink:href="#i-screwdriver-wrench" x="1398" y="135" width="26" height="26" fill="#b8650f"/>
+<use href="#i-mcp" xlink:href="#i-mcp" x="826" y="376" width="20" height="21" color="#222"/>
+</g>
 </svg>
