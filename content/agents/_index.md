@@ -1159,9 +1159,9 @@ Files of this solution, on the `master` branch of [`lab-snippets`]({{< github-ur
 
 ## Exercise 2 — Solution: tests with a simulated human
 
-{{% code path="static/lab-snippets/snippets/lecture_agents/exercise2/test_decisions_agent.py" from="35" to="48" %}}
+{{% code path="static/lab-snippets/snippets/lecture_agents/exercise2/test_decisions_agent.py" from="36" to="49" %}}
 
-{{% code path="static/lab-snippets/snippets/lecture_agents/exercise2/test_decisions_agent.py" from="60" to="65" %}}
+{{% code path="static/lab-snippets/snippets/lecture_agents/exercise2/test_decisions_agent.py" from="61" to="66" %}}
 
 - The human is _simulated_ (`ask(..., approve=True/False)`, not shown, returns the calls the human _reviewed_), and each test writes into an empty temporary directory (`output_dir`, a `pytest` _fixture_ redirecting `OUTPUT_DIR`)
 - `WRITE_TOOLS`: the names of the write-enabled tools
@@ -1338,7 +1338,7 @@ Files of this solution, on the `master` branch of [`lab-snippets`]({{< github-ur
 
 > Tests launch _their own_ gateways (one per profile), writing into a temporary directory
 
-{{% code path="static/lab-snippets/snippets/lecture_agents/exercise3/test_gateway.py" from="61" to="81" %}}
+{{% code path="static/lab-snippets/snippets/lecture_agents/exercise3/test_gateway.py" from="62" to="82" %}}
 
 - _Deterministic_ tests on the gateway's policies: they call tools _directly_ (no LLM involved)
     + helpers (not shown): `with_session(profile, action)` runs `action` within one session with that profile's gateway; `tool_names(profile)` lists its tools
@@ -1354,7 +1354,7 @@ Files of this solution, on the `master` branch of [`lab-snippets`]({{< github-ur
 
 > The trajectory tests of Exercises 1 and 2 pass __unchanged__, except for the tools' prefixed names
 
-{{% code path="static/lab-snippets/snippets/lecture_agents/exercise3/test_gateway.py" from="84" to="101" %}}
+{{% code path="static/lab-snippets/snippets/lecture_agents/exercise3/test_gateway.py" from="85" to="102" %}}
 
 - Same `run` loop and simulated human as in [Exercise 2](#/exercise-decide-solution), within _one_ gateway session
     + `str(uuid.uuid4())`: a fresh, random `thread_id`, i.e. a new conversation per question
