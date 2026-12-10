@@ -60,6 +60,33 @@ outputs = ["Reveal"]
 
 ---
 
+{{< slide id="perception-actuation" >}}
+
+## Perception and actuation, technically
+
+{{< image src="./vacuum-perception-actuation.svg" max-h="55vh" alt="A robot vacuum as an agent: on the left, perception functions returning data (bumper, cliff, dirt level, battery level, each backed by a physical sensor, plus the cleaning schedule, read from the user's app); in the middle, the agent program, a loop calling them (if the battery is below 20 go to the dock, else if the bumper is pressed turn, else if the floor is dirty clean, else drive on); on the right, actuation procedures (drive, clean, go to dock, each backed by a physical actuator, plus notify the user via the app, and save the map to the cloud)" >}}
+
+- To the agent program, __perception__ and __actuation__ are just _function calls_:
+    + _perception_ $\rightarrow$ functions __returning data__ (about the environment)
+    + _actuation_ $\rightarrow$ procedures with __side effects__ (on the environment)
+- Behind each call: a _physical_ device (via drivers), or __other software__ (apps, Web APIs, databases, ...)
+    + for software agents, there is __only__ other software: this is what _tools_ will be, for LLM-based agents
+
+---
+
+{{< slide id="deliberation" >}}
+
+## Deliberation: memory + percepts $\rightarrow$ next action
+
+{{< image src="./vacuum-deliberation.svg" max-h="52vh" alt="Deliberation in a robot vacuum: the memory holds a map built from past percepts (cleaned cells, cells yet to clean, obstacles such as a couch, the dock), plus a log of past bumps and where to resume cleaning; the current percepts are battery 18, bumper false, dirt level 0.1; the goals are to clean every room, never run out of battery, and not hit obstacles; deliberation combines them: the battery is below 20 percent, so recharge first, planning the shortest path to the dock on the map, avoiding the couch, and remembering where to resume; the resulting action is go to dock, via the path; deliberation also updates the memory" >}}
+
+- Deliberation rarely depends on the _current_ percepts only:
+    + __memory__ of _past_ percepts (the map, where it bumped, where to resume) is needed to decide _well_
+    + __goals__ may _compete_ (clean everything vs. never run out of battery): deliberation must _prioritise_
+- Deliberation also _updates_ the memory: the agent's __state__ persists across iterations of the loop
+
+---
+
 {{< slide id="agents-history" >}}
 
 ## Agents: an idea at least 30 years old
@@ -75,6 +102,17 @@ outputs = ["Reveal"]
 {{% fragment %}}
 > __Beware__: _agent_ $\neq$ _LLM_: many of today's "agentic" ideas come from the wide literature (and active research) on agents __not__ based on LLMs (e.g. BDI, multi-agent systems, reinforcement learning)
 {{% /fragment %}}
+
+---
+
+{{< slide id="world-representation" >}}
+
+## How complex can a world representation be?
+
+{{< image src="./vacuum-world-representation.svg" max-h="50vh" alt="The same house, as seen by a robot vacuum, at four levels of representation: geometric (an occupancy grid: where can I move?), topological (a graph of rooms connected by doors, with the dock: how do I get there?), semantic (ontology facts such as kitchen is a room, carpet is a kind of floor, cable is a kind of obstacle, plus logic rules such as: clean dirty rooms that are not occupied, do not clean where the baby sleeps), and mental attitudes (BDI: beliefs such as the kitchen is dirty and the baby sleeps in the bedroom, desires such as all rooms clean and a quiet bedroom, intentions such as the plan to charge, then clean the kitchen, skipping the bedroom); below, the user's request, clean the kitchen after dinner but not while the baby sleeps, had to be formalised by hand into all of the above, which is costly, brittle, and narrow" >}}
+
+- Each level needs its own _formalism_, _algorithms_, and __hand-written__ knowledge: and they must stay _consistent_
+- LLMs can handle (part of) the _semantic_ and _mental_ levels __directly from natural language__, though not necessarily _soundly_; the _geometric_ ones still need classical robotics
 
 ---
 
