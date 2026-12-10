@@ -94,12 +94,12 @@ outputs = ["Reveal"]
     + they do not perceive nor act on environments _directly_
     + they do not _persistently_ manage goals and state
 - The "agent" is mostly the __surrounding software__: _agent_ $\approx$ _controller_ + _LLM_ + _tools_ + _memory_ + _policies_
-
 - What LLMs actually __replace__, w.r.t. classical agents, is (part of) the _deliberation_:
     + no need to _formalise_ goals, beliefs, and plans in advance: the LLM handles _vague_ goals, written in natural language
     + yet deliberation becomes _generated text_: plausible, not necessarily _sound_, and hard to _verify_
+- LLM-based agents commonly employ a __ReAct__-like _loop_ (cf. [the ReAct loop](#/react)):
 
-- Recall: _intelligence_, _autonomy_, and _agency_ are __separable__ dimensions (cf. [Floridi, 2025](https://doi.org/10.1007/s13347-025-00858-9), and the [introductory lecture](../genai/#/language-to-action))
+{{< image src="./react-steps.svg" max-h="28vh" alt="The ReAct loop, in abstract: the user gives a goal or question; 1, reason: the LLM picks the next action, a tool call or the final answer; 2, act: the controller executes the tool call; 3, observe: the tool result is added to the context; then back to reason, up to a maximum number of steps; when the LLM makes no tool calls, the loop stops with the final answer" >}}
 
 ---
 
