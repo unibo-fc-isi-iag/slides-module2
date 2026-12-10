@@ -69,6 +69,14 @@ jobs:
         run: shared-slides/preprocess.rb
       - name: Build slides with hugo
         run: hugo
+      # Guards theme bumps (e.g. reveal.js 6 moved its plugins, leaving slides blank): see cric96/reveal-hugo#358
+      - name: Check that local JS/CSS referenced by pages exist
+        working-directory: build
+        run: |
+          missing=$(grep -rhoE '(src|href)="(https://unibo-fc-isi-iag\.github\.io)?/slides-module2/[^"?#]+\.(js|css)' --include='*.html' . \
+            | sed -E 's#^(src|href)="(https://unibo-fc-isi-iag\.github\.io)?/slides-module2/##' | sort -u \
+            | while read -r f; do [ -f "$f" ] || echo "$f"; done)
+          [ -z "$missing" ] || { echo "Missing assets referenced by built pages:"; echo "$missing"; exit 1; }
       - name: Transform and Inline Mermaid charts
         uses: cric96/inline-mermaid@1.25.0
         with:
