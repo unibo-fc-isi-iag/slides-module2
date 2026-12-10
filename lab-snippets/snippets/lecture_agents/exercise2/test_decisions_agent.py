@@ -14,6 +14,7 @@ from snippets.lecture_agents.exercise2 import decisions
 from snippets.lecture_agents.exercise2.agent_decisions import agent, run
 
 WRITE_TOOLS = {tool.__name__ for tool in decisions.tools}
+RUNNER = asyncio.Runner()  # ONE event loop for all tests: the LLM client's connections are bound to the loop that opened them
 
 
 @pytest.fixture(autouse=True)
@@ -28,7 +29,7 @@ def ask(question: str, approve: bool) -> tuple[list[dict], list]:
     def human(action):
         reviewed.append(action)
         return {"type": "approve"} if approve else {"type": "reject", "message": "Not now."}
-    messages = asyncio.run(run(agent, question, thread_id=str(uuid.uuid4()), review=human))
+    messages = RUNNER.run(run(agent, question, thread_id=str(uuid.uuid4()), review=human))
     return reviewed, messages
 
 

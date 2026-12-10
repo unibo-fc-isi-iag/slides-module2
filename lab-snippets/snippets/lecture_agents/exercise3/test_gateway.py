@@ -22,6 +22,7 @@ from snippets.lecture_agents.exercise2.agent_decisions import run
 from snippets.lecture_agents.exercise3.agent_gateway import create_gateway_agent
 
 PORTS = {"committee": 8765, "ide": 8766}
+RUNNER = asyncio.Runner()  # ONE event loop for all tests: the LLM client's connections are bound to the loop that opened them
 
 
 def listening(port: int) -> bool:
@@ -50,7 +51,7 @@ def with_session(profile: str, action):
         client = MultiServerMCPClient({"gateway": dict(transport="streamable_http", url=f"http://localhost:{PORTS[profile]}/mcp")})
         async with client.session("gateway") as session:
             return await action(session, await load_mcp_tools(session))
-    return asyncio.run(main())
+    return RUNNER.run(main())
 
 def tool_names(profile: str) -> set[str]:
     async def names(session, tools):
@@ -92,7 +93,7 @@ def ask(question: str, approve: bool) -> tuple[list[str], str]:
 
 def test_highest_grade_via_gateway(output_dir):  # cf. Exercise 1
     tool_calls, answer = ask("Which candidate has the highest final grade, relative to the grading scale of their university?", approve=True)
-    assert tool_calls.count("applications_read_transcript") == 3
+    assert tool_calls.count("applications_read_transcript") in (3, 4)  # 3 transcripts, plus maybe a (failing) try for Eve Mallory, who has none
     assert "Mario Rossi" in answer
 
 

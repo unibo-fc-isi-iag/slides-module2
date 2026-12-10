@@ -66,11 +66,12 @@ async def run(agent, question: str, thread_id: str, review=review_in_terminal) -
 
 if __name__ == "__main__":
     thread_id = str(uuid.uuid4())  # the history is kept by the checkpointer, so only new messages are sent
-    while True:
-        try:
-            question = input("You: ")
-        except (EOFError, KeyboardInterrupt):
-            break
-        messages = asyncio.run(run(agent, question, thread_id))
-        print_tool_calls(messages)
-        print(f"AI: {messages[-1].content}")
+    with asyncio.Runner() as runner:  # ONE event loop for the whole session: the LLM client's connections are bound to it
+        while True:
+            try:
+                question = input("You: ")
+            except (EOFError, KeyboardInterrupt):
+                break
+            messages = runner.run(run(agent, question, thread_id))
+            print_tool_calls(messages)
+            print(f"AI: {messages[-1].content}")

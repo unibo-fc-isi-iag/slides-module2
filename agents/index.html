@@ -15,7 +15,7 @@
 <link href="https://cdn.jsdelivr.net/gh/DanySK/css-blur-animation/blur.css" rel="stylesheet" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous">
 <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
-<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1796900420"></script>
+<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1796906071"></script>
 
   </head>
   <body>
@@ -2132,7 +2132,7 @@
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#204a87;font-weight:bold">def</span> <span style="color:#000">test_highest_grade_via_gateway</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000">output_dir</span><span style="color:#000;font-weight:bold">):</span>  <span style="color:#8f5902;font-style:italic"># cf. Exercise 1</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#000">tool_calls</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">answer</span> <span style="color:#ce5c00;font-weight:bold">=</span> <span style="color:#000">ask</span><span style="color:#000;font-weight:bold">(</span><span style="color:#4e9a06">"Which candidate has the highest final grade, relative to the grading scale of their university?"</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">approve</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#204a87;font-weight:bold">True</span><span style="color:#000;font-weight:bold">)</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#204a87;font-weight:bold">assert</span> <span style="color:#000">tool_calls</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">count</span><span style="color:#000;font-weight:bold">(</span><span style="color:#4e9a06">"applications_read_transcript"</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#ce5c00;font-weight:bold">==</span> <span style="color:#0000cf;font-weight:bold">3</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#204a87;font-weight:bold">assert</span> <span style="color:#000">tool_calls</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">count</span><span style="color:#000;font-weight:bold">(</span><span style="color:#4e9a06">"applications_read_transcript"</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#204a87;font-weight:bold">in</span> <span style="color:#000;font-weight:bold">(</span><span style="color:#0000cf;font-weight:bold">3</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#0000cf;font-weight:bold">4</span><span style="color:#000;font-weight:bold">)</span>  <span style="color:#8f5902;font-style:italic"># 3 transcripts, plus maybe a (failing) try for Eve Mallory, who has none</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#204a87;font-weight:bold">assert</span> <span style="color:#4e9a06">"Mario Rossi"</span> <span style="color:#204a87;font-weight:bold">in</span> <span style="color:#000">answer</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
