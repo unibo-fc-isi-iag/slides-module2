@@ -15,7 +15,7 @@ outputs = ["Reveal"]
 ## Outline
 
 1. [Memory and focus](#/memory): what agents should _remember_, and what they should _look at_
-2. [RAG: the general concept](#/rag-concept): indexing, retrieval, and generation; [which technique](#/technique-selection) to choose, and when
+2. [RAG: the general concept](#/rag-concept): indexing, retrieval, and generation
 3. [Embeddings](#/embeddings): texts as vectors, and similarity scores
 4. [Vector stores](#/vector-stores): a store [from scratch](#/vector-store-scratch) on SQLite, then [with `sqlite-vec`](#/vector-store-sqlite-vec)
 5. [Chunking, metadata, retrieval](#/chunking): how to cut documents, and how to find the right pieces, e.g. via [hybrid search](#/hybrid-search)
@@ -23,6 +23,7 @@ outputs = ["Reveal"]
 7. [Evaluating RAG](#/evaluating-rag): retrieval metrics, and groundedness
 8. [Security of RAG](#/rag-security): prompt injection via retrieved documents, and corpus poisoning
 9. Exercise: [Q/A about the slides of this course](#/exercise-slides-qa)
+10. [Choosing a technique](#/when-rag): [when to use RAG](#/when-rag), and [which technique](#/technique-selection) among prompting, tools, RAG, skills, workflows, and fine-tuning
 
 > Recall: we assume the reader is familiar with [structured outputs](../prompting/#/structured-output), [context management](../prompting/#/context-management), [LLM-as-a-Judge](../validating/#/llm-as-a-judge), and [tools and agents](../agents/)
 
@@ -78,7 +79,7 @@ outputs = ["Reveal"]
     + LangGraph's [`Store`](https://docs.langchain.com/oss/python/langgraph/persistence#memory-store): namespaced key–value documents, with semantic search
     + [Mem0](https://github.com/mem0ai/mem0): a memory layer extracting, updating, and retrieving facts from conversations
     + [Letta](https://www.letta.com/) (ex-MemGPT, cf. [Packer et al., 2023](https://arxiv.org/abs/2310.08560)): the agent _manages_ its own memory tiers via tools
-- Same mechanics as RAG (embeddings, retrieval), plus the _write_ path, which raises the stakes:
+- Same mechanics as RAG (embeddings, retrieval: [next](#/rag-concept)), plus the _write_ path, which raises the stakes:
     + __memory poisoning__: whatever is written once (e.g. from a malicious letter) steers _all_ later sessions (cf. [AgentPoison, Chen et al., 2024](https://arxiv.org/abs/2407.12784))
     + governance (provenance, forgetting, access control) applies _a fortiori_
 
@@ -115,80 +116,6 @@ outputs = ["Reveal"]
 - _Question_: "_Which English certificate does a candidate need?_"
     + the answer is in _one_ chunk out of 44: Article 5, "_Language requirements_"
     + semantic search ranks it first (cosine 0.78, vs. 0.66 for the runner-up, with `nomic-embed-text`); then the LLM answers, _citing_ it
-
----
-
-{{< slide id="technique-selection" >}}
-
-## Which technique? The general concept
-
-Given a model, there are several ways to make it _behave_ as your task requires, roughly in the order of this course (and of increasing _effort_):
-
-1. __Prompting__: instructions, examples, and output formats in the prompt (cf. the [prompting](../prompting/) lecture)
-    + changes the model's _behaviour_, at _no_ training cost; limited by what the model already _knows_ and by the _context window_
-2. __Tools__ and __agents__: let the model _act_ (call APIs, query databases, run code) and iterate (cf. the [agents](../agents/) lecture)
-    + gives access to _live_ data and _actions_; adds complexity, latency, and _security_ concerns
-3. __Retrieval-Augmented Generation__ (RAG): retrieve relevant documents and put them in the prompt ([Lewis et al., 2020](https://arxiv.org/abs/2005.11401); this lecture)
-    + gives access to _private_ or _up-to-date_ knowledge; adds an indexing pipeline to maintain
-4. __Skills__ and __workflows__: package instructions, tools, and steps into reusable procedures (cf. the [skills](../skills/) and [workflows](../workflows/) lectures, next)
-    + trade _flexibility_ (skills: the agent decides) for _predictability_ (workflows: the engineer decides), cf. the [autonomy spectrum](../genai/#/genai-uses)
-5. __Fine-tuning__: further _train_ the model on task-specific examples
-    + changes _style_, _format_, and _narrow skills_ reliably; costly, needs data, and ties you to a model (and a license allowing it!)
-
----
-
-{{< slide id="technique-selection-example" >}}
-
-## Which technique? An intuitive example
-
-{{< mermaid >}}
-%%{init: {'flowchart': {'htmlLabels': false}}}%%
-flowchart LR
-    Q{"Is prompting good enough
-    on your validation set?"} -->|yes| P["Stop: use prompting"]
-    Q -->|no| M{"What is missing?"}
-    M -->|"knowledge the model lacks
-    (private / recent documents)"| R["RAG
-    e.g. answer questions
-    about the PhD regulations"]
-    M -->|"ability to act,
-    or live data"| T["Tools / agents
-    e.g. check the candidate's
-    university in a ranking API"]
-    M -->|"a multi-step procedure,
-    followed reliably"| S{"Who decides
-    when to apply it?"}
-    S -->|"the engineer
-    (fixed steps)"| W["Workflow
-    e.g. extract → validate
-    → score → report"]
-    S -->|the agent| K["Skill"]
-    M -->|"a consistent style, format, or
-    narrow skill (+ data, budget, license)"| F["Fine-tuning
-    e.g. evaluations in the
-    committee's house style"]
-{{< /mermaid >}}
-
-(cf. OpenAI's [optimizing LLM accuracy](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) guide, and Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents))
-
-{{% fragment %}}
-> __Rule of thumb__: start with prompting, measure, and add complexity (tools, RAG, workflows, fine-tuning) only when evaluations show that it is _needed_ (trade-offs in the [governance](../governance/#/which-technique) lecture)
-{{% /fragment %}}
-
----
-
-## When to use RAG?
-
-- Following the [technique selection](#/technique-selection) above:
-    + RAG fits when knowledge is _large_, _private_, _changing_, or must be _cited_
-    + fine-tuning shapes _form_ and _behaviour_; RAG injects _knowledge_ ([Ovadia et al., 2023](https://arxiv.org/abs/2312.05934))
-
-- RAG vs. "just put everything in the context" (_long-context_ models):
-    + if the corpus is _small_ and _stable_, a long prompt (plus [prompt caching](../prompting/#/context-management)) may be simpler, and better
-    + otherwise, RAG is _cheaper_ (fewer tokens per request), _faster_, and keeps the context _focused_
-    + measure both on _your_ task, before choosing
-
-- RAG vs. _tools_: retrieval can be exposed as a [tool](../agents/#/tools-concept), letting the agent decide _when_ and _what_ to search (cf. [agentic RAG](#/agentic-rag))
 
 {{% /section %}}
 
@@ -1149,6 +1076,86 @@ Files of this solution, on the `master` branch of [`lab-snippets`]({{< github-ur
 
 ---
 
+{{% section %}}
+
+{{< slide id="when-rag" >}}
+
+## When to use RAG?
+
+- Now that we know how RAG works, and what it costs (an index to build, maintain, evaluate, and secure):
+    + RAG fits when knowledge is _large_, _private_, _changing_, or must be _cited_
+    + fine-tuning shapes _form_ and _behaviour_; RAG injects _knowledge_ ([Ovadia et al., 2023](https://arxiv.org/abs/2312.05934))
+
+- RAG vs. "just put everything in the context" (_long-context_ models):
+    + if the corpus is _small_ and _stable_, a long prompt (plus [prompt caching](../prompting/#/context-management)) may be simpler, and better
+    + otherwise, RAG is _cheaper_ (fewer tokens per request), _faster_, and keeps the context _focused_
+    + measure both on _your_ task, before choosing
+
+- RAG vs. _tools_: retrieval can be exposed as a [tool](../agents/#/tools-concept), letting the agent decide _when_ and _what_ to search (cf. [agentic RAG](#/agentic-rag))
+
+---
+
+{{< slide id="technique-selection" >}}
+
+## Which technique? The general concept
+
+Given a model, there are several ways to make it _behave_ as your task requires, roughly in the order of this course (and of increasing _effort_):
+
+1. __Prompting__: instructions, examples, and output formats in the prompt (cf. the [prompting](../prompting/) lecture)
+    + changes the model's _behaviour_, at _no_ training cost; limited by what the model already _knows_ and by the _context window_
+2. __Tools__ and __agents__: let the model _act_ (call APIs, query databases, run code) and iterate (cf. the [agents](../agents/) lecture)
+    + gives access to _live_ data and _actions_; adds complexity, latency, and _security_ concerns
+3. __Retrieval-Augmented Generation__ (RAG): retrieve relevant documents and put them in the prompt ([Lewis et al., 2020](https://arxiv.org/abs/2005.11401); this lecture)
+    + gives access to _private_ or _up-to-date_ knowledge; adds an indexing pipeline to maintain
+4. __Skills__ and __workflows__: package instructions, tools, and steps into reusable procedures (cf. the [skills](../skills/) and [workflows](../workflows/) lectures, next)
+    + trade _flexibility_ (skills: the agent decides) for _predictability_ (workflows: the engineer decides), cf. the [autonomy spectrum](../genai/#/genai-uses)
+5. __Fine-tuning__: further _train_ the model on task-specific examples
+    + changes _style_, _format_, and _narrow skills_ reliably; costly, needs data, and ties you to a model (and a license allowing it!)
+
+---
+
+{{< slide id="technique-selection-example" >}}
+
+## Which technique? An intuitive example
+
+{{< mermaid >}}
+%%{init: {'flowchart': {'htmlLabels': false}}}%%
+flowchart LR
+    Q{"Is prompting good enough
+    on your validation set?"} -->|yes| P["Stop: use prompting"]
+    Q -->|no| M{"What is missing?"}
+    M -->|"knowledge the model lacks
+    (private / recent documents)"| R["RAG
+    e.g. answer questions
+    about the PhD regulations"]
+    M -->|"ability to act,
+    or live data"| T["Tools / agents
+    e.g. check the candidate's
+    university in a ranking API"]
+    M -->|"a multi-step procedure,
+    followed reliably"| S{"Who decides
+    when to apply it?"}
+    S -->|"the engineer
+    (fixed steps)"| W["Workflow
+    e.g. extract → validate
+    → score → report"]
+    S -->|the agent| K["Skill"]
+    M -->|"a consistent style, format, or
+    narrow skill (+ data, budget, license)"| F["Fine-tuning
+    e.g. evaluations in the
+    committee's house style"]
+{{< /mermaid >}}
+
+(cf. OpenAI's [optimizing LLM accuracy](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) guide, and Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents))
+
+{{% fragment %}}
+> __Rule of thumb__: start with prompting, measure, and add complexity (tools, RAG, workflows, fine-tuning) only when evaluations show that it is _needed_ (trade-offs in the [governance](../governance/#/which-technique) lecture)
+{{% /fragment %}}
+
+{{% /section %}}
+
+---
+
 ## What's next?
 
 - RAG gives agents a _semantic_ memory: _what_ is known
@@ -1175,7 +1182,11 @@ Files of this solution, on the `master` branch of [`lab-snippets`]({{< github-ur
 
 2. [_notions, theoretical_] How does retrieval-augmented generation work? Distinguish preparing the knowledge base from answering a question, and explain which components need an LLM.
 
-3. [_reasoning, theoretical_] When would you use RAG rather than put all the documents in the prompt, use a live-data tool, or fine-tune a model? What evidence would justify the added retrieval infrastructure?
+3. [_notions, theoretical_] How do embeddings support semantic search? Compare cosine similarity, dot product, and Euclidean distance, including the role of vector normalisation.
+
+4. [_reasoning, theoretical_] Does a high embedding similarity mean that a document answers a question correctly? Discuss paraphrases, negation, and the interpretation of scores across different models.
+
+5. [_know-how, practical_] How would you connect an embedding model to a retrieval system? What would you check about document and query encoding, and what would need to change if you replaced the embedding model?
 
 {{% /small %}}
 
@@ -1183,15 +1194,15 @@ Files of this solution, on the `master` branch of [`lab-snippets`]({{< github-ur
 
 ## Check your understanding (2/6)
 
-### Memory and retrieval
+### Building the index
 
 {{% small "80%" %}}
 
-4. [_notions, theoretical_] How do embeddings support semantic search? Compare cosine similarity, dot product, and Euclidean distance, including the role of vector normalisation.
+6. [_reasoning, theoretical_] What must a vector store store and support? Compare exact and approximate nearest-neighbour search, and explain whether exact search guarantees that the retrieved documents are relevant.
 
-5. [_reasoning, theoretical_] Does a high embedding similarity mean that a document answers a question correctly? Discuss paraphrases, negation, and the interpretation of scores across different models.
+7. [_know-how, practical_] How would you implement vector search with SQLite, with and without a vector extension such as `sqlite-vec`? Explain what the extension changes and what limitations would remain as the corpus grows.
 
-6. [_know-how, practical_] How would you connect an embedding model to a retrieval system? What would you check about document and query encoding, and what would need to change if you replaced the embedding model?
+8. [_know-how, theoretical_] How would you choose a chunking strategy for a document collection? Discuss chunk size, overlap, document structure, and ways to preserve the context needed to understand each chunk.
 
 {{% /small %}}
 
@@ -1203,11 +1214,11 @@ Files of this solution, on the `master` branch of [`lab-snippets`]({{< github-ur
 
 {{% small "80%" %}}
 
-7. [_reasoning, theoretical_] What must a vector store store and support? Compare exact and approximate nearest-neighbour search, and explain whether exact search guarantees that the retrieved documents are relevant.
+9. [_know-how, practical_] How would you prepare a collection of PDFs for retrieval? Explain how you would detect problems caused by repeated page elements, tables, diagrams, or text-extraction errors before indexing them.
 
-8. [_know-how, practical_] How would you implement vector search with SQLite, with and without a vector extension such as `sqlite-vec`? Explain what the extension changes and what limitations would remain as the corpus grows.
+10. [_reasoning, theoretical_] What metadata should accompany a chunk, and why? Explain how filtering before or after nearest-neighbour search changes the results and the enforcement of access restrictions.
 
-9. [_know-how, theoretical_] How would you choose a chunking strategy for a document collection? Discuss chunk size, overlap, document structure, and ways to preserve the context needed to understand each chunk.
+11. [_know-how, theoretical_] How would you keep a retrieval index consistent with a changing document collection? Address additions, revisions, deletions, and interrupted updates without rebuilding everything unnecessarily.
 
 {{% /small %}}
 
@@ -1215,15 +1226,19 @@ Files of this solution, on the `master` branch of [`lab-snippets`]({{< github-ur
 
 ## Check your understanding (4/6)
 
-### Building the index
+### Retrieving evidence and producing answers
 
 {{% small "80%" %}}
 
-10. [_know-how, practical_] How would you prepare a collection of PDFs for retrieval? Explain how you would detect problems caused by repeated page elements, tables, diagrams, or text-extraction errors before indexing them.
+12. [_reasoning, theoretical_] When do keyword search and semantic search fail in different ways? Explain how hybrid search combines them and why fusing ranks can be preferable to adding their raw scores.
 
-11. [_reasoning, theoretical_] What metadata should accompany a chunk, and why? Explain how filtering before or after nearest-neighbour search changes the results and the enforcement of access restrictions.
+13. [_know-how, theoretical_] A retriever returns several similar passages but misses the evidence needed to answer the question. How would you decide whether to change k, rerank, rewrite the query, or encourage more diverse results?
 
-12. [_know-how, theoretical_] How would you keep a retrieval index consistent with a changing document collection? Address additions, revisions, deletions, and interrupted updates without rebuilding everything unnecessarily.
+14. [_know-how, practical_] How would you build a RAG pipeline with LangChain? Explain the roles of documents, loaders, splitters, embeddings, vector stores, and retrievers, and what you would recheck when replacing a component.
+
+15. [_reasoning, theoretical_] When is agentic RAG preferable to a fixed retrieval-and-generation pipeline? Discuss questions requiring several searches and the consequences of letting the model decide when and what to retrieve.
+
+16. [_know-how, theoretical_] How would you make a document-based assistant cite its evidence and abstain when evidence is insufficient? Explain what can be checked about a citation mechanically and what requires checking its meaning.
 
 {{% /small %}}
 
@@ -1231,19 +1246,17 @@ Files of this solution, on the `master` branch of [`lab-snippets`]({{< github-ur
 
 ## Check your understanding (5/6)
 
-### Retrieving evidence and producing answers
+### Evaluation and security
 
 {{% small "80%" %}}
 
-13. [_reasoning, theoretical_] When do keyword search and semantic search fail in different ways? Explain how hybrid search combines them and why fusing ranks can be preferable to adding their raw scores.
+17. [_know-how, theoretical_] How would you construct a gold set and compare retrieval strategies? Explain what precision@k, recall@k, and MRR measure, and what aggregate scores might hide.
 
-14. [_know-how, theoretical_] A retriever returns several similar passages but misses the evidence needed to answer the question. How would you decide whether to change k, rerank, rewrite the query, or encourage more diverse results?
+18. [_reasoning, theoretical_] How would you distinguish a retrieval failure from a generation failure? Can an answer be faithful to the retrieved material yet irrelevant, incomplete, or false?
 
-15. [_know-how, practical_] How would you build a RAG pipeline with LangChain? Explain the roles of documents, loaders, splitters, embeddings, vector stores, and retrievers, and what you would recheck when replacing a component.
+19. [_know-how, theoretical_] How would you protect a shared RAG system against unauthorised disclosure and poisoned documents? Discuss where permissions must be enforced and whether storing embeddings instead of text removes privacy concerns.
 
-16. [_reasoning, theoretical_] When is agentic RAG preferable to a fixed retrieval-and-generation pipeline? Discuss questions requiring several searches and the consequences of letting the model decide when and what to retrieve.
-
-17. [_know-how, theoretical_] How would you make a document-based assistant cite its evidence and abstain when evidence is insufficient? Explain what can be checked about a citation mechanically and what requires checking its meaning.
+20. [_reasoning, practical_] What additional responsibilities arise when an agent can write persistent memories as well as retrieve documents? Using a memory store or service as an example, explain how you would handle provenance, stale information, deletion, and malicious memories carried into later sessions.
 
 {{% /small %}}
 
@@ -1251,17 +1264,11 @@ Files of this solution, on the `master` branch of [`lab-snippets`]({{< github-ur
 
 ## Check your understanding (6/6)
 
-### Evaluation and security
+### Choosing a technique
 
 {{% small "80%" %}}
 
-18. [_know-how, theoretical_] How would you construct a gold set and compare retrieval strategies? Explain what precision@k, recall@k, and MRR measure, and what aggregate scores might hide.
-
-19. [_reasoning, theoretical_] How would you distinguish a retrieval failure from a generation failure? Can an answer be faithful to the retrieved material yet irrelevant, incomplete, or false?
-
-20. [_know-how, theoretical_] How would you protect a shared RAG system against unauthorised disclosure and poisoned documents? Discuss where permissions must be enforced and whether storing embeddings instead of text removes privacy concerns.
-
-21. [_reasoning, practical_] What additional responsibilities arise when an agent can write persistent memories as well as retrieve documents? Using a memory store or service as an example, explain how you would handle provenance, stale information, deletion, and malicious memories carried into later sessions.
+21. [_reasoning, theoretical_] When would you use RAG rather than put all the documents in the prompt, use a live-data tool, or fine-tune a model? What evidence would justify the added retrieval infrastructure?
 
 {{% /small %}}
 
