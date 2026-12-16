@@ -502,6 +502,14 @@ How `search(conn, "What did the candidate research?", k=3, candidate="mario-ross
 
 ---
 
+## Example 2 (bis): why is `sqlite-vec` faster? SIMD
+
+Computing cosine similarity boils down to _dot products_; SIMD instructions compute _several_ multiplications _at once_:
+
+{{< image src="./simd.svg" max-h="70vh" alt="Dot product of two 768-dimensional vectors: 768 scalar multiply-add steps, versus 96 SIMD steps processing 8 pairs of floats each" >}}
+
+---
+
 ## From scratch vs. `sqlite-vec`: analogies and differences
 
 | | Example 2 (from scratch) | Example 2 bis (`sqlite-vec`) |
