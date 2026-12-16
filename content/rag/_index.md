@@ -477,7 +477,12 @@ How `search(conn, "What did the candidate research?", k=3, candidate="mario-ross
 
     {{% code path="static/lab-snippets/snippets/lecture_rag/example2bis/vector_store_sqlite_vec.py" from="20" to="34" %}}
 
-    - `float[N]`: a vector of $N$ 4-byte floats ($N$ = the model's dimension); `distance_metric=cosine`: distances are $1 - \cos$ (default: L2)
+    - a __virtual table__ looks like a table to SQL (`SELECT`, `INSERT`, ...), but its storage and query logic are implemented by an _extension module_ (`CREATE VIRTUAL TABLE ... USING <module>`), here `vec0` (another example: SQLite's full-text search, `fts5`)
+        + this is how an extension teaches SQLite _new kinds of columns and queries_ (here: vectors, and KNN)
+    - `vec0` columns are of 3 kinds:
+        + _vector_ columns: `float[N]`, a vector of $N$ 4-byte floats, $N$ being the embedding model's _output dimension_ (768 for `nomic-embed-text`, hence `len(vectors[0])`); `distance_metric=cosine`: distances are $1 - \cos$ (default: L2)
+        + _metadata_ columns (here `candidate`): stored _and_ usable in the `WHERE` clause of KNN queries, i.e. as _filters_ during the search
+        + _auxiliary_ columns (prefixed by `+`): just _stored_ alongside each vector, and returned by queries, but __not__ usable as KNN filters; good for _payloads_ (e.g. the chunk's `text`)
 
 ---
 
