@@ -334,22 +334,48 @@ Model nomic-embed-text: 6 vectors of dimension 768, e.g. [-0.007, -0.008, -0.149
 
 > __Goal__: semantic search over the corpus of the [running example](../#/running-example), with _nothing but_ Python's built-in `sqlite3`, to see what a vector store _is_
 
-1. The __corpus__ ([`corpus.py`](../lab-snippets/snippets/lecture_rag/corpus.py)), shared by all the examples: the 3 letters (one chunk per _paragraph_) + the (fictional) [regulations of the PhD programme](../lab-snippets/data/regulations-phd.md) (one chunk per _article_)
+1. The __corpus__ ([`corpus.py`](../lab-snippets/snippets/lecture_rag/corpus.py)), shared by all the examples: the 3 letters (one chunk per _paragraph_) + the (fictional) [regulations of the PhD programme](../lab-snippets/data/regulations-phd.md) (one chunk per _article_), as a list of `Chunk`s:
+
+    {{% code path="static/lab-snippets/snippets/lecture_rag/corpus.py" from="12" to="18" %}}
+
+    - `id`: e.g. `letter-mario-rossi#p7`, `regulations-phd#art8`; `text`: what is _embedded_ (and later shown to the LLM)
+    - `source`, `candidate`, `section`: _metadata_, i.e. not embedded, but usable to _filter_ and to _cite_
+
+---
+
+## Example 2: a Vector Store from Scratch, with SQLite (pt. 2)
+
+1. (cont.) The chunking functions:
 
     {{% code path="static/lab-snippets/snippets/lecture_rag/corpus.py" from="21" to="34" %}}
 
-    - each `Chunk` has an `id` (e.g. `letter-mario-rossi#p7`, `regulations-phd#art8`), a `text`, and metadata (`source`, `candidate`, `section`)
     - _structural_ chunking: the documents' own units; 44 chunks overall
     - each paragraph is prefixed with _which_ letter it comes from: paragraphs say "_Mr. Rossi_", or even just "_he_"
         + without the prefix, "_Who wrote the letter for Mario Rossi?_" ranked the right chunk __24th__; with it, 1st or 2nd
 
 ---
 
-## Example 2: a Vector Store from Scratch, with SQLite (pt. 2)
+## Example 2: a Vector Store from Scratch, with SQLite (pt. 3)
+
+How `letter_chunks("mario-rossi")` splits [Mario's letter](../lab-snippets/data/letter-mario-rossi.txt):
+
+{{< image src="./example2-chunking.svg" max-h="80vh" alt="Mario Rossi's letter split into 14 paragraphs; 5 short ones are skipped, the other 9 become chunks, each prefixed with the letter it comes from" >}}
+
+---
+
+## Example 2: a Vector Store from Scratch, with SQLite (pt. 4)
 
 2. __Indexing__: a plain table, where embeddings are _BLOBs_ (via `to_blob`: arrays of 4-byte floats): SQLite knows nothing about vectors
 
     {{% code path="static/lab-snippets/snippets/lecture_rag/example2/vector_store_sqlite.py" from="29" to="39" %}}
+
+    - at runtime, the table looks like this:
+
+{{< image src="./example2-table.svg" max-h="35vh" alt="The chunks table: one row per chunk, with id, source, candidate (NULL for the regulations), section, text, and the embedding as a 3072-byte BLOB" >}}
+
+---
+
+## Example 2: a Vector Store from Scratch, with SQLite (pt. 5)
 
 3. __Search__: load _all_ vectors (optionally filtered by candidate, in SQL), compute cosine similarity in _Python_, sort, keep the top-$k$
 
@@ -359,7 +385,15 @@ Model nomic-embed-text: 6 vectors of dimension 768, e.g. [-0.007, -0.008, -0.149
 
 ---
 
-## Example 2: a Vector Store from Scratch, with SQLite (pt. 3)
+## Example 2: a Vector Store from Scratch, with SQLite (pt. 6)
+
+How `search(conn, "What did the candidate research?", k=3, candidate="mario-rossi")` works:
+
+{{< image src="./example2-search.svg" max-h="75vh" alt="The query is embedded; SQL keeps the 9 rows of Mario Rossi; each is compared with the query via cosine similarity; the 3 highest scores are returned" >}}
+
+---
+
+## Example 2: a Vector Store from Scratch, with SQLite (pt. 7)
 
 4. Let's try it (full code [here](../lab-snippets/snippets/lecture_rag/example2/vector_store_sqlite.py)):
 
