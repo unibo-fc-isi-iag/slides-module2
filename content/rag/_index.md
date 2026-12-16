@@ -510,6 +510,16 @@ Computing cosine similarity boils down to _dot products_; SIMD instructions comp
 
 ---
 
+## The other speedup: approximate search (ANN), _not_ in `sqlite-vec`
+
+SIMD makes _each_ comparison faster; __ANN indexes__ make _fewer_ comparisons, built once at indexing time ([recall](#/vector-stores)):
+
+{{< image src="./ann.svg" max-h="62vh" alt="Toy 2D points: exact search compares the query with all 48 points; IVF compares it with 4 cluster centroids then with the 11 points of the nearest cluster, missing one true neighbour across the border; HNSW walks a sparse upper graph, then a dense lower one, with 18 comparisons" >}}
+
+- `sqlite-vec` (v0.1.x) is _exact_ only; ANN indexes are offered by e.g. `pgvector` (HNSW, IVFFlat), Qdrant and Chroma (HNSW), FAISS (IVF, HNSW, ...)
+
+---
+
 ## From scratch vs. `sqlite-vec`: analogies and differences
 
 | | Example 2 (from scratch) | Example 2 bis (`sqlite-vec`) |
