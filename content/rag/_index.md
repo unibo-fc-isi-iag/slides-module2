@@ -420,6 +420,42 @@ How `search(conn, "What did the candidate research?", k=3, candidate="mario-ross
 
 ---
 
+{{< slide id="vector-store-scratch-lessons" >}}
+
+## Example 2: Lessons Learned (pt. 1): chunking was _easy_, here
+
+- We _knew_ the corpus in advance, and it is _regular_:
+    + __one letter per candidate__: letters are identified by their candidate, so chunk ids are just _letter name_ + _paragraph number_ (e.g. `letter-mario-rossi#p7`)
+    + the regulations are organised into __articles__, numbered sequentially (e.g. `regulations-phd#art8`)
+    + only __2 sorts__ of documents: in general, there may be _many_, and not _fixed in advance_
+- The files are _plain text_, with _trivial_ separators, chosen by us:
+    + letters (`.txt`): _blank lines_ between paragraphs
+    + regulations (`.md`): `## Article N - Title` _headings_
+- In general, finding _semantic_ separators is __not__ easy:
+    + section titles vs. page headers/numbers? Lists, tables, footnotes?
+    + in __PDF__ files, structure is only _visual_ (layout, fonts): no tags as in HTML or Markdown
+    + the best separator may _differ per sort of document_ (blank lines for letters, `Article N` for regulations, ...)
+
+{{% fragment %}}
+> Cf. [chunking](#/chunking), later on
+{{% /fragment %}}
+
+---
+
+## Example 2: Lessons Learned (pt. 2): search is the _client's_ job, here
+
+- At _each_ search, __all__ chunks (of a candidate) are _loaded_ into Python, _deserialised_, and _compared_ with the query, one by one
+    + the DB is just a _storage_: the search logic is a responsibility of the _client_ of SQLite
+    + $O(N)$ per query, plus moving $N \times 3$ KB from the DB to the client
+- More _efficient_ search strategies (e.g. SIMD, ANN indexes) require the comparison (e.g. cosine similarity) to be computed on the __DB side__, hence the DB must _know_:
+    + which columns hold _embeddings_ (not opaque BLOBs), and of which _dimension_
+    + how to _compare_ them (cosine, L2, ...), and how to _index_ them
+- Plain SQL is __not__ enough for this: hence the need for
+    + _ad-hoc_ vector store technologies (cf. [the landscape](#/vector-stores)), or
+    + _ad-hoc plugins_ for existing DBMSs, such as `pgvector` for PostgreSQL, or __`sqlite-vec`__ for SQLite $\rightarrow$ Example 2 (bis)
+
+---
+
 {{< slide id="vector-store-sqlite-vec" >}}
 
 ## Example 2 (bis): the same Vector Store, with `sqlite-vec` (pt. 1)
