@@ -15,7 +15,7 @@
 <link href="https://cdn.jsdelivr.net/gh/DanySK/css-blur-animation/blur.css" rel="stylesheet" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous">
 <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
-<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1796982981"></script>
+<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1797438806"></script>
 
   </head>
   <body>
@@ -31,7 +31,7 @@
 <h3 id="hahahugoshortcode1s2hbhb"><a href="mailto:giovanni.ciatto@unibo.it">Giovanni Ciatto</a></h3>
 <br>
 <br>
-<p>Compiled on: 2026-12-11
+<p>Compiled on: 2026-12-16
  — <a href="?print-pdf&amp;pdfSeparateFragments=false"><i class="fa fa-print" aria-hidden="true"></i> printable version</a></p>
 <p><a href="../#/toc"><i class="fa fa-undo" aria-hidden="true"></i> back to ToC</a></p>
 </section><section>
@@ -2020,13 +2020,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </ul>
 </div>
 </section><section>
-<h2 id="check-your-understanding-16">Check your understanding (1/6)</h2>
-<h3 id="memory-and-retrieval">Memory and retrieval</h3>
+<h2 id="check-your-understanding-17">Check your understanding (1/7)</h2>
+<h3 id="memory">Memory</h3>
 <div style="font-size: 80%;">
 <ol>
 <li>
 <p>[<em>notions, theoretical</em>] What kinds of memory can an LLM-based agent use? Distinguish knowledge in model weights from working, episodic, semantic, and procedural memory, and explain where retrieval fits.</p>
 </li>
+<li>
+<p>[<em>reasoning, practical</em>] What additional responsibilities arise when an agent can write persistent memories as well as retrieve documents? Using a memory store or service as an example, explain how you would handle provenance, stale information, deletion, and malicious memories carried into later sessions.</p>
+</li>
+</ol>
+</div>
+</section><section>
+<h2 id="check-your-understanding-27">Check your understanding (2/7)</h2>
+<h3 id="retrieval-and-embeddings">Retrieval and embeddings</h3>
+<div style="font-size: 80%;">
+<ol start="3">
 <li>
 <p>[<em>notions, theoretical</em>] How does retrieval-augmented generation work? Distinguish preparing the knowledge base from answering a question, and explain which components need an LLM.</p>
 </li>
@@ -2042,10 +2052,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </ol>
 </div>
 </section><section>
-<h2 id="check-your-understanding-26">Check your understanding (2/6)</h2>
+<h2 id="check-your-understanding-37">Check your understanding (3/7)</h2>
 <h3 id="building-the-index">Building the index</h3>
 <div style="font-size: 80%;">
-<ol start="6">
+<ol start="7">
 <li>
 <p>[<em>reasoning, theoretical</em>] What must a vector store store and support? Compare exact and approximate nearest-neighbour search, and explain whether exact search guarantees that the retrieved documents are relevant.</p>
 </li>
@@ -2058,10 +2068,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </ol>
 </div>
 </section><section>
-<h2 id="check-your-understanding-36">Check your understanding (3/6)</h2>
+<h2 id="check-your-understanding-47">Check your understanding (4/7)</h2>
 <h3 id="building-the-index-1">Building the index</h3>
 <div style="font-size: 80%;">
-<ol start="9">
+<ol start="10">
 <li>
 <p>[<em>know-how, practical</em>] How would you prepare a collection of PDFs for retrieval? Explain how you would detect problems caused by repeated page elements, tables, diagrams, or text-extraction errors before indexing them.</p>
 </li>
@@ -2074,10 +2084,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </ol>
 </div>
 </section><section>
-<h2 id="check-your-understanding-46">Check your understanding (4/6)</h2>
+<h2 id="check-your-understanding-57">Check your understanding (5/7)</h2>
 <h3 id="retrieving-evidence-and-producing-answers">Retrieving evidence and producing answers</h3>
 <div style="font-size: 80%;">
-<ol start="12">
+<ol start="13">
 <li>
 <p>[<em>reasoning, theoretical</em>] When do keyword search and semantic search fail in different ways? Explain how hybrid search combines them and why fusing ranks can be preferable to adding their raw scores.</p>
 </li>
@@ -2096,10 +2106,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </ol>
 </div>
 </section><section>
-<h2 id="check-your-understanding-56">Check your understanding (5/6)</h2>
+<h2 id="check-your-understanding-67">Check your understanding (6/7)</h2>
 <h3 id="evaluation-and-security">Evaluation and security</h3>
 <div style="font-size: 80%;">
-<ol start="17">
+<ol start="18">
 <li>
 <p>[<em>know-how, theoretical</em>] How would you construct a gold set and compare retrieval strategies? Explain what precision@k, recall@k, and MRR measure, and what aggregate scores might hide.</p>
 </li>
@@ -2109,17 +2119,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <li>
 <p>[<em>know-how, theoretical</em>] How would you protect a shared RAG system against unauthorised disclosure and poisoned documents? Discuss where permissions must be enforced and whether storing embeddings instead of text removes privacy concerns.</p>
 </li>
-<li>
-<p>[<em>reasoning, practical</em>] What additional responsibilities arise when an agent can write persistent memories as well as retrieve documents? Using a memory store or service as an example, explain how you would handle provenance, stale information, deletion, and malicious memories carried into later sessions.</p>
-</li>
 </ol>
 </div>
 </section><section>
-<h2 id="check-your-understanding-66">Check your understanding (6/6)</h2>
+<h2 id="check-your-understanding-77">Check your understanding (7/7)</h2>
 <h3 id="choosing-a-technique">Choosing a technique</h3>
 <div style="font-size: 80%;">
 <ol start="21">
-<li>[<em>reasoning, theoretical</em>] When would you use RAG rather than put all the documents in the prompt, use a live-data tool, or fine-tune a model? What evidence would justify the added retrieval infrastructure?</li>
+<li>[<em>reasoning, theoretical</em>] When would you use RAG rather than put all the documents in the prompt, use a live-data tool, package a skill or workflow, or fine-tune a model? What evidence would justify the added retrieval infrastructure?</li>
 </ol>
 </div>
 
@@ -2127,7 +2134,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </section><section>
 <h1 id="lecture-is-over">Lecture is Over</h1>
 <br>
-<p>Compiled on: 2026-12-11
+<p>Compiled on: 2026-12-16
  — <a href="?print-pdf&amp;pdfSeparateFragments=false"><i class="fa fa-print" aria-hidden="true"></i> printable version</a></p>
 <p><a href="../#/toc"><i class="fa fa-undo" aria-hidden="true"></i> back to ToC</a></p>
 </section>
@@ -2236,8 +2243,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   
   
 
-  
-    
   
   
 
