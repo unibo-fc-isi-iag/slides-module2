@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1370 450" font-family="sans-serif" font-size="16" fill="#222222">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#666666"/></marker></defs>
+<rect x="20" y="40" width="300" height="90" rx="8" fill="#c8401c" fill-opacity="0.2" stroke="#c8401c"/>
+<text x="34" y="68" fill="#666666" font-size="14">query</text>
+<text x="34" y="92">"What did the candidate research?"</text>
+<text x="34" y="116" font-family="monospace" font-size="14" fill="#666666">candidate = "mario-rossi"</text>
+<line x1="170" y1="132" x2="170" y2="196" stroke="#666666" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="182" y="170" fill="#666666" font-size="15">① embed([query])</text>
+<rect x="20" y="200" width="300" height="56" rx="8" fill="none" stroke="#c8401c"/>
+<text x="34" y="234" font-family="monospace" font-size="14" fill="#c8401c">q = [-0.004, +0.049, -0.147, …]</text>
+<rect x="20" y="300" width="300" height="140" rx="8" fill="none" stroke="#1f6fb4"/>
+<text x="34" y="326" fill="#666666" font-size="14">② SQL: only the rows of the candidate</text>
+<text x="34" y="352" font-family="monospace" font-size="13" fill="#1f6fb4">SELECT id, text, embedding</text>
+<text x="34" y="372" font-family="monospace" font-size="13" fill="#1f6fb4">FROM chunks</text>
+<text x="34" y="392" font-family="monospace" font-size="13" fill="#1f6fb4">WHERE ? IS NULL OR candidate = ?</text>
+<text x="34" y="422" fill="#666666" font-size="14">9 of 44 rows; the others never reach Python</text>
+<text x="380" y="30" font-size="15" fill="#666666">③ for each row: from_blob(embedding), then cosine(q, v), in Python</text>
+<text x="380" y="52" font-size="15" fill="#666666">④ sorted(..., reverse=True)[:k], with k = 3</text>
+<line x1="322" y1="228" x2="376" y2="228" stroke="#666666" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="322" y1="370" x2="376" y2="370" stroke="#666666" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="380" y="70" width="900" height="34" rx="4" fill="#2e8b3a" fill-opacity="0.15" stroke="#2e8b3a"/>
+<text x="392" y="93" font-family="monospace" font-size="15" fill="#1f6fb4">letter-mario-rossi#p9</text>
+<rect x="620" y="79" width="160" height="16" fill="#2e8b3a"/>
+<text x="788" y="93" font-family="monospace" font-size="15" fill="#2e8b3a">0.615</text>
+<text x="960" y="93" font-size="14" fill="#222222">From a technical perspective, Mr. R…</text>
+<rect x="380" y="110" width="900" height="34" rx="4" fill="#2e8b3a" fill-opacity="0.15" stroke="#2e8b3a"/>
+<text x="392" y="133" font-family="monospace" font-size="15" fill="#1f6fb4">letter-mario-rossi#p11</text>
+<rect x="620" y="119" width="156" height="16" fill="#2e8b3a"/>
+<text x="784" y="133" font-family="monospace" font-size="15" fill="#2e8b3a">0.601</text>
+<text x="960" y="133" font-size="14" fill="#222222">In my assessment, Mr. Rossi has the…</text>
+<rect x="380" y="150" width="900" height="34" rx="4" fill="#2e8b3a" fill-opacity="0.15" stroke="#2e8b3a"/>
+<text x="392" y="173" font-family="monospace" font-size="15" fill="#1f6fb4">letter-mario-rossi#p8</text>
+<rect x="620" y="159" width="150" height="16" fill="#2e8b3a"/>
+<text x="778" y="173" font-family="monospace" font-size="15" fill="#2e8b3a">0.576</text>
+<text x="960" y="173" font-size="14" fill="#222222">My opinion of Mr. Rossi is based on…</text>
+<line x1="380" y1="187" x2="1280" y2="187" stroke="#2e8b3a" stroke-dasharray="6"/><text x="1292" y="192" font-size="15" fill="#2e8b3a">↑ top-3</text>
+<rect x="380" y="190" width="900" height="34" rx="4" fill="none" fill-opacity="0.15" stroke="#666666"/>
+<text x="392" y="213" font-family="monospace" font-size="15" fill="#666666">letter-mario-rossi#p7</text>
+<rect x="620" y="199" width="148" height="16" fill="#666666"/>
+<text x="776" y="213" font-family="monospace" font-size="15" fill="#666666">0.570</text>
+<text x="960" y="213" font-size="14" fill="#666666">I met Mr. Rossi during his Master’s…</text>
+<rect x="380" y="230" width="900" height="34" rx="4" fill="none" fill-opacity="0.15" stroke="#666666"/>
+<text x="392" y="253" font-family="monospace" font-size="15" fill="#666666">letter-mario-rossi#p10</text>
+<rect x="620" y="239" width="145" height="16" fill="#666666"/>
+<text x="773" y="253" font-family="monospace" font-size="15" fill="#666666">0.559</text>
+<text x="960" y="253" font-size="14" fill="#666666">Mr. Rossi also demonstrated relevan…</text>
+<rect x="380" y="270" width="900" height="34" rx="4" fill="none" fill-opacity="0.15" stroke="#666666"/>
+<text x="392" y="293" font-family="monospace" font-size="15" fill="#666666">letter-mario-rossi#p12</text>
+<rect x="620" y="279" width="142" height="16" fill="#666666"/>
+<text x="770" y="293" font-family="monospace" font-size="15" fill="#666666">0.545</text>
+<text x="960" y="293" font-size="14" fill="#666666">I therefore recommend Mr. Mario Ros…</text>
+<rect x="380" y="310" width="900" height="34" rx="4" fill="none" fill-opacity="0.15" stroke="#666666"/>
+<text x="392" y="333" font-family="monospace" font-size="15" fill="#666666">letter-mario-rossi#p6</text>
+<rect x="620" y="319" width="141" height="16" fill="#666666"/>
+<text x="769" y="333" font-family="monospace" font-size="15" fill="#666666">0.543</text>
+<text x="960" y="333" font-size="14" fill="#666666">I am pleased to recommend Mr. Mario…</text>
+<rect x="380" y="350" width="900" height="34" rx="4" fill="none" fill-opacity="0.15" stroke="#666666"/>
+<text x="392" y="373" font-family="monospace" font-size="15" fill="#666666">letter-mario-rossi#p1</text>
+<rect x="620" y="359" width="141" height="16" fill="#666666"/>
+<text x="769" y="373" font-family="monospace" font-size="15" fill="#666666">0.541</text>
+<text x="960" y="373" font-size="14" fill="#666666">Prof. Alessandro Bianchi Associate …</text>
+<rect x="380" y="390" width="900" height="34" rx="4" fill="none" fill-opacity="0.15" stroke="#666666"/>
+<text x="392" y="413" font-family="monospace" font-size="15" fill="#666666">letter-mario-rossi#p14</text>
+<rect x="620" y="399" width="136" height="16" fill="#666666"/>
+<text x="764" y="413" font-family="monospace" font-size="15" fill="#666666">0.523</text>
+<text x="960" y="413" font-size="14" fill="#666666">Prof. Alessandro Bianchi Associate …</text>
+</svg>

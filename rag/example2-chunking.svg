@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 740" font-family="sans-serif" font-size="16" fill="#222222">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#666666"/></marker></defs>
+<text x="20" y="28" font-size="20" font-weight="bold">letter-mario-rossi.txt</text>
+<text x="20" y="50" fill="#666666" font-size="15">split on blank lines: 14 paragraphs</text>
+<text x="600" y="28" font-size="20" font-weight="bold">9 chunks (dataclass Chunk)</text>
+<text x="600" y="50" fill="#666666" font-size="15">paragraphs with &lt; 10 words are skipped (date, greetings, subject, ...)</text>
+<rect x="20" y="70" width="380" height="28" rx="4" fill="#c8401c" fill-opacity="0.1" stroke="#c8401c"/>
+<text x="30" y="89" font-size="13" fill="#222222">p1 · 18 words<tspan fill="#666666">  Prof. Alessandro Bianchi Associ…</tspan></text>
+<rect x="20" y="102" width="380" height="16" rx="4" fill="none" stroke="#666666" stroke-dasharray="4"/>
+<text x="30" y="116" font-size="13" fill="#666666">p2 · 3 words · skipped<tspan fill="#666666">  15 March 2013</tspan></text>
+<rect x="20" y="124" width="380" height="19" rx="4" fill="none" stroke="#666666" stroke-dasharray="4"/>
+<text x="30" y="138" font-size="13" fill="#666666">p3 · 7 words · skipped<tspan fill="#666666">  Admissions Committee …</tspan></text>
+<rect x="20" y="148" width="380" height="19" rx="4" fill="none" stroke="#666666" stroke-dasharray="4"/>
+<text x="30" y="163" font-size="13" fill="#666666">p4 · 7 words · skipped<tspan fill="#666666">  Subject: Recommendati…</tspan></text>
+<rect x="20" y="172" width="380" height="18" rx="4" fill="none" stroke="#666666" stroke-dasharray="4"/>
+<text x="30" y="186" font-size="13" fill="#666666">p5 · 6 words · skipped<tspan fill="#666666">  Dear Members of the A…</tspan></text>
+<rect x="20" y="196" width="380" height="27" rx="4" fill="#c8401c" fill-opacity="0.1" stroke="#c8401c"/>
+<text x="30" y="214" font-size="13" fill="#222222">p6 · 17 words<tspan fill="#666666">  I am pleased to recommend Mr. M…</tspan></text>
+<rect x="20" y="228" width="380" height="60" rx="4" fill="#c8401c" fill-opacity="0.1" stroke="#c8401c"/>
+<text x="30" y="248" font-size="13" fill="#222222">p7 · 61 words<tspan fill="#666666">  I met Mr. Rossi during his Mast…</tspan></text>
+<rect x="20" y="292" width="380" height="50" rx="4" fill="#c8401c" fill-opacity="0.1" stroke="#c8401c"/>
+<text x="30" y="312" font-size="13" fill="#222222">p8 · 48 words<tspan fill="#666666">  My opinion of Mr. Rossi is base…</tspan></text>
+<rect x="20" y="347" width="380" height="73" rx="4" fill="#c8401c" fill-opacity="0.1" stroke="#c8401c"/>
+<text x="30" y="367" font-size="13" fill="#222222">p9 · 79 words<tspan fill="#666666">  From a technical perspective, M…</tspan></text>
+<rect x="20" y="426" width="380" height="56" rx="4" fill="#c8401c" fill-opacity="0.1" stroke="#c8401c"/>
+<text x="30" y="446" font-size="13" fill="#222222">p10 · 56 words<tspan fill="#666666">  Mr. Rossi also demonstrated rel…</tspan></text>
+<rect x="20" y="486" width="380" height="57" rx="4" fill="#c8401c" fill-opacity="0.1" stroke="#c8401c"/>
+<text x="30" y="506" font-size="13" fill="#222222">p11 · 57 words<tspan fill="#666666">  In my assessment, Mr. Rossi has…</tspan></text>
+<rect x="20" y="548" width="380" height="25" rx="4" fill="#c8401c" fill-opacity="0.1" stroke="#c8401c"/>
+<text x="30" y="566" font-size="13" fill="#222222">p12 · 15 words<tspan fill="#666666">  I therefore recommend Mr. Mario…</tspan></text>
+<rect x="20" y="578" width="380" height="15" rx="4" fill="none" stroke="#666666" stroke-dasharray="4"/>
+<text x="30" y="591" font-size="13" fill="#666666">p13 · 1 words · skipped<tspan fill="#666666">  Sincerely,</tspan></text>
+<rect x="20" y="598" width="380" height="27" rx="4" fill="#c8401c" fill-opacity="0.1" stroke="#c8401c"/>
+<text x="30" y="617" font-size="13" fill="#222222">p14 · 17 words<tspan fill="#666666">  Prof. Alessandro Bianchi Associ…</tspan></text>
+<line x1="402" y1="83.75" x2="596" y2="102.0" stroke="#666666" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="600" y="70" width="680" height="64" rx="6" fill="#1f6fb4" fill-opacity="0.06" stroke="#1f6fb4"/>
+<text x="612" y="90" font-family="monospace" font-size="15"><tspan fill="#1f6fb4" font-weight="bold">letter-mario-rossi#p1</tspan><tspan fill="#666666">  candidate=mario-rossi, section="paragraph 1"</tspan></text>
+<text x="612" y="110" font-size="14" fill="#c8401c">[From the recommendation letter for Mario Rossi]</text>
+<text x="612" y="127" font-size="14">Prof. Alessandro Bianchi Associate Professor of Computer Science Department of …</text>
+<line x1="402" y1="209.125" x2="596" y2="172.0" stroke="#666666" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="600" y="140" width="680" height="64" rx="6" fill="#1f6fb4" fill-opacity="0.06" stroke="#1f6fb4"/>
+<text x="612" y="160" font-family="monospace" font-size="15"><tspan fill="#1f6fb4" font-weight="bold">letter-mario-rossi#p6</tspan><tspan fill="#666666">  candidate=mario-rossi, section="paragraph 6"</tspan></text>
+<text x="612" y="180" font-size="14" fill="#c8401c">[From the recommendation letter for Mario Rossi]</text>
+<text x="612" y="197" font-size="14">I am pleased to recommend Mr. Mario Rossi for admission to your PhD programme i…</text>
+<line x1="402" y1="257.375" x2="596" y2="242.0" stroke="#666666" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="600" y="210" width="680" height="64" rx="6" fill="#1f6fb4" fill-opacity="0.06" stroke="#1f6fb4"/>
+<text x="612" y="230" font-family="monospace" font-size="15"><tspan fill="#1f6fb4" font-weight="bold">letter-mario-rossi#p7</tspan><tspan fill="#666666">  candidate=mario-rossi, section="paragraph 7"</tspan></text>
+<text x="612" y="250" font-size="14" fill="#c8401c">[From the recommendation letter for Mario Rossi]</text>
+<text x="612" y="267" font-size="14">I met Mr. Rossi during his Master’s studies in Computer Science and Engineering…</text>
+<line x1="402" y1="317.25" x2="596" y2="312.0" stroke="#666666" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="600" y="280" width="680" height="64" rx="6" fill="#1f6fb4" fill-opacity="0.06" stroke="#1f6fb4"/>
+<text x="612" y="300" font-family="monospace" font-size="15"><tspan fill="#1f6fb4" font-weight="bold">letter-mario-rossi#p8</tspan><tspan fill="#666666">  candidate=mario-rossi, section="paragraph 8"</tspan></text>
+<text x="612" y="320" font-size="14" fill="#c8401c">[From the recommendation letter for Mario Rossi]</text>
+<text x="612" y="337" font-size="14">My opinion of Mr. Rossi is based on his performance in coursework, his particip…</text>
+<line x1="402" y1="383.875" x2="596" y2="382.0" stroke="#666666" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="600" y="350" width="680" height="64" rx="6" fill="#1f6fb4" fill-opacity="0.06" stroke="#1f6fb4"/>
+<text x="612" y="370" font-family="monospace" font-size="15"><tspan fill="#1f6fb4" font-weight="bold">letter-mario-rossi#p9</tspan><tspan fill="#666666">  candidate=mario-rossi, section="paragraph 9"</tspan></text>
+<text x="612" y="390" font-size="14" fill="#c8401c">[From the recommendation letter for Mario Rossi]</text>
+<text x="612" y="407" font-size="14">From a technical perspective, Mr. Rossi has solid foundations in algorithms, pr…</text>
+<line x1="402" y1="453.5" x2="596" y2="452.0" stroke="#666666" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="600" y="420" width="680" height="64" rx="6" fill="#1f6fb4" fill-opacity="0.06" stroke="#1f6fb4"/>
+<text x="612" y="440" font-family="monospace" font-size="15"><tspan fill="#1f6fb4" font-weight="bold">letter-mario-rossi#p10</tspan><tspan fill="#666666">  candidate=mario-rossi, section="paragraph 10"</tspan></text>
+<text x="612" y="460" font-size="14" fill="#c8401c">[From the recommendation letter for Mario Rossi]</text>
+<text x="612" y="477" font-size="14">Mr. Rossi also demonstrated relevant soft skills. He works independently, manag…</text>
+<line x1="402" y1="514.875" x2="596" y2="522.0" stroke="#666666" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="600" y="490" width="680" height="64" rx="6" fill="#1f6fb4" fill-opacity="0.06" stroke="#1f6fb4"/>
+<text x="612" y="510" font-family="monospace" font-size="15"><tspan fill="#1f6fb4" font-weight="bold">letter-mario-rossi#p11</tspan><tspan fill="#666666">  candidate=mario-rossi, section="paragraph 11"</tspan></text>
+<text x="612" y="530" font-size="14" fill="#c8401c">[From the recommendation letter for Mario Rossi]</text>
+<text x="612" y="547" font-size="14">In my assessment, Mr. Rossi has the academic maturity required for doctoral stu…</text>
+<line x1="402" y1="560.875" x2="596" y2="592.0" stroke="#666666" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="600" y="560" width="680" height="64" rx="6" fill="#1f6fb4" fill-opacity="0.06" stroke="#1f6fb4"/>
+<text x="612" y="580" font-family="monospace" font-size="15"><tspan fill="#1f6fb4" font-weight="bold">letter-mario-rossi#p12</tspan><tspan fill="#666666">  candidate=mario-rossi, section="paragraph 12"</tspan></text>
+<text x="612" y="600" font-size="14" fill="#c8401c">[From the recommendation letter for Mario Rossi]</text>
+<text x="612" y="617" font-size="14">I therefore recommend Mr. Mario Rossi for admission to your PhD programme in Da…</text>
+<line x1="402" y1="611.625" x2="596" y2="662.0" stroke="#666666" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="600" y="630" width="680" height="64" rx="6" fill="#1f6fb4" fill-opacity="0.06" stroke="#1f6fb4"/>
+<text x="612" y="650" font-family="monospace" font-size="15"><tspan fill="#1f6fb4" font-weight="bold">letter-mario-rossi#p14</tspan><tspan fill="#666666">  candidate=mario-rossi, section="paragraph 14"</tspan></text>
+<text x="612" y="670" font-size="14" fill="#c8401c">[From the recommendation letter for Mario Rossi]</text>
+<text x="612" y="687" font-size="14">Prof. Alessandro Bianchi Associate Professor of Computer Science Department of …</text>
+<text x="600" y="722" fill="#c8401c" font-size="15">prefix added to each chunk: paragraphs say "Mr. Rossi", or just "he"</text>
+</svg>

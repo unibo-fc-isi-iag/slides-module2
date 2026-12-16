@@ -15,7 +15,7 @@
 <link href="https://cdn.jsdelivr.net/gh/DanySK/css-blur-animation/blur.css" rel="stylesheet" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous">
 <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
-<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1797438806"></script>
+<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1797443297"></script>
 
   </head>
   <body>
@@ -341,7 +341,11 @@
 <li>
 <p>Let’s try it (needs <code>ollama pull nomic-embed-text</code> first):</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="nohighlight" data-noescape=""><span style="display:flex;"><span>poetry run python -m snippets -l rag -e <span style="color:#0000cf;font-weight:bold">1</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="nohighlight" data-noescape=""><span style="display:flex;"><span>Model nomic-embed-text: 6 vectors of dimension 768, e.g. [-0.007, -0.008, -0.149, 0.033]...
+</span></span></code></pre></div></li>
+</ol>
+<div style="font-size: 65%;">
+<div class="container w-100 m-0 p-0">
+    <div class="row "><div class="col " style="text-align: left;"><div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="nohighlight" data-noescape=""><span style="display:flex;"><span>Model nomic-embed-text: 6 vectors of dimension 768, e.g. [-0.007, -0.008, -0.149, 0.033]...
 </span></span><span style="display:flex;"><span>         1     2     3     4     5     6
 </span></span><span style="display:flex;"><span>   1  1.00  0.76  0.42  0.39  0.46  0.36
 </span></span><span style="display:flex;"><span>   2  0.76  1.00  0.44  0.39  0.42  0.33
@@ -349,9 +353,23 @@
 </span></span><span style="display:flex;"><span>   4  0.39  0.39  0.80  1.00  0.34  0.47
 </span></span><span style="display:flex;"><span>   5  0.46  0.42  0.40  0.34  1.00  0.37
 </span></span><span style="display:flex;"><span>   6  0.36  0.33  0.44  0.47  0.37  1.00
-</span></span></code></pre></div></li>
-<li>
-<p>Things to observe:</p>
+</span></span></code></pre></div></div>
+<div class="col " style="text-align: left;"><style>.sim-matrix { font-family: monospace; font-size: 0.8em; border-collapse: collapse; margin: 0; } .sim-matrix th, .sim-matrix td { border: none; padding: 0.2em 0.6em; text-align: center; }</style>
+<table class="sim-matrix">
+<tbody><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><th>1</th><td style="background-color: rgba(230, 80, 40, 1.00);">1.00</td><td style="background-color: rgba(230, 80, 40, 0.66);">0.76</td><td style="background-color: rgba(230, 80, 40, 0.17);">0.42</td><td style="background-color: rgba(230, 80, 40, 0.13);">0.39</td><td style="background-color: rgba(230, 80, 40, 0.23);">0.46</td><td style="background-color: rgba(230, 80, 40, 0.09);">0.36</td></tr>
+<tr><th>2</th><td style="background-color: rgba(230, 80, 40, 0.66);">0.76</td><td style="background-color: rgba(230, 80, 40, 1.00);">1.00</td><td style="background-color: rgba(230, 80, 40, 0.20);">0.44</td><td style="background-color: rgba(230, 80, 40, 0.13);">0.39</td><td style="background-color: rgba(230, 80, 40, 0.17);">0.42</td><td style="background-color: rgba(230, 80, 40, 0.04);">0.33</td></tr>
+<tr><th>3</th><td style="background-color: rgba(230, 80, 40, 0.17);">0.42</td><td style="background-color: rgba(230, 80, 40, 0.20);">0.44</td><td style="background-color: rgba(230, 80, 40, 1.00);">1.00</td><td style="background-color: rgba(230, 80, 40, 0.71);">0.80</td><td style="background-color: rgba(230, 80, 40, 0.14);">0.40</td><td style="background-color: rgba(230, 80, 40, 0.20);">0.44</td></tr>
+<tr><th>4</th><td style="background-color: rgba(230, 80, 40, 0.13);">0.39</td><td style="background-color: rgba(230, 80, 40, 0.13);">0.39</td><td style="background-color: rgba(230, 80, 40, 0.71);">0.80</td><td style="background-color: rgba(230, 80, 40, 1.00);">1.00</td><td style="background-color: rgba(230, 80, 40, 0.06);">0.34</td><td style="background-color: rgba(230, 80, 40, 0.24);">0.47</td></tr>
+<tr><th>5</th><td style="background-color: rgba(230, 80, 40, 0.23);">0.46</td><td style="background-color: rgba(230, 80, 40, 0.17);">0.42</td><td style="background-color: rgba(230, 80, 40, 0.14);">0.40</td><td style="background-color: rgba(230, 80, 40, 0.06);">0.34</td><td style="background-color: rgba(230, 80, 40, 1.00);">1.00</td><td style="background-color: rgba(230, 80, 40, 0.10);">0.37</td></tr>
+<tr><th>6</th><td style="background-color: rgba(230, 80, 40, 0.09);">0.36</td><td style="background-color: rgba(230, 80, 40, 0.04);">0.33</td><td style="background-color: rgba(230, 80, 40, 0.20);">0.44</td><td style="background-color: rgba(230, 80, 40, 0.24);">0.47</td><td style="background-color: rgba(230, 80, 40, 0.10);">0.37</td><td style="background-color: rgba(230, 80, 40, 1.00);">1.00</td></tr>
+</tbody></table>
+</div>
+</div>
+</div>
+</div>
+<ol start="4">
+<li>Things to observe:
 <ul>
 <li>paraphrases score $\approx 0.8$, unrelated sentences $\approx 0.4$, <strong>not</strong> 0: scores are only meaningful <em>relative</em> to each other, and <em>per model</em></li>
 <li>add your own sentences as arguments (e.g. in Italian, or a negation such as “<em>The candidate does not need any English certificate.</em>”): where do they land?</li>
@@ -359,6 +377,37 @@
 </ul>
 </li>
 </ol>
+</section><section>
+<h2 id="example-1-embeddings-and-similarity-pt-3">Example 1: Embeddings and Similarity (pt. 3)</h2>
+<div class="container w-100 m-0 p-0">
+    <div class="row "><div class="col " style="text-align: left;"><ul>
+<li>
+<p>The six sentences, as <em>vectors</em> (first 6 of 768 dimensions, normalised to length 1):</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="nohighlight" data-noescape=""><span style="display:flex;"><span>1) [-0.007, -0.008, -0.149, +0.033, +0.032, +0.069, ...]
+</span></span><span style="display:flex;"><span>2) [-0.066, -0.012, -0.160, -0.019, +0.037, +0.042, ...]
+</span></span><span style="display:flex;"><span>3) [+0.033, +0.039, -0.153, +0.029, +0.031, +0.001, ...]
+</span></span><span style="display:flex;"><span>4) [+0.003, +0.017, -0.178, -0.025, +0.037, +0.027, ...]
+</span></span><span style="display:flex;"><span>5) [-0.011, +0.088, -0.172, +0.019, +0.028, -0.029, ...]
+</span></span><span style="display:flex;"><span>6) [+0.014, +0.032, -0.167, +0.023, -0.014, +0.047, ...]
+</span></span></code></pre></div><ul>
+<li>no single dimension is <em>interpretable</em>: meaning is spread over all of them</li>
+</ul>
+</li>
+<li>
+<p>Projected to <strong>2D</strong> (right), keeping the two directions along which the vectors vary most (PCA, uncentred):</p>
+<ul>
+<li>paraphrases (<span style="color: #c8401c">1–2</span>, <span style="color: #1f6fb4">3–4</span>) point in almost the <em>same</em> direction</li>
+<li>unrelated sentences (<span style="color: #777777">5, 6</span>) fall in between</li>
+<li>all arrows lean <em>right</em>: every text shares a common component, hence cosine $\approx 0.4$ even for unrelated sentences</li>
+<li><strong>caveat</strong>: a 2D projection <em>loses</em> most of the information (e.g. 5 looks close to 1, while their cosine is only 0.46)</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="col col-4" style="text-align: left;"><img src="./embeddings-2d.svg" alt="2D projection of the six sentence embeddings, as arrows from the origin" style="max-width: calc(95 * 19.2px); max-height: calc(70 * 10.8px); object-fit: contain;">
+</div>
+</div>
+</div>
 
 </section>
 </section>
@@ -480,7 +529,25 @@
 </blockquote>
 <ol>
 <li>
-<p>The <strong>corpus</strong> (<a href="../lab-snippets/snippets/lecture_rag/corpus.py"><code>corpus.py</code></a>), shared by all the examples: the 3 letters (one chunk per <em>paragraph</em>) + the (fictional) <a href="../lab-snippets/data/regulations-phd.md">regulations of the PhD programme</a> (one chunk per <em>article</em>)</p>
+<p>The <strong>corpus</strong> (<a href="../lab-snippets/snippets/lecture_rag/corpus.py"><code>corpus.py</code></a>), shared by all the examples: the 3 letters (one chunk per <em>paragraph</em>) + the (fictional) <a href="../lab-snippets/data/regulations-phd.md">regulations of the PhD programme</a> (one chunk per <em>article</em>), as a list of <code>Chunk</code>s:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="nohighlight" data-noescape=""><span style="display:flex;"><span><span style="color:#5c35cc;font-weight:bold">@dataclass</span>
+</span></span><span style="display:flex;"><span><span style="color:#204a87;font-weight:bold">class</span> <span style="color:#000">Chunk</span><span style="color:#000;font-weight:bold">:</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#204a87">id</span><span style="color:#000;font-weight:bold">:</span> <span style="color:#204a87">str</span>                <span style="color:#8f5902;font-style:italic"># unique and human-readable, e.g. "letter-mario-rossi#p7" or "regulations-phd#art8"</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#000">text</span><span style="color:#000;font-weight:bold">:</span> <span style="color:#204a87">str</span>              <span style="color:#8f5902;font-style:italic"># what gets embedded, retrieved, and shown to the LLM</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#000">source</span><span style="color:#000;font-weight:bold">:</span> <span style="color:#204a87">str</span>            <span style="color:#8f5902;font-style:italic"># file it comes from, e.g. "letter-mario-rossi"</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#000">candidate</span><span style="color:#000;font-weight:bold">:</span> <span style="color:#204a87">str</span> <span style="color:#ce5c00;font-weight:bold">|</span> <span style="color:#204a87;font-weight:bold">None</span>  <span style="color:#8f5902;font-style:italic"># which candidate it is about (None for the regulations), useful as a filter</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#000">section</span><span style="color:#000;font-weight:bold">:</span> <span style="color:#204a87">str</span>           <span style="color:#8f5902;font-style:italic"># where it is in the file, e.g. "paragraph 7" or "Article 8 - Evaluation criteria and their weights"</span>
+</span></span></code></pre></div><ul>
+<li><code>id</code>: e.g. <code>letter-mario-rossi#p7</code>, <code>regulations-phd#art8</code>; <code>text</code>: what is <em>embedded</em> (and later shown to the LLM)</li>
+<li><code>source</code>, <code>candidate</code>, <code>section</code>: <em>metadata</em>, i.e. not embedded, but usable to <em>filter</em> and to <em>cite</em></li>
+</ul>
+</li>
+</ol>
+</section><section>
+<h2 id="example-2-a-vector-store-from-scratch-with-sqlite-pt-2">Example 2: a Vector Store from Scratch, with SQLite (pt. 2)</h2>
+<ol>
+<li>
+<p>(cont.) The chunking functions:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="nohighlight" data-noescape=""><span style="display:flex;"><span><span style="color:#204a87;font-weight:bold">def</span> <span style="color:#000">letter_chunks</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000">candidate</span><span style="color:#000;font-weight:bold">:</span> <span style="color:#204a87">str</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#ce5c00;font-weight:bold">-&gt;</span> <span style="color:#204a87">list</span><span style="color:#000;font-weight:bold">[</span><span style="color:#000">Chunk</span><span style="color:#000;font-weight:bold">]:</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#000">path</span> <span style="color:#ce5c00;font-weight:bold">=</span> <span style="color:#000">data</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">letter</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000">candidate</span><span style="color:#000;font-weight:bold">)</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#000">paragraphs</span> <span style="color:#ce5c00;font-weight:bold">=</span> <span style="color:#000">path</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">read_text</span><span style="color:#000;font-weight:bold">()</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">split</span><span style="color:#000;font-weight:bold">(</span><span style="color:#4e9a06">"</span><span style="color:#4e9a06">\n\n</span><span style="color:#4e9a06">"</span><span style="color:#000;font-weight:bold">)</span>  <span style="color:#8f5902;font-style:italic"># paragraphs are separated by blank lines</span>
@@ -496,7 +563,6 @@
 </span></span><span style="display:flex;"><span>    <span style="color:#204a87;font-weight:bold">return</span> <span style="color:#000;font-weight:bold">[</span><span style="color:#000">Chunk</span><span style="color:#000;font-weight:bold">(</span><span style="color:#4e9a06">f</span><span style="color:#4e9a06">"</span><span style="color:#4e9a06">{</span><span style="color:#000">path</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">stem</span><span style="color:#4e9a06">}</span><span style="color:#4e9a06">#art</span><span style="color:#4e9a06">{</span><span style="color:#000">i</span><span style="color:#4e9a06">}</span><span style="color:#4e9a06">"</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#4e9a06">"## "</span> <span style="color:#ce5c00;font-weight:bold">+</span> <span style="color:#000">text</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">strip</span><span style="color:#000;font-weight:bold">(),</span> <span style="color:#000">path</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">stem</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#204a87;font-weight:bold">None</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">text</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">splitlines</span><span style="color:#000;font-weight:bold">()[</span><span style="color:#0000cf;font-weight:bold">0</span><span style="color:#000;font-weight:bold">])</span>
 </span></span><span style="display:flex;"><span>            <span style="color:#204a87;font-weight:bold">for</span> <span style="color:#000">i</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">text</span> <span style="color:#204a87;font-weight:bold">in</span> <span style="color:#204a87">enumerate</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000">articles</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">start</span><span style="color:#ce5c00;font-weight:bold">=</span><span style="color:#0000cf;font-weight:bold">1</span><span style="color:#000;font-weight:bold">)]</span>
 </span></span></code></pre></div><ul>
-<li>each <code>Chunk</code> has an <code>id</code> (e.g. <code>letter-mario-rossi#p7</code>, <code>regulations-phd#art8</code>), a <code>text</code>, and metadata (<code>source</code>, <code>candidate</code>, <code>section</code>)</li>
 <li><em>structural</em> chunking: the documents’ own units; 44 chunks overall</li>
 <li>each paragraph is prefixed with <em>which</em> letter it comes from: paragraphs say “<em>Mr. Rossi</em>”, or even just “<em>he</em>”
 <ul>
@@ -507,7 +573,11 @@
 </li>
 </ol>
 </section><section>
-<h2 id="example-2-a-vector-store-from-scratch-with-sqlite-pt-2">Example 2: a Vector Store from Scratch, with SQLite (pt. 2)</h2>
+<h2 id="example-2-a-vector-store-from-scratch-with-sqlite-pt-3">Example 2: a Vector Store from Scratch, with SQLite (pt. 3)</h2>
+<p>How <code>letter_chunks("mario-rossi")</code> splits <a href="../lab-snippets/data/letter-mario-rossi.txt">Mario’s letter</a>:</p>
+<img src="./example2-chunking.svg" alt="Mario Rossi's letter split into 14 paragraphs; 5 short ones are skipped, the other 9 become chunks, each prefixed with the letter it comes from" style="max-width: calc(95 * 19.2px); max-height: calc(80 * 10.8px); object-fit: contain;">
+</section><section>
+<h2 id="example-2-a-vector-store-from-scratch-with-sqlite-pt-4">Example 2: a Vector Store from Scratch, with SQLite (pt. 4)</h2>
 <ol start="2">
 <li>
 <p><strong>Indexing</strong>: a plain table, where embeddings are <em>BLOBs</em> (via <code>to_blob</code>: arrays of 4-byte floats): SQLite knows nothing about vectors</p>
@@ -522,7 +592,15 @@
 </span></span><span style="display:flex;"><span>        <span style="color:#000;font-weight:bold">(</span><span style="color:#000">c</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">id</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">c</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">source</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">c</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">candidate</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">c</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">section</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">c</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">text</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">to_blob</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000">v</span><span style="color:#000;font-weight:bold">))</span> <span style="color:#204a87;font-weight:bold">for</span> <span style="color:#000">c</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">v</span> <span style="color:#204a87;font-weight:bold">in</span> <span style="color:#204a87">zip</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000">all_chunks</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">vectors</span><span style="color:#000;font-weight:bold">)</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#000;font-weight:bold">])</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#000">conn</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">commit</span><span style="color:#000;font-weight:bold">()</span>
-</span></span></code></pre></div></li>
+</span></span></code></pre></div><ul>
+<li>at runtime, the table looks like this:</li>
+</ul>
+</li>
+</ol>
+<img src="./example2-table.svg" alt="The chunks table: one row per chunk, with id, source, candidate (NULL for the regulations), section, text, and the embedding as a 3072-byte BLOB" style="max-width: calc(95 * 19.2px); max-height: calc(35 * 10.8px); object-fit: contain;">
+</section><section>
+<h2 id="example-2-a-vector-store-from-scratch-with-sqlite-pt-5">Example 2: a Vector Store from Scratch, with SQLite (pt. 5)</h2>
+<ol start="3">
 <li>
 <p><strong>Search</strong>: load <em>all</em> vectors (optionally filtered by candidate, in SQL), compute cosine similarity in <em>Python</em>, sort, keep the top-$k$</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="nohighlight" data-noescape=""><span style="display:flex;"><span><span style="color:#204a87;font-weight:bold">def</span> <span style="color:#000">search</span><span style="color:#000;font-weight:bold">(</span><span style="color:#000">conn</span><span style="color:#000;font-weight:bold">:</span> <span style="color:#000">sqlite3</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">Connection</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">query</span><span style="color:#000;font-weight:bold">:</span> <span style="color:#204a87">str</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">k</span><span style="color:#000;font-weight:bold">:</span> <span style="color:#204a87">int</span> <span style="color:#ce5c00;font-weight:bold">=</span> <span style="color:#0000cf;font-weight:bold">3</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#000">candidate</span><span style="color:#000;font-weight:bold">:</span> <span style="color:#204a87">str</span> <span style="color:#ce5c00;font-weight:bold">|</span> <span style="color:#204a87;font-weight:bold">None</span> <span style="color:#ce5c00;font-weight:bold">=</span> <span style="color:#204a87;font-weight:bold">None</span><span style="color:#000;font-weight:bold">)</span> <span style="color:#ce5c00;font-weight:bold">-&gt;</span> <span style="color:#204a87">list</span><span style="color:#000;font-weight:bold">[</span><span style="color:#204a87">tuple</span><span style="color:#000;font-weight:bold">[</span><span style="color:#204a87">float</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#204a87">str</span><span style="color:#000;font-weight:bold">,</span> <span style="color:#204a87">str</span><span style="color:#000;font-weight:bold">]]:</span>
@@ -537,7 +615,11 @@
 </li>
 </ol>
 </section><section>
-<h2 id="example-2-a-vector-store-from-scratch-with-sqlite-pt-3">Example 2: a Vector Store from Scratch, with SQLite (pt. 3)</h2>
+<h2 id="example-2-a-vector-store-from-scratch-with-sqlite-pt-6">Example 2: a Vector Store from Scratch, with SQLite (pt. 6)</h2>
+<p>How <code>search(conn, "What did the candidate research?", k=3, candidate="mario-rossi")</code> works:</p>
+<img src="./example2-search.svg" alt="The query is embedded; SQL keeps the 9 rows of Mario Rossi; each is compared with the query via cosine similarity; the 3 highest scores are returned" style="max-width: calc(95 * 19.2px); max-height: calc(75 * 10.8px); object-fit: contain;">
+</section><section>
+<h2 id="example-2-a-vector-store-from-scratch-with-sqlite-pt-7">Example 2: a Vector Store from Scratch, with SQLite (pt. 7)</h2>
 <ol start="4">
 <li>
 <p>Let’s try it (full code <a href="../lab-snippets/snippets/lecture_rag/example2/vector_store_sqlite.py">here</a>):</p>
@@ -561,6 +643,58 @@
 </ul>
 </li>
 </ol>
+</section>
+<section data-noprocess="" data-shortcode-slide="" id="vector-store-scratch-lessons">
+<h2 id="example-2-lessons-learned-pt-1-chunking-was-easy-here">Example 2: Lessons Learned (pt. 1): chunking was <em>easy</em>, here</h2>
+<ul>
+<li>We <em>knew</em> the corpus in advance, and it is <em>regular</em>:
+<ul>
+<li><strong>one letter per candidate</strong>: letters are identified by their candidate, so chunk ids are just <em>letter name</em> + <em>paragraph number</em> (e.g. <code>letter-mario-rossi#p7</code>)</li>
+<li>the regulations are organised into <strong>articles</strong>, numbered sequentially (e.g. <code>regulations-phd#art8</code>)</li>
+<li>only <strong>2 sorts</strong> of documents: in general, there may be <em>many</em>, and not <em>fixed in advance</em></li>
+</ul>
+</li>
+<li>The files are <em>plain text</em>, with <em>trivial</em> separators, chosen by us:
+<ul>
+<li>letters (<code>.txt</code>): <em>blank lines</em> between paragraphs</li>
+<li>regulations (<code>.md</code>): <code>## Article N - Title</code> <em>headings</em></li>
+</ul>
+</li>
+<li>In general, finding <em>semantic</em> separators is <strong>not</strong> easy:
+<ul>
+<li>section titles vs. page headers/numbers? Lists, tables, footnotes?</li>
+<li>in <strong>PDF</strong> files, structure is only <em>visual</em> (layout, fonts): no tags as in HTML or Markdown</li>
+<li>the best separator may <em>differ per sort of document</em> (blank lines for letters, <code>Article N</code> for regulations, …)</li>
+</ul>
+</li>
+</ul>
+<span class="fragment ">
+  <blockquote>
+<p>Cf. <a href="#/chunking">chunking</a>, later on</p>
+</blockquote>
+</span>
+</section><section>
+<h2 id="example-2-lessons-learned-pt-2-search-is-the-clients-job-here">Example 2: Lessons Learned (pt. 2): search is the <em>client’s</em> job, here</h2>
+<ul>
+<li>At <em>each</em> search, <strong>all</strong> chunks (of a candidate) are <em>loaded</em> into Python, <em>deserialised</em>, and <em>compared</em> with the query, one by one
+<ul>
+<li>the DB is just a <em>storage</em>: the search logic is a responsibility of the <em>client</em> of SQLite</li>
+<li>$O(N)$ per query, plus moving $N \times 3$ KB from the DB to the client</li>
+</ul>
+</li>
+<li>More <em>efficient</em> search strategies (e.g. SIMD, ANN indexes) require the comparison (e.g. cosine similarity) to be computed on the <strong>DB side</strong>, hence the DB must <em>know</em>:
+<ul>
+<li>which columns hold <em>embeddings</em> (not opaque BLOBs), and of which <em>dimension</em></li>
+<li>how to <em>compare</em> them (cosine, L2, …), and how to <em>index</em> them</li>
+</ul>
+</li>
+<li>Plain SQL is <strong>not</strong> enough for this: hence the need for
+<ul>
+<li><em>ad-hoc</em> vector store technologies (cf. <a href="#/vector-stores">the landscape</a>), or</li>
+<li><em>ad-hoc plugins</em> for existing DBMSs, such as <code>pgvector</code> for PostgreSQL, or <strong><code>sqlite-vec</code></strong> for SQLite $\rightarrow$ Example 2 (bis)</li>
+</ul>
+</li>
+</ul>
 </section>
 <section data-noprocess="" data-shortcode-slide="" id="vector-store-sqlite-vec">
 <h2 id="example-2-bis-the-same-vector-store-with-sqlite-vec-pt-1">Example 2 (bis): the same Vector Store, with <code>sqlite-vec</code> (pt. 1)</h2>
@@ -614,7 +748,18 @@
 </span></span><span style="display:flex;"><span>    <span style="color:#000;font-weight:bold">])</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#000">conn</span><span style="color:#ce5c00;font-weight:bold">.</span><span style="color:#000">commit</span><span style="color:#000;font-weight:bold">()</span>
 </span></span></code></pre></div><ul>
-<li><code>float[N]</code>: a vector of $N$ 4-byte floats ($N$ = the model’s dimension); <code>distance_metric=cosine</code>: distances are $1 - \cos$ (default: L2)</li>
+<li>a <strong>virtual table</strong> looks like a table to SQL (<code>SELECT</code>, <code>INSERT</code>, …), but its storage and query logic are implemented by an <em>extension module</em> (<code>CREATE VIRTUAL TABLE ... USING &lt;module&gt;</code>), here <code>vec0</code> (another example: SQLite’s full-text search, <code>fts5</code>)
+<ul>
+<li>this is how an extension teaches SQLite <em>new kinds of columns and queries</em> (here: vectors, and KNN)</li>
+</ul>
+</li>
+<li><code>vec0</code> columns are of 3 kinds:
+<ul>
+<li><em>vector</em> columns: <code>float[N]</code>, a vector of $N$ 4-byte floats, $N$ being the embedding model’s <em>output dimension</em> (768 for <code>nomic-embed-text</code>, hence <code>len(vectors[0])</code>); <code>distance_metric=cosine</code>: distances are $1 - \cos$ (default: L2)</li>
+<li><em>metadata</em> columns (here <code>candidate</code>): stored <em>and</em> usable in the <code>WHERE</code> clause of KNN queries, i.e. as <em>filters</em> during the search</li>
+<li><em>auxiliary</em> columns (prefixed by <code>+</code>): just <em>stored</em> alongside each vector, and returned by queries, but <strong>not</strong> usable as KNN filters; good for <em>payloads</em> (e.g. the chunk’s <code>text</code>)</li>
+</ul>
+</li>
 </ul>
 </li>
 </ol>
@@ -641,6 +786,17 @@
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="nohighlight" data-noescape=""><span style="display:flex;"><span>poetry run python -m snippets -l rag -e 2bis <span style="color:#4e9a06">"How good must my English be?"</span>
 </span></span></code></pre></div></li>
 </ol>
+</section><section>
+<h2 id="example-2-bis-why-is-sqlite-vec-faster-simd">Example 2 (bis): why is <code>sqlite-vec</code> faster? SIMD</h2>
+<p>Computing cosine similarity boils down to <em>dot products</em>; SIMD instructions compute <em>several</em> multiplications <em>at once</em>:</p>
+<img src="./simd.svg" alt="Dot product of two 768-dimensional vectors: 768 scalar multiply-add steps, versus 96 SIMD steps processing 8 pairs of floats each" style="max-width: calc(95 * 19.2px); max-height: calc(70 * 10.8px); object-fit: contain;">
+</section><section>
+<h2 id="the-other-speedup-approximate-search-ann-not-in-sqlite-vec">The other speedup: approximate search (ANN), <em>not</em> in <code>sqlite-vec</code></h2>
+<p>SIMD makes <em>each</em> comparison faster; <strong>ANN indexes</strong> make <em>fewer</em> comparisons, built once at indexing time (<a href="#/vector-stores">recall</a>):</p>
+<img src="./ann.svg" alt="Toy 2D points: exact search compares the query with all 48 points; IVF compares it with 4 cluster centroids then with the 11 points of the nearest cluster, missing one true neighbour across the border; HNSW walks a sparse upper graph, then a dense lower one, with 18 comparisons" style="max-width: calc(95 * 19.2px); max-height: calc(62 * 10.8px); object-fit: contain;">
+<ul>
+<li><code>sqlite-vec</code> (v0.1.x) is <em>exact</em> only; ANN indexes are offered by e.g. <code>pgvector</code> (HNSW, IVFFlat), Qdrant and Chroma (HNSW), FAISS (IVF, HNSW, …)</li>
+</ul>
 </section><section>
 <h2 id="from-scratch-vs-sqlite-vec-analogies-and-differences">From scratch vs. <code>sqlite-vec</code>: analogies and differences</h2>
 <table>
@@ -2243,6 +2399,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   
   
 
+  
+    
   
   
 
