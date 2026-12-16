@@ -1552,7 +1552,7 @@ Files of this solution, in the [`lab-snippets`]({{< github-url repo="lab-snippet
 
 {{% small "80%" %}}
 
-14. [_know-how, theoretical_] A system fails because it lacks current facts, must perform actions, follows a repeatable procedure, and sometimes produces the wrong style. Which of prompting, RAG, tools or agents, skills, workflows, and fine-tuning might address each problem? Explain how you would add complexity only where evidence warrants it.
+14. [_know-how, theoretical_] A system fails because it lacks current facts, must perform actions, follows a repeatable procedure, and sometimes produces the wrong style. Which of prompting, RAG, tools or agents, skills, workflows, and fine-tuning might address each problem? How do these techniques differ in cost, control, compliance, and time-to-market, and how would you add complexity only where evidence warrants it?
 
 15. [_know-how, practical_] How would you form a shortlist of models for a real application? Separate hard constraints from qualities you would rank, and explain what model cards, system cards, dataset documentation, provider terms, and your own tests can and cannot establish.
 

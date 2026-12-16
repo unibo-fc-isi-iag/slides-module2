@@ -976,7 +976,7 @@ __Application integration__
 
 8. [_reasoning, practical_] What is the difference between a language model and an application built around it? Using an application you know, discuss which capabilities require more than text generation.
 
-9. [_reasoning, theoretical_] How can generative AI be used in software engineering? Distinguish its use in developing a product from its use within the product.
+9. [_reasoning, theoretical_] How can generative AI be used in software engineering? Distinguish its use in developing a product from its use within the product, either as a step of a developer-controlled flow or as an agent deciding the flow. Why are intelligence, autonomy, and agency separate dimensions of such systems?
 
 {{% /small %}}
 

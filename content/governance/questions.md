@@ -45,7 +45,7 @@ Labels identify the primary learning target: **notions** (knowledge), **reasonin
 
 ## Choosing techniques and models
 
-14. **[know-how; theoretical]** A system fails because it lacks current facts, must perform actions, follows a repeatable procedure, and sometimes produces the wrong style. Which of prompting, RAG, tools or agents, skills, workflows, and fine-tuning might address each problem? Explain how you would add complexity only where evidence warrants it.
+14. **[know-how; theoretical]** A system fails because it lacks current facts, must perform actions, follows a repeatable procedure, and sometimes produces the wrong style. Which of prompting, RAG, tools or agents, skills, workflows, and fine-tuning might address each problem? How do these techniques differ in cost, control, compliance, and time-to-market, and how would you add complexity only where evidence warrants it?
 
 15. **[know-how; practical]** How would you form a shortlist of models for a real application? Separate hard constraints from qualities you would rank, and explain what model cards, system cards, dataset documentation, provider terms, and your own tests can and cannot establish.
 
@@ -79,7 +79,7 @@ Labels identify the primary learning target: **notions** (knowledge), **reasonin
 | Sovereignty, European and Italian model initiatives, capability evidence and maintenance | 13 |
 | Agentic technique selection and its trade-offs | 14 |
 | Model documentation, constraints, benchmarks and task-specific comparison | 15–18 |
-| Agentic benchmarks, harness effects, representation, pass^k, saturation and contamination | 17 |
+| Agentic benchmarks, harness effects, representation, pass^k, saturation and contamination | 16, 17 |
 | Enveloping, accountability, biases and meaningful human oversight | 19–21 |
 | Comparing models and writing a governance decision record (lecture exercises) | 18, 22 |
 

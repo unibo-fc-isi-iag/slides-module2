@@ -1410,7 +1410,7 @@ Files of this solution, on the `master` branch of [`lab-snippets`]({{< github-ur
 
 1. [_notions, theoretical_] What is an agent, and what changes when its deliberation relies on an LLM? Explain the roles of perception, action, goals, state, and the controller.
 
-2. [_reasoning, theoretical_] How do intelligence, autonomy, and agency differ? Give examples showing why improving one does not necessarily improve the others.
+2. [_reasoning, theoretical_] Why was giving an agent a representation of the world historically hard, and how much of this problem do LLMs solve? Discuss which levels of representation still need explicit formalisms, and why LLM-based deliberation can be plausible without being sound.
 
 3. [_reasoning, theoretical_] When does a task need an agent rather than a single LLM call or a predefined workflow? What costs come with giving the model more control?
 

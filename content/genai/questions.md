@@ -33,7 +33,7 @@ This introduction assesses foundational understanding and the overall role of ge
 
 8. **[reasoning; practical]** What is the difference between a language model and an application built around it? Using an application you know, discuss which capabilities require more than text generation.
 
-9. **[reasoning; theoretical]** How can generative AI be used in software engineering? Distinguish its use in developing a product from its use within the product.
+9. **[reasoning; theoretical]** How can generative AI be used in software engineering? Distinguish its use in developing a product from its use within the product, either as a step of a developer-controlled flow or as an agent deciding the flow. Why are intelligence, autonomy, and agency separate dimensions of such systems?
 
 10. **[know-how; theoretical]** Give an example of a task for which generative AI is useful and another for which ordinary software is preferable. What makes the difference?
 
@@ -51,7 +51,7 @@ This introduction assesses foundational understanding and the overall role of ge
 | Training versus conversation context and stored memory | 4 |
 | Natural-language reasoning, hallucinations, symbolic computation, dual-system analogy | 5, 6 |
 | Interface types and their uses; model versus application | 7, 8 |
-| Development-time and runtime uses of GenAI; hard-to-code tasks and unstructured data | 9, 10 |
+| Development-time and runtime uses of GenAI; workflow versus agent (who controls the flow); intelligence, autonomy, agency; hard-to-code tasks and unstructured data | 9, 10 |
 | Limits of AI-generated text detection | 11 |
 | Overall project lifecycle, optional training, iteration | 12 |
 
@@ -62,8 +62,8 @@ The following previews belong in the question banks of their dedicated lectures.
 | APIs, streaming, tokens as a cost measure, service limits, local runtimes | LLM-as-a-Service |
 | Prompt templates and patterns, structured outputs, context management | Prompt Engineering & Structured Outputs |
 | Evaluation methods, validation sets, deterministic scorers, LLM-as-a-Judge | Validating Generative Software |
-| Agent anatomy, intelligence versus agency and autonomy, tools, MCP, permissions, prompt injection | Tools and Agents |
-| Embeddings, vector stores, retrieval, grounding | Retrieval-Augmented Generation |
+| Agent anatomy, tools, MCP, permissions, prompt injection | Tools and Agents |
+| Memory, embeddings, vector stores, retrieval, grounding | Retrieval-Augmented Generation |
 | Skills, project instructions, hooks, agent customisation | Agentic Skills |
 | Workflow versus agent design, orchestration, tracing, end-to-end application design | Workflows and Agent Orchestration |
 | Deployment trade-offs, model selection, privacy, regulation, human oversight | AI Governance 101 |

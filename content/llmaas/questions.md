@@ -57,7 +57,7 @@ Labels identify the primary learning target: **notions** (knowledge), **reasonin
 
 20. **[reasoning; theoretical]** Why use bounded retries with exponential backoff and jitter? What could go wrong if both the application and its client library independently retry requests?
 
-21. **[know-how; theoretical]** How would you test caching and retry behaviour without spending API credits or waiting through real delays? What cases would distinguish a correct implementation from one that only works on successful requests?
+21. **[know-how; theoretical]** How would you test retry behaviour without waiting through real delays? What cases would distinguish a correct implementation of caching or retries from one that only works on successful requests?
 
 ## Scope and coverage
 

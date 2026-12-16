@@ -15,7 +15,7 @@ Labels identify the primary learning target: **notions** (knowledge), **reasonin
 
 1. **[notions; theoretical]** What is an agent, and what changes when its deliberation relies on an LLM? Explain the roles of perception, action, goals, state, and the controller.
 
-2. **[reasoning; theoretical]** How do intelligence, autonomy, and agency differ? Give examples showing why improving one does not necessarily improve the others.
+2. **[reasoning; theoretical]** Why was giving an agent a representation of the world historically hard, and how much of this problem do LLMs solve? Discuss which levels of representation still need explicit formalisms, and why LLM-based deliberation can be plausible without being sound.
 
 3. **[reasoning; theoretical]** When does a task need an agent rather than a single LLM call or a predefined workflow? What costs come with giving the model more control?
 
@@ -70,7 +70,7 @@ Labels identify the primary learning target: **notions** (knowledge), **reasonin
 | Topic | Questions |
 |---|---|
 | Classical agents, situated control loops, BDI, artifacts, LLM deliberation, controller, memory and policies | 1 |
-| Intelligence, autonomy, agency; least autonomy; workflow versus agent | 2, 3 |
+| Levels of world representation, LLM deliberation as generated text; least autonomy; workflow versus agent | 2, 3 |
 | Tools for perception, computation and actuation; definitions versus calls and execution | 1, 4, 6, 9 |
 | Tool names, descriptions, schemas, units, useful results, actionable errors | 4, 7 |
 | Tool overload, deferred discovery, selection, tools exposed as code | 5 |
@@ -104,4 +104,4 @@ The following topics are reserved for their dedicated lectures:
 | Memory types, embeddings, retrieval pipelines, vector stores, RAG-specific evaluation | Retrieval-Augmented Generation |
 | Packaged skills, progressive loading of skill content, skill testing and lifecycle | Agentic Skills |
 | Durable workflow state, checkpoints in depth, plan-and-execute implementations, multi-agent systems and A2A | Workflows and Agent Orchestration |
-| Model-selection studies, deployment economics, regulation and organisational accountability | AI Governance 101 |
+| Agentic benchmarks, model-selection studies, deployment economics, regulation and organisational accountability | AI Governance 101 |

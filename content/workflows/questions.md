@@ -70,7 +70,7 @@ Labels identify the primary learning target: **notions** (knowledge), **reasonin
 | Plan-and-execute, validation, re-planning, preconditions, approval | 9, 20 |
 | Intermediate representations, verification, logging, human judgement | 10, 20 |
 | Multi-agent concept, architectures, benefits, costs, and trust boundaries | 11–13 |
-| A2A concepts, A2A versus MCP, remote-agent lifecycle, admissions-bot exercise | 14–15 |
+| A2A concepts, A2A versus MCP, remote-agent lifecycle, e-mail bot as an A2A agent (exercise) | 14–15 |
 | Streaming, traces, observability technologies, privacy, actual parallelism | 16–17 |
 | Step, path, and end-to-end evaluation; e-mail-bot exercise | 18–19 |
 

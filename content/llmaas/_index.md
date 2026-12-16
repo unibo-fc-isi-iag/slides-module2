@@ -1858,7 +1858,7 @@ Files of this solution, in the [`lab-snippets`]({{< github-url repo="lab-snippet
 
 20. [_reasoning, theoretical_] Why use bounded retries with exponential backoff and jitter? What could go wrong if both the application and its client library independently retry requests?
 
-21. [_know-how, theoretical_] How would you test caching and retry behaviour without spending API credits or waiting through real delays? What cases would distinguish a correct implementation from one that only works on successful requests?
+21. [_know-how, theoretical_] How would you test retry behaviour without waiting through real delays? What cases would distinguish a correct implementation of caching or retries from one that only works on successful requests?
 
 {{% /small %}}
 

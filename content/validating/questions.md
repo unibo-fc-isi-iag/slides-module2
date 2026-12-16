@@ -85,8 +85,8 @@ The following topics are reserved for their dedicated lectures:
 
 | Deferred topic | Lecture |
 |---|---|
-| Agent trajectories, tool-call correctness, agentic benchmarks | Tools and Agents |
+| Agent trajectories, tool-call correctness | Tools and Agents |
 | Retrieval metrics and evaluation of RAG pipelines | Retrieval-Augmented Generation |
 | Skill triggering and outcome tests | Agentic Skills |
 | Workflow paths, multi-agent behaviour, end-to-end orchestration tests | Workflows and Agent Orchestration |
-| Public benchmarks, broader model selection, deployment and governance decisions | AI Governance 101 |
+| Public benchmarks (including agentic ones), broader model selection, deployment and governance decisions | AI Governance 101 |
