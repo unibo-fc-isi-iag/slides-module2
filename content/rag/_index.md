@@ -207,21 +207,77 @@ outputs = ["Reveal"]
     poetry run python -m snippets -l rag -e 1
     ```
 
-    ```text
-    Model nomic-embed-text: 6 vectors of dimension 768, e.g. [-0.007, -0.008, -0.149, 0.033]...
-             1     2     3     4     5     6
-       1  1.00  0.76  0.42  0.39  0.46  0.36
-       2  0.76  1.00  0.44  0.39  0.42  0.33
-       3  0.42  0.44  1.00  0.80  0.40  0.44
-       4  0.39  0.39  0.80  1.00  0.34  0.47
-       5  0.46  0.42  0.40  0.34  1.00  0.37
-       6  0.36  0.33  0.44  0.47  0.37  1.00
-    ```
+{{% small "65%" %}}
+{{% multicol %}}
+{{% col %}}
+
+```text
+Model nomic-embed-text: 6 vectors of dimension 768, e.g. [-0.007, -0.008, -0.149, 0.033]...
+         1     2     3     4     5     6
+   1  1.00  0.76  0.42  0.39  0.46  0.36
+   2  0.76  1.00  0.44  0.39  0.42  0.33
+   3  0.42  0.44  1.00  0.80  0.40  0.44
+   4  0.39  0.39  0.80  1.00  0.34  0.47
+   5  0.46  0.42  0.40  0.34  1.00  0.37
+   6  0.36  0.33  0.44  0.47  0.37  1.00
+```
+
+{{% /col %}}
+{{% col %}}
+
+<style>.sim-matrix { font-family: monospace; font-size: 0.8em; border-collapse: collapse; margin: 0; } .sim-matrix th, .sim-matrix td { border: none; padding: 0.2em 0.6em; text-align: center; }</style>
+<table class="sim-matrix">
+<tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><th>1</th><td style="background-color: rgba(230, 80, 40, 1.00);">1.00</td><td style="background-color: rgba(230, 80, 40, 0.66);">0.76</td><td style="background-color: rgba(230, 80, 40, 0.17);">0.42</td><td style="background-color: rgba(230, 80, 40, 0.13);">0.39</td><td style="background-color: rgba(230, 80, 40, 0.23);">0.46</td><td style="background-color: rgba(230, 80, 40, 0.09);">0.36</td></tr>
+<tr><th>2</th><td style="background-color: rgba(230, 80, 40, 0.66);">0.76</td><td style="background-color: rgba(230, 80, 40, 1.00);">1.00</td><td style="background-color: rgba(230, 80, 40, 0.20);">0.44</td><td style="background-color: rgba(230, 80, 40, 0.13);">0.39</td><td style="background-color: rgba(230, 80, 40, 0.17);">0.42</td><td style="background-color: rgba(230, 80, 40, 0.04);">0.33</td></tr>
+<tr><th>3</th><td style="background-color: rgba(230, 80, 40, 0.17);">0.42</td><td style="background-color: rgba(230, 80, 40, 0.20);">0.44</td><td style="background-color: rgba(230, 80, 40, 1.00);">1.00</td><td style="background-color: rgba(230, 80, 40, 0.71);">0.80</td><td style="background-color: rgba(230, 80, 40, 0.14);">0.40</td><td style="background-color: rgba(230, 80, 40, 0.20);">0.44</td></tr>
+<tr><th>4</th><td style="background-color: rgba(230, 80, 40, 0.13);">0.39</td><td style="background-color: rgba(230, 80, 40, 0.13);">0.39</td><td style="background-color: rgba(230, 80, 40, 0.71);">0.80</td><td style="background-color: rgba(230, 80, 40, 1.00);">1.00</td><td style="background-color: rgba(230, 80, 40, 0.06);">0.34</td><td style="background-color: rgba(230, 80, 40, 0.24);">0.47</td></tr>
+<tr><th>5</th><td style="background-color: rgba(230, 80, 40, 0.23);">0.46</td><td style="background-color: rgba(230, 80, 40, 0.17);">0.42</td><td style="background-color: rgba(230, 80, 40, 0.14);">0.40</td><td style="background-color: rgba(230, 80, 40, 0.06);">0.34</td><td style="background-color: rgba(230, 80, 40, 1.00);">1.00</td><td style="background-color: rgba(230, 80, 40, 0.10);">0.37</td></tr>
+<tr><th>6</th><td style="background-color: rgba(230, 80, 40, 0.09);">0.36</td><td style="background-color: rgba(230, 80, 40, 0.04);">0.33</td><td style="background-color: rgba(230, 80, 40, 0.20);">0.44</td><td style="background-color: rgba(230, 80, 40, 0.24);">0.47</td><td style="background-color: rgba(230, 80, 40, 0.10);">0.37</td><td style="background-color: rgba(230, 80, 40, 1.00);">1.00</td></tr>
+</table>
+
+{{% /col %}}
+{{% /multicol %}}
+{{% /small %}}
 
 4. Things to observe:
     - paraphrases score $\approx 0.8$, unrelated sentences $\approx 0.4$, __not__ 0: scores are only meaningful _relative_ to each other, and _per model_
     - add your own sentences as arguments (e.g. in Italian, or a negation such as "_The candidate does not need any English certificate._"): where do they land?
     - change `EMBEDDINGS_MODEL` (e.g. `embeddinggemma`, `bge-m3`): do the _rankings_ change? Do the _scores_?
+
+---
+
+## Example 1: Embeddings and Similarity (pt. 3)
+
+{{% multicol %}}
+{{% col %}}
+
+- The six sentences, as _vectors_ (first 6 of 768 dimensions, normalised to length 1):
+
+    ```text
+    1) [-0.007, -0.008, -0.149, +0.033, +0.032, +0.069, ...]
+    2) [-0.066, -0.012, -0.160, -0.019, +0.037, +0.042, ...]
+    3) [+0.033, +0.039, -0.153, +0.029, +0.031, +0.001, ...]
+    4) [+0.003, +0.017, -0.178, -0.025, +0.037, +0.027, ...]
+    5) [-0.011, +0.088, -0.172, +0.019, +0.028, -0.029, ...]
+    6) [+0.014, +0.032, -0.167, +0.023, -0.014, +0.047, ...]
+    ```
+
+    + no single dimension is _interpretable_: meaning is spread over all of them
+
+- Projected to __2D__ (right), keeping the two directions along which the vectors vary most (PCA, uncentred):
+    + paraphrases (<span style="color: #e6502a">1–2</span>, <span style="color: #3fa7d6">3–4</span>) point in almost the _same_ direction
+    + unrelated sentences (<span style="color: #aaaaaa">5, 6</span>) fall in between
+    + all arrows lean _right_: every text shares a common component, hence cosine $\approx 0.4$ even for unrelated sentences
+    + __caveat__: a 2D projection _loses_ most of the information (e.g. 5 looks close to 1, while their cosine is only 0.46)
+
+{{% /col %}}
+{{% col class="col-4" %}}
+
+{{< image src="./embeddings-2d.svg" max-h="70vh" alt="2D projection of the six sentence embeddings, as arrows from the origin" >}}
+
+{{% /col %}}
+{{% /multicol %}}
 
 {{% /section %}}
 

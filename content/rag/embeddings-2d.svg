@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" font-family="sans-serif" font-size="24">
+<defs><marker id="h0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6502a"/></marker><marker id="h1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6502a"/></marker><marker id="h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3fa7d6"/></marker><marker id="h3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3fa7d6"/></marker><marker id="h4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#aaaaaa"/></marker><marker id="h5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#aaaaaa"/></marker></defs>
+<line x1="0" y1="260.0" x2="520" y2="260.0" stroke="#666" stroke-dasharray="4"/>
+<line x1="30" y1="0" x2="30" y2="520" stroke="#666" stroke-dasharray="4"/>
+<line x1="30" y1="260.0" x2="348.7" y2="55.7" stroke="#e6502a" stroke-width="3" marker-end="url(#h0)"/>
+<text x="357.5" y="28.7" fill="#e6502a" text-anchor="middle" dominant-baseline="middle">1</text>
+<line x1="30" y1="260.0" x2="345.1" y2="60.8" stroke="#e6502a" stroke-width="3" marker-end="url(#h1)"/>
+<text x="373.3" y="64.3" fill="#e6502a" text-anchor="middle" dominant-baseline="middle">2</text>
+<line x1="30" y1="260.0" x2="361.8" y2="431.5" stroke="#3fa7d6" stroke-width="3" marker-end="url(#h2)"/>
+<text x="389.6" y="425.6" fill="#3fa7d6" text-anchor="middle" dominant-baseline="middle">3</text>
+<line x1="30" y1="260.0" x2="351.1" y2="463.2" stroke="#3fa7d6" stroke-width="3" marker-end="url(#h3)"/>
+<text x="360.1" y="490.2" fill="#3fa7d6" text-anchor="middle" dominant-baseline="middle">4</text>
+<line x1="30" y1="260.0" x2="302.5" y2="172.9" stroke="#aaaaaa" stroke-width="3" marker-end="url(#h4)"/>
+<text x="318.0" y="149.0" fill="#aaaaaa" text-anchor="middle" dominant-baseline="middle">5</text>
+<line x1="30" y1="260.0" x2="300.5" y2="368.9" stroke="#aaaaaa" stroke-width="3" marker-end="url(#h5)"/>
+<text x="314.2" y="393.8" fill="#aaaaaa" text-anchor="middle" dominant-baseline="middle">6</text>
+</svg>
