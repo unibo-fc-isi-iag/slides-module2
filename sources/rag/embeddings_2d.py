@@ -16,7 +16,7 @@ sentences = [
     "The recipe calls for two eggs and a cup of flour.",
     "It will probably rain in Bologna tomorrow.",
 ]
-colors = ["#e6502a", "#e6502a", "#3fa7d6", "#3fa7d6", "#aaaaaa", "#aaaaaa"]
+colors = ["#c8401c", "#c8401c", "#1f6fb4", "#1f6fb4", "#777777", "#777777"]
 
 req = urllib.request.Request("http://localhost:11434/v1/embeddings", headers={"Content-Type": "application/json"},
                              data=json.dumps({"model": "nomic-embed-text", "input": sentences}).encode())

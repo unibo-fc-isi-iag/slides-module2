@@ -266,8 +266,8 @@ Model nomic-embed-text: 6 vectors of dimension 768, e.g. [-0.007, -0.008, -0.149
     + no single dimension is _interpretable_: meaning is spread over all of them
 
 - Projected to __2D__ (right), keeping the two directions along which the vectors vary most (PCA, uncentred):
-    + paraphrases (<span style="color: #e6502a">1–2</span>, <span style="color: #3fa7d6">3–4</span>) point in almost the _same_ direction
-    + unrelated sentences (<span style="color: #aaaaaa">5, 6</span>) fall in between
+    + paraphrases (<span style="color: #c8401c">1–2</span>, <span style="color: #1f6fb4">3–4</span>) point in almost the _same_ direction
+    + unrelated sentences (<span style="color: #777777">5, 6</span>) fall in between
     + all arrows lean _right_: every text shares a common component, hence cosine $\approx 0.4$ even for unrelated sentences
     + __caveat__: a 2D projection _loses_ most of the information (e.g. 5 looks close to 1, while their cosine is only 0.46)
 
