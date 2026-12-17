@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 570" font-family="sans-serif">
+<rect x="20" y="70" width="230" height="300" rx="6" fill="none" stroke="#666666"/>
+<text x="32" y="96" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">regulations-phd.md</text>
+<text x="32" y="120" font-size="13" fill="#222222" text-anchor="start" font-weight="bold">## Article 5 - Language</text>
+<rect x="32" y="136" width="190" height="7" rx="2" fill="#666666"/>
+<rect x="32" y="154" width="200" height="7" rx="2" fill="#666666"/>
+<rect x="32" y="172" width="170" height="7" rx="2" fill="#666666"/>
+<rect x="32" y="190" width="205" height="7" rx="2" fill="#666666"/>
+<rect x="32" y="208" width="185" height="7" rx="2" fill="#666666"/>
+<rect x="32" y="226" width="200" height="7" rx="2" fill="#666666"/>
+<rect x="32" y="244" width="150" height="7" rx="2" fill="#666666"/>
+<rect x="32" y="262" width="195" height="7" rx="2" fill="#666666"/>
+<rect x="28" y="238" width="214" height="38" rx="4" fill="none" stroke="#1f6fb4" stroke-width="2.5"/>
+<text x="32" y="310" font-size="13" fill="#c8401c" text-anchor="start">the chunk never says</text>
+<text x="32" y="327" font-size="13" fill="#c8401c" text-anchor="start">English: a certificate</text>
+<text x="32" y="344" font-size="13" fill="#c8401c" text-anchor="start" font-style="italic">of what? "proficiency" in what?</text>
+<text x="300" y="40" font-size="15" fill="#666666" text-anchor="start">query:</text>
+<text x="350" y="40" font-size="16" fill="#222222" text-anchor="start" font-weight="bold">"Do I need to prove my English to apply?"</text>
+<text x="1000" y="84" font-size="13" fill="#666666" text-anchor="start">cosine similarity with the query</text>
+<text x="1000" y="101" font-size="13" fill="#666666" text-anchor="start">(nomic-embed-text)</text>
+<line x1="252" y1="186" x2="288" y2="130" stroke="#666666" stroke-width="1.5"/>
+<text x="300" y="102" font-size="16" fill="#222222" text-anchor="start" font-weight="bold">as is</text>
+<rect x="300" y="110" width="680" height="52" rx="6" fill="#1f6fb4" fill-opacity="0.06" stroke="#1f6fb4"/>
+<text x="310" y="132" font-size="14" fill="#222222" text-anchor="start">Candidates without a valid certificate may still apply: their proficiency is then verified</text>
+<text x="310" y="150" font-size="14" fill="#222222" text-anchor="start">during the interview, and a candidate judged below B2 level is excluded from the ranking.</text>
+<rect x="1000" y="126.0" width="123" height="12" fill="#222222" fill-opacity="0.6"/>
+<text x="1130.812566342053" y="137.0" font-size="16" fill="#222222" text-anchor="start">0.614</text>
+<line x1="252" y1="186" x2="288" y2="250" stroke="#666666" stroke-width="1.5"/>
+<text x="300" y="222" font-size="16" fill="#7b3fa0" text-anchor="start" font-weight="bold">(a) prepend title + section</text>
+<text x="557" y="222" font-size="13" fill="#666666" text-anchor="start" font-style="italic">deterministic, free</text>
+<rect x="300" y="230" width="680" height="88" rx="6" fill="#1f6fb4" fill-opacity="0.06" stroke="#1f6fb4"/>
+<text x="310" y="252" font-size="14" fill="#7b3fa0" text-anchor="start">[Regulations of the PhD Programme in Computer Science and Engineering &gt; Article 5 - Language</text>
+<text x="310" y="270" font-size="14" fill="#7b3fa0" text-anchor="start">requirements]</text>
+<text x="310" y="288" font-size="14" fill="#222222" text-anchor="start">Candidates without a valid certificate may still apply: their proficiency is then verified</text>
+<text x="310" y="306" font-size="14" fill="#222222" text-anchor="start">during the interview, and a candidate judged below B2 level is excluded from the ranking.</text>
+<rect x="1000" y="264.0" width="135" height="12" fill="#222222" fill-opacity="0.6"/>
+<text x="1142.6141894349762" y="275.0" font-size="16" fill="#222222" text-anchor="start">0.673</text>
+<line x1="252" y1="186" x2="288" y2="390" stroke="#666666" stroke-width="1.5"/>
+<text x="300" y="362" font-size="16" fill="#c8401c" text-anchor="start" font-weight="bold">(b) contextual retrieval</text>
+<text x="530" y="362" font-size="13" fill="#666666" text-anchor="start" font-style="italic">an LLM reads the whole document + the chunk, and writes the context: one call per chunk</text>
+<rect x="300" y="370" width="680" height="106" rx="6" fill="#1f6fb4" fill-opacity="0.06" stroke="#1f6fb4"/>
+<text x="310" y="392" font-size="14" fill="#c8401c" text-anchor="start">[This chunk is from Article 5 (Language requirements) of the regulations for admission to</text>
+<text x="310" y="410" font-size="14" fill="#c8401c" text-anchor="start">the PhD Programme in Computer Science and Engineering; it explains what happens to</text>
+<text x="310" y="428" font-size="14" fill="#c8401c" text-anchor="start">applicants who lack an English language certificate (B2 level required).]</text>
+<text x="310" y="446" font-size="14" fill="#222222" text-anchor="start">Candidates without a valid certificate may still apply: their proficiency is then verified</text>
+<text x="310" y="464" font-size="14" fill="#222222" text-anchor="start">during the interview, and a candidate judged below B2 level is excluded from the ranking.</text>
+<rect x="1000" y="413.0" width="144" height="12" fill="#2e8b3a" fill-opacity="0.6"/>
+<text x="1151.524106908413" y="424.0" font-size="16" fill="#2e8b3a" text-anchor="start" font-weight="bold">0.718</text>
+<text x="300" y="535" font-size="14" fill="#666666" text-anchor="start">the enriched text is what gets embedded, and BM25-indexed: with (b), the chunk also matches the keyword "English";</text>
+<text x="300" y="555" font-size="14" fill="#666666" text-anchor="start">the LLM's context of (b) is an example, written by hand; the scores are real</text>
+</svg>

@@ -601,6 +601,14 @@ The _same_ (schematic) document, chunked in the 4 ways above:
 
 ---
 
+## Enriching chunks, graphically
+
+The _same_ chunk of the [regulations](../lab-snippets/data/regulations-phd.md), as is and enriched in the 2 ways above, against the same query:
+
+{{< image src="./chunk-enrichment.svg" max-h="75vh" alt="A chunk of Article 5 that never says English: as is it scores 0.614 against the query 'Do I need to prove my English to apply?'; with the document title and section prepended, 0.673; with an LLM-written context prepended, 0.718" >}}
+
+---
+
 ## Metadata
 
 - Each chunk carries __metadata__ besides its text and embedding, e.g.:
