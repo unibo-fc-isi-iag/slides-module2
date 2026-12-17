@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 60 1700 580" width="1700" height="580" font-family="Helvetica, Arial, sans-serif">
+<text x="40" y="148" font-size="22" fill="#222222" text-anchor="start" font-weight="bold">ranking:</text>
+<rect x="157" y="100" width="86" height="80" rx="10" fill="#2e8b3a" fill-opacity="0.15" stroke="#2e8b3a" stroke-width="3"/>
+<text x="200" y="132" font-size="22" fill="#222222" text-anchor="middle" font-weight="bold">#1</text>
+<text x="200" y="164" font-size="16" fill="#2e8b3a" text-anchor="middle" font-weight="bold">relevant</text>
+<rect x="255" y="100" width="86" height="80" rx="10" fill="#fff" fill-opacity="1" stroke="#bbbbbb" stroke-width="3"/>
+<text x="298" y="132" font-size="22" fill="#222222" text-anchor="middle" font-weight="bold">#2</text>
+<text x="298" y="164" font-size="16" fill="#666666" text-anchor="middle">—</text>
+<rect x="353" y="100" width="86" height="80" rx="10" fill="#2e8b3a" fill-opacity="0.15" stroke="#2e8b3a" stroke-width="3"/>
+<text x="396" y="132" font-size="22" fill="#222222" text-anchor="middle" font-weight="bold">#3</text>
+<text x="396" y="164" font-size="16" fill="#2e8b3a" text-anchor="middle" font-weight="bold">relevant</text>
+<rect x="451" y="100" width="86" height="80" rx="10" fill="#fff" fill-opacity="1" stroke="#bbbbbb" stroke-width="3"/>
+<text x="494" y="132" font-size="22" fill="#222222" text-anchor="middle" font-weight="bold">#4</text>
+<text x="494" y="164" font-size="16" fill="#666666" text-anchor="middle">—</text>
+<rect x="549" y="100" width="86" height="80" rx="10" fill="#fff" fill-opacity="1" stroke="#bbbbbb" stroke-width="3"/>
+<text x="592" y="132" font-size="22" fill="#222222" text-anchor="middle" font-weight="bold">#5</text>
+<text x="592" y="164" font-size="16" fill="#666666" text-anchor="middle">—</text>
+<rect x="647" y="100" width="86" height="80" rx="10" fill="#2e8b3a" fill-opacity="0.15" stroke="#2e8b3a" stroke-width="3"/>
+<text x="690" y="132" font-size="22" fill="#222222" text-anchor="middle" font-weight="bold">#6</text>
+<text x="690" y="164" font-size="16" fill="#2e8b3a" text-anchor="middle" font-weight="bold">relevant</text>
+<rect x="745" y="100" width="86" height="80" rx="10" fill="#fff" fill-opacity="1" stroke="#bbbbbb" stroke-width="3"/>
+<text x="788" y="132" font-size="22" fill="#222222" text-anchor="middle" font-weight="bold">#7</text>
+<text x="788" y="164" font-size="16" fill="#666666" text-anchor="middle">—</text>
+<rect x="843" y="100" width="86" height="80" rx="10" fill="#fff" fill-opacity="1" stroke="#bbbbbb" stroke-width="3"/>
+<text x="886" y="132" font-size="22" fill="#222222" text-anchor="middle" font-weight="bold">#8</text>
+<text x="886" y="164" font-size="16" fill="#666666" text-anchor="middle">—</text>
+<rect x="941" y="100" width="86" height="80" rx="10" fill="#fff" fill-opacity="1" stroke="#bbbbbb" stroke-width="3"/>
+<text x="984" y="132" font-size="22" fill="#222222" text-anchor="middle" font-weight="bold">#9</text>
+<text x="984" y="164" font-size="16" fill="#666666" text-anchor="middle">—</text>
+<rect x="1039" y="100" width="86" height="80" rx="10" fill="#fff" fill-opacity="1" stroke="#bbbbbb" stroke-width="3"/>
+<text x="1082" y="132" font-size="22" fill="#222222" text-anchor="middle" font-weight="bold">#10</text>
+<text x="1082" y="164" font-size="16" fill="#666666" text-anchor="middle">—</text>
+<text x="1140" y="148" font-size="30" fill="#666666" text-anchor="start">…</text>
+<text x="1190" y="128" font-size="19" fill="#666666" text-anchor="start" font-style="italic">4 relevant items in the store:</text>
+<text x="1190" y="156" font-size="19" fill="#666666" text-anchor="start" font-style="italic">3 in the top 10, the 4th ranked lower</text>
+<path d="M 157 224 v 10 H 243 v -10" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="40" y="246" font-size="22" fill="#222222" text-anchor="start" font-weight="bold">k = 1</text>
+<text x="1190" y="244" font-size="21" fill="#1f6fb4" text-anchor="start" font-weight="bold">P@1 = 1/1 = 1</text>
+<text x="1440" y="244" font-size="21" fill="#2e8b3a" text-anchor="start" font-weight="bold">R@1 = 1/4 = 0.25</text>
+<path d="M 157 286 v 10 H 439 v -10" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="40" y="308" font-size="22" fill="#222222" text-anchor="start" font-weight="bold">k = 3</text>
+<text x="1190" y="306" font-size="21" fill="#1f6fb4" text-anchor="start" font-weight="bold">P@3 = 2/3 = 0.67</text>
+<text x="1440" y="306" font-size="21" fill="#2e8b3a" text-anchor="start" font-weight="bold">R@3 = 2/4 = 0.5</text>
+<path d="M 157 348 v 10 H 635 v -10" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="40" y="370" font-size="22" fill="#222222" text-anchor="start" font-weight="bold">k = 5</text>
+<text x="1190" y="368" font-size="21" fill="#1f6fb4" text-anchor="start" font-weight="bold">P@5 = 2/5 = 0.4</text>
+<text x="1440" y="368" font-size="21" fill="#2e8b3a" text-anchor="start" font-weight="bold">R@5 = 2/4 = 0.5</text>
+<path d="M 157 410 v 10 H 1125 v -10" fill="none" stroke="#222222" stroke-width="2.5"/>
+<text x="40" y="432" font-size="22" fill="#222222" text-anchor="start" font-weight="bold">k = 10</text>
+<text x="1190" y="430" font-size="21" fill="#1f6fb4" text-anchor="start" font-weight="bold">P@10 = 3/10 = 0.3</text>
+<text x="1440" y="430" font-size="21" fill="#2e8b3a" text-anchor="start" font-weight="bold">R@10 = 3/4 = 0.75</text>
+<text x="40" y="530" font-size="22" fill="#222222" text-anchor="start" font-weight="bold">As k grows:</text>
+<text x="180" y="530" font-size="22" fill="#222222" text-anchor="start"><tspan fill="#2e8b3a" font-weight="bold">recall@k</tspan> can only grow (up to 1: retrieve everything!), while <tspan fill="#1f6fb4" font-weight="bold">precision@k</tspan> tends to drop (more noise)</text>
+<text x="40" y="575" font-size="22" fill="#222222" text-anchor="start">Hence the two are reported together, for a fixed k (e.g. the k of the RAG pipeline);</text>
+<text x="40" y="610" font-size="22" fill="#666666" text-anchor="start" font-style="italic">recall@k matters most for RAG (a missed chunk cannot be used), as long as k chunks fit in the context</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 60 1700 700" width="1700" height="700" font-family="Helvetica, Arial, sans-serif">
+<rect x="40" y="80" width="820" height="640" rx="14" fill="#fafafa" stroke="#bbbbbb" stroke-width="2"/>
+<text x="56" y="112" font-size="20" fill="#666666" text-anchor="start" font-style="italic">all items (e.g. chunks in the store)</text>
+<ellipse cx="370" cy="400" rx="230" ry="170" fill="#2e8b3a" fill-opacity="0.08" stroke="#2e8b3a" stroke-width="3" stroke-dasharray="10 6"/>
+<circle cx="580" cy="400" r="175" fill="#1f6fb4" fill-opacity="0.08" stroke="#1f6fb4" stroke-width="4"/>
+<text x="220" y="216" font-size="22" fill="#2e8b3a" text-anchor="middle" font-weight="bold">relevant</text>
+<text x="700" y="211" font-size="22" fill="#1f6fb4" text-anchor="middle" font-weight="bold">retrieved</text>
+<circle cx="477" cy="341" r="11" fill="#2e8b3a" stroke="#2e8b3a" stroke-width="3"/>
+<circle cx="556" cy="345" r="11" fill="#2e8b3a" stroke="#2e8b3a" stroke-width="3"/>
+<circle cx="511" cy="391" r="11" fill="#2e8b3a" stroke="#2e8b3a" stroke-width="3"/>
+<circle cx="640" cy="403" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="621" cy="446" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="318" cy="425" r="11" fill="#2e8b3a" stroke="#2e8b3a" stroke-width="3"/>
+<circle cx="259" cy="292" r="11" fill="#2e8b3a" stroke="#2e8b3a" stroke-width="3"/>
+<circle cx="373" cy="408" r="11" fill="#2e8b3a" stroke="#2e8b3a" stroke-width="3"/>
+<circle cx="822" cy="598" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="619" cy="151" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="84" cy="322" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="669" cy="674" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="150" cy="286" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="100" cy="568" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="391" cy="641" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="184" cy="646" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="138" cy="172" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="134" cy="611" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="490" cy="650" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="153" cy="229" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="108" cy="251" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="334" cy="150" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="260" cy="148" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<circle cx="446" cy="599" r="11" fill="#ffffff" stroke="#bbbbbb" stroke-width="3"/>
+<text x="465" y="395" font-size="22" fill="#222222" text-anchor="middle" font-weight="bold">TP</text>
+<text x="690" y="395" font-size="22" fill="#222222" text-anchor="middle" font-weight="bold">FP</text>
+<text x="210" y="395" font-size="22" fill="#222222" text-anchor="middle" font-weight="bold">FN</text>
+<text x="120" y="690" font-size="22" fill="#222222" text-anchor="middle" font-weight="bold">TN</text>
+<text x="900" y="110" font-size="22" fill="#222222" text-anchor="start" font-weight="bold">TP</text>
+<text x="955" y="110" font-size="20" fill="#222222" text-anchor="start">true positives: relevant, and retrieved</text>
+<text x="1660" y="110" font-size="22" fill="#222222" text-anchor="end" font-weight="bold">3</text>
+<text x="900" y="148" font-size="22" fill="#222222" text-anchor="start" font-weight="bold">FP</text>
+<text x="955" y="148" font-size="20" fill="#222222" text-anchor="start">false positives: retrieved, but not relevant (noise)</text>
+<text x="1660" y="148" font-size="22" fill="#222222" text-anchor="end" font-weight="bold">2</text>
+<text x="900" y="186" font-size="22" fill="#222222" text-anchor="start" font-weight="bold">FN</text>
+<text x="955" y="186" font-size="20" fill="#222222" text-anchor="start">false negatives: relevant, but missed</text>
+<text x="1660" y="186" font-size="22" fill="#222222" text-anchor="end" font-weight="bold">3</text>
+<text x="900" y="224" font-size="22" fill="#222222" text-anchor="start" font-weight="bold">TN</text>
+<text x="955" y="224" font-size="20" fill="#222222" text-anchor="start">true negatives: not relevant, not retrieved</text>
+<text x="1660" y="224" font-size="22" fill="#222222" text-anchor="end" font-weight="bold">16</text>
+<circle cx="910" cy="290" r="11" fill="#2e8b3a" stroke="#2e8b3a" stroke-width="3"/>
+<text x="932" y="297" font-size="20" fill="#222222" text-anchor="start">relevant item</text>
+<circle cx="1130" cy="290" r="11" fill="#fff" stroke="#bbbbbb" stroke-width="3"/>
+<text x="1152" y="297" font-size="20" fill="#222222" text-anchor="start">irrelevant item</text>
+<rect x="900" y="330" width="760" height="190" rx="12" fill="#1f6fb4" fill-opacity="0.07" stroke="#1f6fb4" stroke-width="2"/>
+<text x="920" y="366" font-size="26" fill="#1f6fb4" text-anchor="start" font-weight="bold">Precision</text>
+<text x="920" y="398" font-size="20" fill="#222222" text-anchor="start" font-style="italic">of what I retrieved, how much is relevant?</text>
+<text x="920" y="452" font-size="22" fill="#222222" text-anchor="start">Precision =</text>
+<text x="1160" y="438" font-size="22" fill="#222222" text-anchor="middle">TP</text>
+<line x1="1070" y1="448" x2="1250" y2="448" stroke="#222222" stroke-width="2"/>
+<text x="1160" y="476" font-size="22" fill="#222222" text-anchor="middle">TP + FP</text>
+<text x="1270" y="454" font-size="24" fill="#1f6fb4" text-anchor="start" font-weight="bold">= 3 / 5 = 0.6</text>
+<text x="920" y="500" font-size="18" fill="#666666" text-anchor="start" font-style="italic">low precision ⇒ noise in the context (cost, distraction)</text>
+<rect x="900" y="540" width="760" height="190" rx="12" fill="#2e8b3a" fill-opacity="0.07" stroke="#2e8b3a" stroke-width="2"/>
+<text x="920" y="576" font-size="26" fill="#2e8b3a" text-anchor="start" font-weight="bold">Recall</text>
+<text x="920" y="608" font-size="20" fill="#222222" text-anchor="start" font-style="italic">of what is relevant, how much did I retrieve?</text>
+<text x="920" y="662" font-size="22" fill="#222222" text-anchor="start">Recall =</text>
+<text x="1160" y="648" font-size="22" fill="#222222" text-anchor="middle">TP</text>
+<line x1="1070" y1="658" x2="1250" y2="658" stroke="#222222" stroke-width="2"/>
+<text x="1160" y="686" font-size="22" fill="#222222" text-anchor="middle">TP + FN</text>
+<text x="1270" y="664" font-size="24" fill="#2e8b3a" text-anchor="start" font-weight="bold">= 3 / 6 = 0.5</text>
+<text x="920" y="710" font-size="18" fill="#666666" text-anchor="start" font-style="italic">low recall ⇒ missing facts (the LLM cannot answer)</text>
+</svg>
