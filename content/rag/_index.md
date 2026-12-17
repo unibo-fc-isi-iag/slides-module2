@@ -631,23 +631,32 @@ The _same_ chunk of the [regulations](../lab-snippets/data/regulations-phd.md), 
 
 ---
 
-## Retrieval: beyond top-k
+## Retrieval: beyond top-k (pt. 1): hybrid search
 
-- __Keyword__ search (a.k.a. _lexical_, _sparse_): ranks documents by the _terms_ they share with the query, e.g. [BM25](https://doi.org/10.1561/1500000019)
-    + good at _exact_ matches: names, codes, numbers (e.g. "_form PHD-07_"), rare terms
-    + bad at _paraphrases_ and _synonyms_
-- __Semantic__ search (a.k.a. _dense_): the other way around
-
+- __Semantic__ search (a.k.a. _dense_): what we did so far, i.e. embed the query, rank chunks by _cosine similarity_ of their embeddings
+    + good at _paraphrases_ and _synonyms_ ("_prove my English_" ≈ "_language certificate_")
+    + bad at _exact_ matches: names, codes, numbers (e.g. "_form PHD-07_"), rare terms
+- __Keyword__ search (a.k.a. _lexical_, _sparse_): ranks chunks by the _terms_ they share with the query, e.g. [BM25](https://doi.org/10.1561/1500000019)
+    + the other way around: good at exact matches, bad at paraphrases
 - __Hybrid search__: run _both_, then _fuse_ the two rankings, e.g. via [Reciprocal Rank Fusion](https://doi.org/10.1145/1571941.1572114) (RRF):
 
-    $$\text{RRF}(d) = \sum_{r \in \text{rankings}} \frac{1}{60 + \text{rank}_r(d)}$$
+    $$\text{RRF}(d) = \sum_{r \in R} \frac{1}{60 + \text{rank}_r(d)}$$
 
-    + uses _ranks_ only, so it needs no calibration of the (incomparable) scores
+    + $d$: a chunk; $R$: the rankings to fuse (here: BM25's and the vectors'); $\text{rank}_r(d)$: the position of $d$ in $r$ ($1, 2, \ldots$); a chunk _missing_ from $r$ gets $0$ from it
+    + $60$: a _smoothing_ constant, found _empirically_ in the original paper (and rarely tuned): the larger it is, the smaller the gap between 1st and 2nd place
+        * e.g. 1st in BM25 only: $\frac{1}{61} \approx 0.016$; 3rd in both: $\frac{1}{63} + \frac{1}{63} \approx 0.032$ $\Rightarrow$ _agreement_ beats a single win
+    + output: the _higher_, the better (chunks are sorted by decreasing RRF); each term is at most $\frac{1}{61}$ (1st place), so RRF ranges in $[0, \frac{|R|}{61}]$, i.e. $[0, \approx 0.033]$ with 2 rankings
+    + uses _ranks_ only, so it needs no calibration of the (incomparable) scores: BM25 is unbounded, cosine is in $[-1, 1]$
 
-- Other common refinements (cf. [Gao et al., 2023](https://arxiv.org/abs/2312.10997)):
-    + __reranking__: retrieve, say, 50 candidates, then re-order them with a slower, more accurate _cross-encoder_ (or an LLM), and keep the top 5
-    + __query rewriting__: let an LLM rephrase the question, split it into sub-questions, or write a _hypothetical answer_ to be embedded instead of the question ([HyDE](https://arxiv.org/abs/2212.10496))
-    + __diversity__: avoid $k$ near-duplicate chunks (e.g. _maximal marginal relevance_)
+---
+
+## Retrieval: beyond top-k (pt. 2): other refinements
+
+Other common refinements (cf. [Gao et al., 2023](https://arxiv.org/abs/2312.10997)):
+
+- __reranking__: retrieve, say, 50 candidates, then re-order them with a slower, more accurate _cross-encoder_ (or an LLM), and keep the top 5
+- __query rewriting__: let an LLM rephrase the question, split it into sub-questions, or write a _hypothetical answer_ to be embedded instead of the question ([HyDE](https://arxiv.org/abs/2212.10496))
+- __diversity__: avoid $k$ near-duplicate chunks (e.g. _maximal marginal relevance_)
 
 ---
 
