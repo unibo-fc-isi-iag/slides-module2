@@ -1006,6 +1006,20 @@ Files of these examples, in the [`lab-snippets`]({{< github-url repo="lab-snippe
 
 {{% section %}}
 
+{{< slide id="precision-recall" >}}
+
+## Retrieval quality: precision and recall, in general
+
+{{< image src="./precision-recall-sets.svg" max-h="80vh" alt="A box of items, some relevant (green dots). A dashed green ellipse holds the 6 relevant items, a blue circle the 5 retrieved ones: 3 are in both (true positives), 2 are retrieved but irrelevant (false positives), 3 are relevant but missed (false negatives), the 16 others are true negatives. Precision = TP / (TP + FP) = 3/5 = 0.6: of what I retrieved, how much is relevant? Recall = TP / (TP + FN) = 3/6 = 0.5: of what is relevant, how much did I retrieve?" >}}
+
+---
+
+## Retrieval quality: precision@k and recall@k
+
+{{< image src="./precision-recall-at-k.svg" max-h="80vh" alt="A ranking of 10 items, relevant at ranks 1, 3, and 6; the store holds 4 relevant items. For k = 1, 3, 5, 10: precision@k is 1, 0.67, 0.4, 0.3, and recall@k is 0.25, 0.5, 0.5, 0.75. As k grows, recall can only grow while precision tends to drop, so both are reported for a fixed k." >}}
+
+---
+
 {{< slide id="evaluating-rag" >}}
 
 ## Evaluating RAG: the general concept
