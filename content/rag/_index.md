@@ -625,6 +625,12 @@ The _same_ chunk of the [regulations](../lab-snippets/data/regulations-phd.md), 
 
 ---
 
+## Metadata, graphically
+
+{{< image src="./metadata.svg" max-h="80vh" alt="Left: a chunk of Jean Dupont's letter with its text, embedding, and metadata fields, each pointing to its use (citations, filters, staleness, access control, re-indexing). Right: for 'research experience' restricted to Jean Dupont with k = 3, post-filtering keeps 0 of the overall top-3 chunks, all from other candidates, while pre-filtering returns 3 of Jean's chunks" >}}
+
+---
+
 ## Retrieval: beyond top-k
 
 - __Keyword__ search (a.k.a. _lexical_, _sparse_): ranks documents by the _terms_ they share with the query, e.g. [BM25](https://doi.org/10.1561/1500000019)
