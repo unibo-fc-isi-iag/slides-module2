@@ -733,6 +733,122 @@ Other common refinements (cf. [Gao et al., 2023](https://arxiv.org/abs/2312.1099
 
 ---
 
+{{< slide id="rag-langchain-classes" >}}
+
+## RAG with LangChain: the abstractions, as classes (pt. 1): loading and splitting
+
+{{< plantuml max-h="72vh" alt="Class diagram. Document has id, page_content, and metadata. The abstract BaseLoader (abstract lazy_load, load) is extended by TextLoader, PyPDFLoader, WebBaseLoader, DirectoryLoader, and produces Documents. The abstract BaseDocumentTransformer (abstract transform_documents) is extended by the abstract TextSplitter (abstract split_text; split_documents, create_documents, class method from_tiktoken_encoder), which splits Documents and is extended by CharacterTextSplitter, RecursiveCharacterTextSplitter (in turn extended by MarkdownTextSplitter), and TokenTextSplitter." >}}
+@startuml
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 20
+skinparam classBorderColor #334155
+skinparam arrowColor #334155
+hide empty members
+hide circle
+class Document #FFF7DB {
+  id: str | None
+  page_content: str
+  metadata: dict
+}
+
+abstract class BaseLoader #E8EFFB {
+  {abstract} lazy_load() -> Iterator[Document]
+  load() -> list[Document]
+}
+BaseLoader <|-- TextLoader
+BaseLoader <|-- PyPDFLoader
+BaseLoader <|-- WebBaseLoader
+BaseLoader <|-- DirectoryLoader
+
+abstract class BaseDocumentTransformer #E8EFFB {
+  {abstract} transform_documents(docs) -> list[Document]
+}
+abstract class TextSplitter #E8EFFB {
+  {abstract} split_text(text: str) -> list[str]
+  split_documents(docs) -> list[Document]
+  create_documents(texts, metadatas) -> list[Document]
+  {static} from_tiktoken_encoder(...) -> TextSplitter
+}
+BaseDocumentTransformer <|-- TextSplitter
+TextSplitter <|-- CharacterTextSplitter
+TextSplitter <|-- RecursiveCharacterTextSplitter
+RecursiveCharacterTextSplitter <|-- MarkdownTextSplitter
+TextSplitter <|-- TokenTextSplitter
+
+BaseLoader ..> Document : produces
+TextSplitter ..> Document : splits
+@enduml
+{{< /plantuml >}}
+
+{{% small "70%" %}}
+_Italics_: abstract (implementers override them); underlined: class methods; `a`-prefixed _async_ twins (`aload`, `asimilarity_search`, `ainvoke`, ...) are omitted. Retrievers are `Runnable`s, hence `invoke` / `batch`. `PGVector`, `Qdrant`, `OpenAIEmbeddings`, ... come from per-integration packages (`langchain-postgres`, `langchain-qdrant`, `langchain-openai`); `EnsembleRetriever` from `langchain-classic`.
+{{% /small %}}
+
+---
+
+## RAG with LangChain: the abstractions, as classes (pt. 2): embedding, storing, retrieving
+
+{{< plantuml max-h="78vh" alt="Class diagram. The abstract Embeddings (abstract embed_documents and embed_query) is extended by OpenAIEmbeddings and OllamaEmbeddings. The abstract VectorStore has an embeddings property and the methods add_documents, delete, get_by_ids, abstract similarity_search, similarity_search_with_score, max_marginal_relevance_search, class methods from_documents and abstract from_texts, and as_retriever; it aggregates an Embeddings and is extended by InMemoryVectorStore, SQLiteVec, Chroma, FAISS, PGVector, Qdrant. The abstract BaseRetriever (invoke, batch, abstract _get_relevant_documents) is extended by VectorStoreRetriever (vectorstore, search_type, search_kwargs; it aggregates a VectorStore), BM25Retriever, EnsembleRetriever (which fuses several BaseRetrievers via RRF), and ContextualCompressionRetriever." >}}
+@startuml
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontSize 20
+skinparam classBorderColor #334155
+skinparam arrowColor #334155
+hide empty members
+hide circle
+
+abstract class Embeddings #E7F3EC {
+  {abstract} embed_documents(texts: list[str]) -> list[list[float]]
+  {abstract} embed_query(text: str) -> list[float]
+}
+Embeddings <|-- OpenAIEmbeddings
+Embeddings <|-- OllamaEmbeddings
+
+abstract class VectorStore #E7F3EC {
+  embeddings: Embeddings | None
+  add_documents(docs) -> list[str]
+  delete(ids) -> bool | None
+  get_by_ids(ids) -> list[Document]
+  {abstract} similarity_search(query, k=4, **kw) -> list[Document]
+  similarity_search_with_score(query, k=4) -> list[(Document, float)]
+  max_marginal_relevance_search(query, k=4, fetch_k=20, lambda_mult=0.5)
+  {static} from_documents(docs, embedding) -> Self
+  {static} {abstract} from_texts(texts, embedding, metadatas) -> Self
+  as_retriever(search_type, search_kwargs) -> VectorStoreRetriever
+}
+VectorStore <|-- InMemoryVectorStore
+VectorStore <|-- SQLiteVec
+VectorStore <|-- Chroma
+VectorStore <|-- FAISS
+VectorStore <|-- PGVector
+VectorStore <|-- Qdrant
+VectorStore o-left- Embeddings
+
+abstract class BaseRetriever #F0EAF8 {
+  invoke(query: str) -> list[Document]
+  batch(queries: list[str]) -> list[list[Document]]
+  {abstract} _get_relevant_documents(query) -> list[Document]
+}
+class VectorStoreRetriever {
+  vectorstore: VectorStore
+  search_type: "similarity" | "mmr" | ...
+  search_kwargs: dict
+}
+BaseRetriever <|-- VectorStoreRetriever
+BaseRetriever <|-- BM25Retriever
+BaseRetriever <|-- EnsembleRetriever
+BaseRetriever <|-- ContextualCompressionRetriever
+VectorStoreRetriever o-- VectorStore
+EnsembleRetriever o-- "*" BaseRetriever : fuses (RRF)
+@enduml
+{{< /plantuml >}}
+
+---
+
 {{< slide id="rag-pipeline" >}}
 
 ## Example 4: a RAG Pipeline with LangChain (pt. 1)
