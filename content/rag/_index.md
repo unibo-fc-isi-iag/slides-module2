@@ -593,6 +593,14 @@ Files of these examples, in the [`lab-snippets`]({{< github-url repo="lab-snippe
 
 ---
 
+## Chunking strategies, graphically
+
+The _same_ (schematic) document, chunked in the 4 ways above:
+
+{{< image src="./chunking-strategies.svg" max-h="75vh" alt="A document with 2 articles (the first with 2 paragraphs, the second paragraph on 2 topics) chunked 4 ways: fixed-size chunks overlap and cut sentences anywhere; recursive chunks follow paragraphs, splitting the long one on sentences; structural chunks are the 2 articles; semantic chunks follow the 3 topics, cutting where the similarity of consecutive sentences drops" >}}
+
+---
+
 ## Metadata
 
 - Each chunk carries __metadata__ besides its text and embedding, e.g.:

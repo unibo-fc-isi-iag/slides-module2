@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1407 695" font-family="sans-serif">
+<text x="20.0" y="44.0" font-size="19" fill="#222222" text-anchor="start" font-weight="bold">The document</text>
+<rect x="250.0" y="34.0" width="57.0" height="12" rx="2" fill="#222222"/>
+<rect x="325.0" y="36.0" width="98.8" height="8" rx="2" fill="#666666"/>
+<rect x="427.8" y="36.0" width="68.4" height="8" rx="2" fill="#666666"/>
+<rect x="500.2" y="36.0" width="83.6" height="8" rx="2" fill="#666666"/>
+<rect x="601.8" y="36.0" width="76.0" height="8" rx="2" fill="#666666"/>
+<rect x="681.8" y="36.0" width="91.2" height="8" rx="2" fill="#666666"/>
+<rect x="777.0" y="36.0" width="60.8" height="8" rx="2" fill="#666666"/>
+<rect x="841.8" y="36.0" width="114.0" height="8" rx="2" fill="#666666"/>
+<rect x="959.8" y="36.0" width="72.2" height="8" rx="2" fill="#666666"/>
+<rect x="1050.0" y="34.0" width="60.8" height="12" rx="2" fill="#222222"/>
+<rect x="1128.8" y="36.0" width="87.4" height="8" rx="2" fill="#666666"/>
+<rect x="1220.2" y="36.0" width="106.4" height="8" rx="2" fill="#666666"/>
+<path d="M250,26 L250,20 L1032.0,20 L1032.0,26" fill="none" stroke="#222222"/>
+<text x="641.0" y="14.0" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Article 5</text>
+<path d="M1050.0,26 L1050.0,20 L1326.6000000000001,20 L1326.6000000000001,26" fill="none" stroke="#222222"/>
+<text x="1188.3" y="14.0" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">Article 6</text>
+<path d="M325.0,52 L325.0,58 L583.8000000000001,58 L583.8000000000001,52" fill="none" stroke="#666666"/>
+<text x="454.4" y="74.0" font-size="13" fill="#666666" text-anchor="middle">¶ 1</text>
+<path d="M601.8000000000001,52 L601.8000000000001,58 L1032.0,58 L1032.0,52" fill="none" stroke="#666666"/>
+<text x="816.9" y="74.0" font-size="13" fill="#666666" text-anchor="middle">¶ 2</text>
+<path d="M1128.8,52 L1128.8,58 L1326.6000000000001,58 L1326.6000000000001,52" fill="none" stroke="#666666"/>
+<text x="1227.7" y="74.0" font-size="13" fill="#666666" text-anchor="middle">¶ 1</text>
+<text x="511.5" y="92.0" font-size="13" fill="#c8401c" text-anchor="middle">topic: language certificates</text>
+<text x="904.5" y="92.0" font-size="13" fill="#c8401c" text-anchor="middle">topic: exemptions</text>
+<text x="1188.3" y="92.0" font-size="13" fill="#c8401c" text-anchor="middle">topic: deadlines</text>
+<line x1="20" y1="106" x2="1336.6000000000001" y2="106" stroke="#bbbbbb"/>
+<text x="20.0" y="154.0" font-size="19" fill="#222222" text-anchor="start" font-weight="bold">1. Fixed-size</text>
+<text x="20.0" y="174.0" font-size="13" fill="#666666" text-anchor="start">every 700 chars, 120 of overlap</text>
+<text x="20.0" y="191.0" font-size="13" fill="#666666" text-anchor="start">cuts anywhere (✂)</text>
+<line x1="20" y1="222" x2="1336.6000000000001" y2="222" stroke="#dddddd"/>
+<rect x="250.0" y="164.0" width="57.0" height="12" rx="2" fill="#222222"/>
+<rect x="325.0" y="166.0" width="98.8" height="8" rx="2" fill="#666666"/>
+<rect x="427.8" y="166.0" width="68.4" height="8" rx="2" fill="#666666"/>
+<rect x="500.2" y="166.0" width="83.6" height="8" rx="2" fill="#666666"/>
+<rect x="601.8" y="166.0" width="76.0" height="8" rx="2" fill="#666666"/>
+<rect x="681.8" y="166.0" width="91.2" height="8" rx="2" fill="#666666"/>
+<rect x="777.0" y="166.0" width="60.8" height="8" rx="2" fill="#666666"/>
+<rect x="841.8" y="166.0" width="114.0" height="8" rx="2" fill="#666666"/>
+<rect x="959.8" y="166.0" width="72.2" height="8" rx="2" fill="#666666"/>
+<rect x="1050.0" y="164.0" width="60.8" height="12" rx="2" fill="#222222"/>
+<rect x="1128.8" y="166.0" width="87.4" height="8" rx="2" fill="#666666"/>
+<rect x="1220.2" y="166.0" width="106.4" height="8" rx="2" fill="#666666"/>
+<rect x="247.0" y="149.0" width="298.0" height="24" rx="6" fill="#1f6fb4" fill-opacity="0.18" stroke="#1f6fb4" stroke-width="2"/>
+<text x="396.0" y="142.0" font-size="13" fill="#1f6fb4" text-anchor="middle" font-weight="bold">chunk 1</text>
+<rect x="489.4" y="167.0" width="302.0" height="24" rx="6" fill="#2e8b3a" fill-opacity="0.18" stroke="#2e8b3a" stroke-width="2"/>
+<text x="640.4" y="208.0" font-size="13" fill="#2e8b3a" text-anchor="middle" font-weight="bold">chunk 2</text>
+<rect x="735.8" y="149.0" width="284.0" height="24" rx="6" fill="#b8860b" fill-opacity="0.18" stroke="#b8860b" stroke-width="2"/>
+<text x="877.8" y="142.0" font-size="13" fill="#b8860b" text-anchor="middle" font-weight="bold">chunk 3</text>
+<rect x="968.2" y="167.0" width="312.0" height="24" rx="6" fill="#7b3fa0" fill-opacity="0.18" stroke="#7b3fa0" stroke-width="2"/>
+<text x="1124.2" y="208.0" font-size="13" fill="#7b3fa0" text-anchor="middle" font-weight="bold">chunk 4</text>
+<rect x="1228.6" y="149.0" width="101.0" height="24" rx="6" fill="#c8401c" fill-opacity="0.18" stroke="#c8401c" stroke-width="2"/>
+<text x="1279.1" y="142.0" font-size="13" fill="#c8401c" text-anchor="middle" font-weight="bold">chunk 5</text>
+<text x="542.0" y="177.0" font-size="22" fill="#c8401c" text-anchor="middle" font-weight="bold">✂</text>
+<text x="492.4" y="177.0" font-size="22" fill="#c8401c" text-anchor="middle" font-weight="bold">✂</text>
+<text x="788.4" y="177.0" font-size="22" fill="#c8401c" text-anchor="middle" font-weight="bold">✂</text>
+<text x="738.8" y="177.0" font-size="22" fill="#c8401c" text-anchor="middle" font-weight="bold">✂</text>
+<text x="1016.8" y="177.0" font-size="22" fill="#c8401c" text-anchor="middle" font-weight="bold">✂</text>
+<text x="971.2" y="177.0" font-size="22" fill="#c8401c" text-anchor="middle" font-weight="bold">✂</text>
+<text x="1277.2" y="177.0" font-size="22" fill="#c8401c" text-anchor="middle" font-weight="bold">✂</text>
+<text x="1231.6" y="177.0" font-size="22" fill="#c8401c" text-anchor="middle" font-weight="bold">✂</text>
+<text x="20.0" y="284.0" font-size="19" fill="#222222" text-anchor="start" font-weight="bold">2. Recursive</text>
+<text x="20.0" y="304.0" font-size="13" fill="#666666" text-anchor="start">paragraphs; if too long (> 900</text>
+<text x="20.0" y="321.0" font-size="13" fill="#666666" text-anchor="start">chars), sentences; then words ...</text>
+<line x1="20" y1="352" x2="1336.6000000000001" y2="352" stroke="#dddddd"/>
+<rect x="250.0" y="294.0" width="57.0" height="12" rx="2" fill="#222222"/>
+<rect x="325.0" y="296.0" width="98.8" height="8" rx="2" fill="#666666"/>
+<rect x="427.8" y="296.0" width="68.4" height="8" rx="2" fill="#666666"/>
+<rect x="500.2" y="296.0" width="83.6" height="8" rx="2" fill="#666666"/>
+<rect x="601.8" y="296.0" width="76.0" height="8" rx="2" fill="#666666"/>
+<rect x="681.8" y="296.0" width="91.2" height="8" rx="2" fill="#666666"/>
+<rect x="777.0" y="296.0" width="60.8" height="8" rx="2" fill="#666666"/>
+<rect x="841.8" y="296.0" width="114.0" height="8" rx="2" fill="#666666"/>
+<rect x="959.8" y="296.0" width="72.2" height="8" rx="2" fill="#666666"/>
+<rect x="1050.0" y="294.0" width="60.8" height="12" rx="2" fill="#222222"/>
+<rect x="1128.8" y="296.0" width="87.4" height="8" rx="2" fill="#666666"/>
+<rect x="1220.2" y="296.0" width="106.4" height="8" rx="2" fill="#666666"/>
+<rect x="247.0" y="285.0" width="339.8" height="30" rx="6" fill="#1f6fb4" fill-opacity="0.18" stroke="#1f6fb4" stroke-width="2"/>
+<text x="416.9" y="279.0" font-size="13" fill="#1f6fb4" text-anchor="middle" font-weight="bold">chunk 1</text>
+<rect x="598.8" y="285.0" width="242.0" height="30" rx="6" fill="#2e8b3a" fill-opacity="0.18" stroke="#2e8b3a" stroke-width="2"/>
+<text x="719.8" y="279.0" font-size="13" fill="#2e8b3a" text-anchor="middle" font-weight="bold">chunk 2</text>
+<rect x="838.8" y="285.0" width="196.2" height="30" rx="6" fill="#b8860b" fill-opacity="0.18" stroke="#b8860b" stroke-width="2"/>
+<text x="936.9" y="279.0" font-size="13" fill="#b8860b" text-anchor="middle" font-weight="bold">chunk 3</text>
+<rect x="1047.0" y="285.0" width="282.6" height="30" rx="6" fill="#7b3fa0" fill-opacity="0.18" stroke="#7b3fa0" stroke-width="2"/>
+<text x="1188.3" y="279.0" font-size="13" fill="#7b3fa0" text-anchor="middle" font-weight="bold">chunk 4</text>
+<text x="20.0" y="404.0" font-size="19" fill="#222222" text-anchor="start" font-weight="bold">3. Structural</text>
+<text x="20.0" y="424.0" font-size="13" fill="#666666" text-anchor="start">the document's own units:</text>
+<text x="20.0" y="441.0" font-size="13" fill="#666666" text-anchor="start">here, one chunk per article</text>
+<line x1="20" y1="472" x2="1336.6000000000001" y2="472" stroke="#dddddd"/>
+<rect x="250.0" y="414.0" width="57.0" height="12" rx="2" fill="#222222"/>
+<rect x="325.0" y="416.0" width="98.8" height="8" rx="2" fill="#666666"/>
+<rect x="427.8" y="416.0" width="68.4" height="8" rx="2" fill="#666666"/>
+<rect x="500.2" y="416.0" width="83.6" height="8" rx="2" fill="#666666"/>
+<rect x="601.8" y="416.0" width="76.0" height="8" rx="2" fill="#666666"/>
+<rect x="681.8" y="416.0" width="91.2" height="8" rx="2" fill="#666666"/>
+<rect x="777.0" y="416.0" width="60.8" height="8" rx="2" fill="#666666"/>
+<rect x="841.8" y="416.0" width="114.0" height="8" rx="2" fill="#666666"/>
+<rect x="959.8" y="416.0" width="72.2" height="8" rx="2" fill="#666666"/>
+<rect x="1050.0" y="414.0" width="60.8" height="12" rx="2" fill="#222222"/>
+<rect x="1128.8" y="416.0" width="87.4" height="8" rx="2" fill="#666666"/>
+<rect x="1220.2" y="416.0" width="106.4" height="8" rx="2" fill="#666666"/>
+<rect x="247.0" y="405.0" width="788.0" height="30" rx="6" fill="#1f6fb4" fill-opacity="0.18" stroke="#1f6fb4" stroke-width="2"/>
+<text x="641.0" y="399.0" font-size="13" fill="#1f6fb4" text-anchor="middle" font-weight="bold">chunk 1</text>
+<rect x="1047.0" y="405.0" width="282.6" height="30" rx="6" fill="#2e8b3a" fill-opacity="0.18" stroke="#2e8b3a" stroke-width="2"/>
+<text x="1188.3" y="399.0" font-size="13" fill="#2e8b3a" text-anchor="middle" font-weight="bold">chunk 2</text>
+<text x="20.0" y="524.0" font-size="19" fill="#222222" text-anchor="start" font-weight="bold">4. Semantic</text>
+<text x="20.0" y="544.0" font-size="13" fill="#666666" text-anchor="start">cut where similarity of</text>
+<text x="20.0" y="561.0" font-size="13" fill="#666666" text-anchor="start">consecutive sentences drops</text>
+<line x1="20" y1="592" x2="1336.6000000000001" y2="592" stroke="#dddddd"/>
+<rect x="250.0" y="534.0" width="57.0" height="12" rx="2" fill="#222222"/>
+<rect x="325.0" y="536.0" width="98.8" height="8" rx="2" fill="#666666"/>
+<rect x="427.8" y="536.0" width="68.4" height="8" rx="2" fill="#666666"/>
+<rect x="500.2" y="536.0" width="83.6" height="8" rx="2" fill="#666666"/>
+<rect x="601.8" y="536.0" width="76.0" height="8" rx="2" fill="#666666"/>
+<rect x="681.8" y="536.0" width="91.2" height="8" rx="2" fill="#666666"/>
+<rect x="777.0" y="536.0" width="60.8" height="8" rx="2" fill="#666666"/>
+<rect x="841.8" y="536.0" width="114.0" height="8" rx="2" fill="#666666"/>
+<rect x="959.8" y="536.0" width="72.2" height="8" rx="2" fill="#666666"/>
+<rect x="1050.0" y="534.0" width="60.8" height="12" rx="2" fill="#222222"/>
+<rect x="1128.8" y="536.0" width="87.4" height="8" rx="2" fill="#666666"/>
+<rect x="1220.2" y="536.0" width="106.4" height="8" rx="2" fill="#666666"/>
+<rect x="247.0" y="525.0" width="529.0" height="30" rx="6" fill="#1f6fb4" fill-opacity="0.18" stroke="#1f6fb4" stroke-width="2"/>
+<text x="511.5" y="519.0" font-size="13" fill="#1f6fb4" text-anchor="middle" font-weight="bold">chunk 1</text>
+<rect x="774.0" y="525.0" width="261.0" height="30" rx="6" fill="#2e8b3a" fill-opacity="0.18" stroke="#2e8b3a" stroke-width="2"/>
+<text x="904.5" y="519.0" font-size="13" fill="#2e8b3a" text-anchor="middle" font-weight="bold">chunk 2</text>
+<rect x="1047.0" y="525.0" width="282.6" height="30" rx="6" fill="#b8860b" fill-opacity="0.18" stroke="#b8860b" stroke-width="2"/>
+<text x="1188.3" y="519.0" font-size="13" fill="#b8860b" text-anchor="middle" font-weight="bold">chunk 3</text>
+<line x1="250" y1="588.4" x2="1326.6000000000001" y2="588.4" stroke="#c8401c" stroke-dasharray="5"/>
+<text x="1332.6" y="592.4" font-size="12" fill="#c8401c" text-anchor="start">threshold</text>
+<polyline points="316.0,575.5 425.8,579.2 498.2,575.1 592.8,577.8 679.8,574.6 775.0,599.9 839.8,578.7 957.8,576.0 1041.0,599.9 1119.8,575.5 1218.2,578.3" fill="none" stroke="#222222" stroke-width="1.5"/>
+<circle cx="316.0" cy="575.5" r="3" fill="#222222"/>
+<circle cx="425.8" cy="579.2" r="3" fill="#222222"/>
+<circle cx="498.2" cy="575.1" r="3" fill="#222222"/>
+<circle cx="592.8" cy="577.8" r="3" fill="#222222"/>
+<circle cx="679.8" cy="574.6" r="3" fill="#222222"/>
+<circle cx="775.0" cy="599.9" r="5" fill="#c8401c"/>
+<circle cx="839.8" cy="578.7" r="3" fill="#222222"/>
+<circle cx="957.8" cy="576.0" r="3" fill="#222222"/>
+<circle cx="1041.0" cy="599.9" r="5" fill="#c8401c"/>
+<circle cx="1119.8" cy="575.5" r="3" fill="#222222"/>
+<circle cx="1218.2" cy="578.3" r="3" fill="#222222"/>
+<text x="20.0" y="600.0" font-size="13" fill="#666666" text-anchor="start">cos(sentence i, i + 1):</text>
+<text x="20.0" y="617.0" font-size="13" fill="#c8401c" text-anchor="start">a drop = a new topic,</text>
+<text x="20.0" y="634.0" font-size="13" fill="#c8401c" text-anchor="start">even mid-paragraph</text>
+<rect x="250" y="668" width="40" height="12" rx="2" fill="#222222"/>
+<text x="298.0" y="679.0" font-size="14" fill="#222222" text-anchor="start">heading</text>
+<rect x="380" y="670" width="40" height="8" rx="2" fill="#666666"/>
+<text x="428.0" y="679.0" font-size="14" fill="#222222" text-anchor="start">sentence (length = number of characters); wider gaps = paragraph breaks</text>
+</svg>
