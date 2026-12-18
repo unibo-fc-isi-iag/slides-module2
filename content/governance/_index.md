@@ -15,13 +15,14 @@ outputs = ["Reveal"]
 ## Outline
 
 1. What is _AI governance_, and why should engineers care?
-2. _Where_ should the model run? (cloud vs. on-premise)
+2. _Where_ should the model run? (cloud vs. on-premises)
 3. _Regulation_: GDPR, EU AI Act, national law, UniBo policy
 4. _Open_ models, licensing, and "sovereignty"
 5. _Which technique_? Prompting vs. RAG vs. fine-tuning vs. agents
 6. _Which model_? Selection, documentation, and evaluation
 7. _Responsibility_ remains human: enveloping and biases in AI use
-8. Exercises
+
+(with two exercises, on [comparing models](#/compare-models) and on a [decision record](#/decision-record))
 
 ---
 
@@ -32,7 +33,7 @@ outputs = ["Reveal"]
 ## What is _AI governance_?
 
 - __AI governance__ = the set of _decisions_, _policies_, and _controls_ determining
-    + _which_ AI systems (models, providers, techniques) an organization uses,
+    + _which_ AI systems (models, providers, techniques) an organisation uses,
     + _how_ and _where_ they are deployed,
     + _who_ is accountable for their outputs, and
     + how they are _monitored_ over time
@@ -52,7 +53,7 @@ Every choice about an AI-powered system implies a trade-off among:
 4. __Compliance__: does the system respect _laws_ (e.g. GDPR, AI Act), _contracts_, and _internal policies_?
 5. __Time-to-market__: how quickly can we _ship_ (and _change_) the system?
 
-{{< image src="./tradeoff-radar.svg" max-h="45vh" alt="Radar chart comparing a frontier cloud API and a small open model on-premise on quality, cost, control, compliance and time-to-market: neither dominates" >}}
+{{< image src="./tradeoff-radar.svg" max-h="45vh" alt="Radar chart comparing a frontier cloud API and a small open model on-premises on quality, cost, control, compliance and time-to-market: neither dominates" >}}
 
 {{% fragment %}}
 > There is __no__ option dominating all the others: governance is about choosing the _right compromise_ for the _use case_ at hand, and __writing down why__
@@ -66,9 +67,9 @@ Recall the [running example](../#/running-example) (PhD admission committee assi
 
 - __Data__: passports, transcripts, and presentation letters of the candidates
     + these are _personal data_ (even _identity documents_!)
-- __Task__: extract information, summarize, and _score_ candidates
+- __Task__: extract information, summarise, and _score_ candidates
     + outputs contribute to decisions affecting people's _access to education_
-- __Stakeholders__: candidates, committee members, the university (as the responsible organization), the AI provider(s)
+- __Stakeholders__: candidates, committee members, the university (as the responsible organisation), the AI provider(s)
 
 {{% fragment %}}
 ### Governance questions (to be answered throughout this lecture)
@@ -93,18 +94,18 @@ Three main __deployment options__, differing in _who_ runs the model, and _where
 
 1. __Proprietary cloud API__: the model is owned _and_ run by its provider (e.g. OpenAI, Anthropic, Google)
     + you only get an _API_; data is processed on the provider's infrastructure
-2. __Open model, hosted by a third party__: an open-weights model run by a cloud provider or aggregator (e.g. via Open Router, Hugging Face Inference Endpoints, cloud GPU rental)
+2. __Open model, hosted by a third party__: an open-weight model run by a cloud provider or aggregator (e.g. via Open Router, Hugging Face Inference Endpoints, cloud GPU rental)
     + same model could be moved elsewhere; data still leaves your premises
-3. __On-premise__ (a.k.a. _self-hosted_, _local_): an open-weights model run on _your own_ hardware (e.g. via Ollama, vLLM)
+3. __On-premise__ (a.k.a. _self-hosted_, _local_): an open-weight model run on _your own_ hardware (e.g. via Ollama, vLLM)
     + data never leaves your premises; you are responsible for hardware, operation, and updates
 
-(cf. [on-premise vs. on-cloud](../llmaas/#/ollama) in the LLM-as-a-Service lecture)
+(cf. [on-premises vs. on-cloud](../llmaas/#/ollama) in the LLM-as-a-Service lecture)
 
 ---
 
 ## Where should the model run? An intuitive example
 
-{{< image src="./deployment-options.svg" max-h="70vh" alt="The same admission pipeline under three deployment options (proprietary cloud API, hosted open model, on-premise): whether the candidates' documents leave the university boundary, who pays for what, and who can see the data" >}}
+{{< image src="./deployment-options.svg" max-h="70vh" alt="The same admission pipeline under three deployment options (proprietary cloud API, hosted open model, on-premises): whether the candidates' documents leave the university boundary, who pays for what, and who can see the data" >}}
 
 ---
 
@@ -112,13 +113,13 @@ Three main __deployment options__, differing in _who_ runs the model, and _where
 
 {{% small "85%" %}}
 
-| | Proprietary cloud API | Hosted open model | On-premise |
+| | Proprietary cloud API | Hosted open model | On-premises |
 |---|---|---|---|
 | __Quality__ | highest (frontier models) | good (best open models lag the frontier) | limited by the hardware (smaller models) |
 | __Cost structure__ | pay per token, no fixed costs; cheap at low volumes | pay per token or per GPU-hour, often cheaper for open models | hardware purchase + energy + staff; ~zero marginal cost, cheap only at high and _steady_ volumes |
 | __Scalability__ | virtually unlimited (within rate limits) | high | bounded by owned hardware |
 | __Control__ | low: models may change or be retired; no access to weights | medium: model is portable, provider is replaceable | full: versions pinned, runs offline |
-| __Privacy & compliance__ | data processed by provider: DPA, transfer safeguards, retention, foreign jurisdiction (e.g. the US CLOUD Act) | same concerns; an EU provider avoids the transfer, but still needs a DPA | data stays in-house |
+| __Privacy & compliance__ | data processed by provider: DPA, transfer safeguards, retention, foreign jurisdiction (e.g. the US CLOUD Act) | same concerns; an EU provider avoids the transfer _only if_ processing (incl. sub-processors and remote access) stays in the EEA, and still needs a DPA | data stays in-house |
 | __Lock-in__ | high (proprietary features, prices) | low | low (but lock-in on hardware skills) |
 | __Time-to-market__ | minutes | hours to days | days to weeks (procurement, setup) |
 | __Footprint__ | energy per token hidden in the price | as for cloud APIs | power use _measurable_ (and billed to you) |
@@ -147,8 +148,8 @@ Let's estimate the yearly cost of the running example, under explicit (and rough
 | frontier proprietary model (e.g. [Claude Opus 5.5](https://platform.claude.com/docs/en/about-claude/pricing)) | \\$4 / \\$20 | 17.5 × 4 + 2.5 × 20 ≈ __\\$120__ |
 | small proprietary model (e.g. [Claude Haiku 4.5](https://platform.claude.com/docs/en/about-claude/pricing)) | \\$1 / \\$5 | ≈ __\\$30__ |
 | hosted open model, in the EU (e.g. Mistral Small 4, multimodal, Apache 2.0, on Mistral's [La Plateforme](https://mistral.ai/pricing)) | \\$0.15 / \\$0.60 | 17.5 × 0.15 + 2.5 × 0.6 ≈ __\\$4__ |
-| rented GPU, on demand (e.g. 24 GB GPU on [RunPod](https://www.runpod.io/pricing)) | ~\\$0.35–0.75 per hour | a few hours per year ≈ __\\$5__ (+ setup effort) |
-| on-premise (a 24 GB GPU workstation) | ~€2–2.5k for the GPU alone | __€2.5k+__ upfront, + energy, + maintenance |
+| rented GPU, on demand (e.g. 24 GB GPU on [RunPod](https://www.runpod.io/pricing)) | ~\\$0.35–0.75 per hour | ≈ __\\$5–20__: a few hours with _batched_ inference (e.g. vLLM), ~30 hours at ~25 output tokens/s on a single stream (+ setup effort) |
+| on-premises (a 24 GB GPU workstation) | ~€2–2.5k for the GPU alone | __€2.5k+__ upfront, + energy, + maintenance |
 
 (prices as of September 2026: they change every few months, always re-check them)
 
@@ -164,10 +165,10 @@ Let's estimate the yearly cost of the running example, under explicit (and rough
 
 ## The break-even, at a glance
 
-{{< image src="./cost-breakeven.svg" max-h="58vh" alt="Yearly cost as a function of tokens processed per year, on log scales: pay-per-use options (frontier proprietary, small proprietary, open model hosted in the EU) are rising lines, fixed-cost options (80 GB GPU rented 24/7, about 24 thousand dollars per year; on-premise workstation, about 1,200 dollars per year) are flat. The running example, about 20 million tokens per year, lies far to the left of every break-even point: the workstation beats the frontier model from about 200 million tokens per year, the EU-hosted open model only from about 6 billion" >}}
+{{< image src="./cost-breakeven.svg" max-h="58vh" alt="Yearly cost as a function of tokens processed per year, on log scales: pay-per-use options (frontier proprietary, small proprietary, open model hosted in the EU) are rising lines, fixed-cost options (80 GB GPU rented 24/7, about 24 thousand dollars per year; on-premises workstation, about 1,200 dollars per year) are flat. The running example, about 20 million tokens per year, lies far to the left of every break-even point: the workstation beats the frontier model from about 200 million tokens per year, the EU-hosted open model only from about 6 billion" >}}
 
 - Fixed costs do not grow with volume, but have a maximum _capacity_, and hidden costs (_staff_, maintenance)
-- W.r.t. an open model hosted in the EU, on-premise pays off only at volumes __hundreds of times__ larger than the running example's
+- W.r.t. an open model hosted in the EU, on-premises pays off only at volumes __hundreds of times__ larger than the running example's
 
 {{% /section %}}
 
@@ -192,9 +193,9 @@ AI-powered software is subject to (at least) four _layers_ of rules, each with a
 
 plus _contracts_ (e.g. providers' terms of service, data processing agreements) and _licenses_ (of models, and of data)
 
-{{< image src="./regulation-layers.svg" max-h="45vh" alt="Nested layers of rules around an LLM-powered application (licenses and terms of service, UniBo policy, Italian Law 132/2025, EU AI Act, GDPR), each paired with the question it answers" >}}
+{{< image src="./regulation-layers.svg" max-h="45vh" alt="Nested layers of rules around an LLM-powered application (licences and terms of service, UniBo policy, Italian Law 132/2025, EU AI Act, GDPR), each paired with the question it answers" >}}
 
-> Disclaimer: this is an _engineer's_ overview, __not__ legal advice: in real projects, involve your organization's _legal office_ and _Data Protection Officer_ (DPO)
+> Disclaimer: this is an _engineer's_ overview, __not__ legal advice: in real projects, involve your organisation's _legal office_ and _Data Protection Officer_ (DPO)
 
 ---
 
@@ -206,8 +207,8 @@ plus _contracts_ (e.g. providers' terms of service, data processing agreements) 
 - __Controller__ (who decides _why_ and _how_ data is processed: e.g. the University) vs. __processor__ (who processes data _on behalf_ of the controller: e.g. the LLM provider)
     + a __Data Processing Agreement__ (DPA, [Art. 28](https://gdpr-info.eu/art-28-gdpr/)) with the provider is _mandatory_; its _sub-processors_ (e.g. the hosting cloud) are part of the chain to check
 - __Principles__ ([Art. 5](https://gdpr-info.eu/art-5-gdpr/)): lawfulness, purpose limitation, __data minimisation__ (send the LLM only what it needs!), accuracy, storage limitation, security
-    + _privacy by design and by default_ ([Art. 25](https://gdpr-info.eu/art-25-gdpr/)): e.g. strip or pseudonymize personal data before sending prompts
-    + _storage limitation_ vs. logging: logs kept ≥ 6 months (AI Act Art. 26(6)) contain personal data, so GDPR still applies: define a _retention period_ (e.g. the appeal window + 6 months), then delete or pseudonymise
+    + _privacy by design and by default_ ([Art. 25](https://gdpr-info.eu/art-25-gdpr/)): e.g. strip or pseudonymise personal data before sending prompts
+    + _storage limitation_ vs. logging: logs kept ≥ 6 months (AI Act Art. 26(6)) contain personal data, so GDPR still applies: define a _retention period_ (e.g. the appeal window + 6 months), then delete or _anonymise_ (pseudonymised data are still personal data)
 - __International transfers__ ([Chapter V](https://gdpr-info.eu/chapter-5/)): data leaving the European Economic Area (EEA) need an _adequacy decision_ (e.g. the [EU–US Data Privacy Framework](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/eu-us-data-transfers_en), upheld by the General Court in 2025, appeal pending) or other safeguards (e.g. standard contractual clauses)
     + a European _brand_ alone does not tell where data are actually processed
 - __Data Protection Impact Assessment__ (DPIA, [Art. 35](https://gdpr-info.eu/art-35-gdpr/)): required for high-risk processing, e.g. new technologies used to _evaluate_ or _score_ people
@@ -249,7 +250,7 @@ plus _contracts_ (e.g. providers' terms of service, data processing agreements) 
 
 ## Who sees the data? The provider chain
 
-{{< image src="./provider-chain.svg" max-h="25vh" alt="The provider chain: the organisation (data controller) sends data to an aggregator (e.g. Open Router, USA; ToS and DPA signed by the organisation), which forwards them to an inference provider (e.g. Together AI, USA, or Scaleway, EU; contract with the aggregator), which runs the weights of a model developer (e.g. Qwen3, Alibaba, China; only the weights' license). Data flow through the first three; the developer does not see them" >}}
+{{< image src="./provider-chain.svg" max-h="25vh" alt="The provider chain: the organisation (data controller) sends data to an aggregator (e.g. Open Router, USA; ToS and DPA signed by the organisation), which forwards them to an inference provider (e.g. Together AI, USA, or Scaleway, EU; contract with the aggregator), which runs the weights of a model developer (e.g. Qwen3, Alibaba, China; only the weights' licence). Data flow through the first three; the developer does not see them" >}}
 
 {{% small "85%" %}}
 
@@ -260,7 +261,7 @@ plus _contracts_ (e.g. providers' terms of service, data processing agreements) 
 | __Cloud platforms__ (hyperscalers) | many models (proprietary _and_ open) in a cloud ecosystem | Azure AI Foundry, AWS Bedrock, Google Vertex AI | the cloud provider |
 | __Aggregators__ (routers) | _one_ API and _one_ bill for models of _many_ providers | [Open Router](../llmaas/#/open-router) | the aggregator (and, indirectly, each upstream provider) |
 
-- The _same_ open-weights model is reachable in _many_ ways: compare __price__, __latency__, __data location__, and __terms__ (e.g. retention, training on your data)
+- The _same_ open-weight model is reachable in _many_ ways: compare __price__, __latency__, __data location__, and __terms__ (e.g. retention, training on your data)
 - Each hop adds a __contract__ and, potentially, a __jurisdiction__: ask _where_ data are processed, not only _who_ trained the model
 
 {{% /small %}}
@@ -274,7 +275,7 @@ plus _contracts_ (e.g. providers' terms of service, data processing agreements) 
 
 {{% small "70%" %}}
 
-__Criterion__: what matters is the system's _intended purpose_, not its technology; check the tiers _top-down_, stopping at the first that applies
+__Criterion__: what matters is the system's _intended purpose_, not its technology; check _prohibited_ uses first, then _high-risk_ classification and _transparency_ duties __separately__ (they may both apply)
 
 - __Unacceptable risk__ $\rightarrow$ _prohibited_ ([Art. 5](https://artificialintelligenceact.eu/article/5/))
     + _if_ the use is in the __closed list__ of Art. 5: e.g. social scoring, manipulative techniques, __emotion recognition__ in workplaces and __education__, untargeted scraping of facial images
@@ -299,7 +300,7 @@ __Criterion__: what matters is the system's _intended purpose_, not its technolo
 {{% /multicol %}}
 
 {{% fragment %}}
-> Our __running example is high-risk__: it contributes to deciding _admission_ to a PhD programme. The same LLM, used to summarize news, would be _minimal_ risk: the Act regulates the __use__, not the technology
+> Our __running example is high-risk__: it contributes to deciding _admission_ to a PhD programme. The same LLM, used to summarise news, would be _minimal_ risk: the Act regulates the __use__, not the technology
 {{% /fragment %}}
 
 ---
@@ -370,7 +371,7 @@ __Criterion__: what matters is the system's _intended purpose_, not its technolo
 - a separate [policy for administrative staff](https://www.unibo.it/it/allegati/PolicyUsoAI_Amministrazione.pdf) exists
 
 {{% fragment %}}
-> For the running example: scores must remain _suggestions_ to the committee, candidates' data must not go to consumer chatbots, and the University is accountable for the whole process
+> For the running example: scores must remain _suggestions_ to the committee, candidates' data must not go to consumer chatbots, and the University is accountable for the whole process. Whether even _suggested_ scores count as a "substantial use" in evaluating others is __not__ settled by the policy's wording: the pilot needs an explicit approval (e.g. by the DPO and the relevant academic bodies)
 {{% /fragment %}}
 
 {{% /section %}}
@@ -397,7 +398,7 @@ A model release is a __bundle__ of separately _openable_ artifacts: downloading 
 | __Training data__ | the actual training mixture, in training-ready form | data auditing, contamination analysis, exact reproduction |
 | __Data information__ | provenance, sources, filtering and selection processes | a (weaker) substitute when data cannot be redistributed |
 | __Documentation__ | model card, technical report, evaluations, limitations | auditability, downstream risk assessment |
-| __Licenses__ | _separate_ licenses for weights, code, and data | knowing what you may _legally_ do with all the above |
+| __Licenses__ | _separate_ licences for weights, code, and data | knowing what you may _legally_ do with all the above |
 
 ---
 
@@ -405,7 +406,7 @@ A model release is a __bundle__ of separately _openable_ artifacts: downloading 
 
 {{% small "90%" %}}
 
-{{< image src="./openness-bar.svg" max-h="30vh" alt="Openness of seven release components for a closed API model, an open-weights model (Llama 4) and a fully open model (OLMo 3): downloadable weights do not make a model open" >}}
+{{< image src="./openness-bar.svg" max-h="30vh" alt="Openness of seven release components for a closed API model, an open-weight model (Llama 4) and a fully open model (OLMo 3): downloadable weights do not make a model open" >}}
 
 | Framework | Question it answers |
 |---|---|
@@ -415,7 +416,7 @@ A model release is a __bundle__ of separately _openable_ artifacts: downloading 
 | [OSI Open Source AI Definition](https://opensource.org/ai/open-source-ai-definition) | does a system meet a _normative_ definition of "open source AI"? (next slide) |
 
 - __Open-washing__: presenting a model as "open" or "open source" based on _one_ disclosed component (typically the weights), while the artifacts or legal freedoms needed to study, reproduce, modify, or freely use it are missing
-    + e.g. _Llama 4_ (downloadable weights, restrictive license), _Gemma 3_ (custom terms with use restrictions), _Mistral 3_ (called ["open-source"](https://mistral.ai/news/mistral-3/) by its vendor: Apache 2.0 weights, undisclosed training data)
+    + e.g. _Llama 4_ (downloadable weights, restrictive licence), _Gemma 3_ (custom terms with use restrictions), _Mistral 3_ (called ["open-source"](https://mistral.ai/news/mistral-3/) by its vendor: Apache 2.0 weights, undisclosed training data)
     + by contrast, OpenAI calls [gpt-oss](https://openai.com/index/introducing-gpt-oss/) "_open-weight_": the more accurate term
 
 {{% /small %}}
@@ -454,7 +455,7 @@ A model release is a __bundle__ of separately _openable_ artifacts: downloading 
 
 ## The licensing landscape (as of September 2026)
 
-### Licenses change across versions: always check the __exact checkpoint__
+### Licences change across versions: always check the __exact checkpoint__
 
 | Model | Before | Now |
 |---|---|---|
@@ -462,38 +463,38 @@ A model release is a __bundle__ of separately _openable_ artifacts: downloading 
 | __DeepSeek-V3__ | original V3: custom DeepSeek Model Agreement | V3-0324: [relicensed under __MIT__](https://api-docs.deepseek.com/news/news250325) (March 2025) |
 | __Mistral__ | historically mixed | _still_ mixed: Large 3 and Small 4 Apache 2.0, Medium 3.5 "Modified MIT", several models proprietary |
 | __Teuken__ | v0.4-commercial: Apache 2.0 | v0.6: __non-commercial__ ("newer" does not mean "more permissive") |
-| __iGenius → Domyn__ | Italia 9B: MIT; Italia 10B: [custom, non-open license](https://secure.igenius.ai/legal/iGenius%2BLicense%2BItalia%2B10B.pdf) | [rebranded Domyn](https://www.domyn.com/news/introducing-domyn) (June 2025); [Domyn Small 10B](https://www.domyn.com/news/introducing-domyn-small-an-open-european-reasoning-llm-built-for-ai-ownership) (May 2026): MIT |
+| __iGenius → Domyn__ | Italia 9B: MIT; Italia 10B: [custom, non-open licence](https://secure.igenius.ai/legal/iGenius%2BLicense%2BItalia%2B10B.pdf) | [rebranded Domyn](https://www.domyn.com/news/introducing-domyn) (June 2025); [Domyn Small 10B](https://www.domyn.com/news/introducing-domyn-small-an-open-european-reasoning-llm-built-for-ai-ownership) (May 2026): MIT |
 
 ---
 
-## What do restrictive licenses mean in practice?
+## What do restrictive licences mean in practice?
 
-| License | On-premise use | Fine-tuning | Hosted service | Redistribution |
+| Licence | On-premises use | Fine-tuning | Hosted service | Redistribution |
 |---|---|---|---|---|
-| __Llama 4__ ([license](https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE), [AUP](https://github.com/meta-llama/llama-models/blob/main/models/llama4/USE_POLICY.md)) | yes, __except__ multimodal models for individuals/companies _based in the EU_ | yes | yes (EU _end users_ of products are carved out) | _"Built with Llama"_ attribution; derived models named _"Llama..."_; separate license above 700M monthly active users |
+| __Llama 4__ ([licence](https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE), [AUP](https://github.com/meta-llama/llama-models/blob/main/models/llama4/USE_POLICY.md)) | yes, __except__ multimodal models for individuals/companies _based in the EU_ | yes | yes (EU _end users_ of products are carved out) | _"Built with Llama"_ attribution; derived models named _"Llama..."_; separate licence above 700M monthly active users |
 | __Gemma 3__ ([terms](https://ai.google.dev/gemma/terms)) | yes, within the prohibited-use policy | yes, derivatives inherit the restrictions | counts as _distribution_ | restrictions must be passed to downstream users; Google may restrict use _"remotely or otherwise"_ (a contractual right, not a kill switch) |
 | __OpenRAIL__ ([OpenRAIL-M](https://www.licenses.ai/blog/2022/8/26/bigscience-open-rail-m-license)) | yes, for permitted purposes | yes, for permitted purposes | yes, users bound to use restrictions | use restrictions must be passed on |
 | __Apache 2.0 / MIT__ | yes | yes | yes | yes, with attribution/notices (and patent clauses, for Apache) |
 
 {{% fragment %}}
-> __Running example__: the admission assistant must read _passport pictures_, hence needs a __multimodal__ model. The University of Bologna is an EU organization: under Llama 4's acceptable use policy, it is __not__ granted the right to use Llama 4's multimodal models. Gemma 4, Qwen3, or Mistral's Apache models raise no such issue
+> __Running example__: the admission assistant must read _passport pictures_, hence needs a __multimodal__ model. The University of Bologna is an EU organisation: under Llama 4's acceptable use policy, it is __not__ granted the right to use Llama 4's multimodal models. vision-capable Gemma 4, [Qwen3-VL](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct), or Mistral Small 4 (all Apache 2.0) raise no such issue
 {{% /fragment %}}
 
 ---
 
 ## Derivatives: fine-tunes, distillation, merges, data, outputs
 
-- __Fine-tunes__ remain subject to the base model's license: easy for Apache/MIT, restrictions _propagate_ for Gemma 3 and Llama
+- __Fine-tunes__ remain subject to the base model's licence: easy for Apache/MIT, restrictions _propagate_ for Gemma 3 and Llama
 - __Distillation__ is license-specific:
     + Gemma 3 counts models trained on Gemma's _outputs_ (synthetic data) as _Model Derivatives_
-    + DeepSeek-R1 (MIT) allows distillation, but its published _distills_ are fine-tunes of other models, and __inherit their licenses__ ([Qwen](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B) → Apache 2.0, [Llama](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B) → Llama license)
-- __Merges__: a merge of models A and B must (conservatively) satisfy __both__ licenses; a restrictive component is not "washed away"
+    + DeepSeek-R1 (MIT) allows distillation, but its published _distills_ are fine-tunes of other models, and __inherit their licenses__ ([Qwen](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B) → Apache 2.0, [Llama](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B) → Llama licence)
+- __Merges__: a merge of models A and B must (conservatively) satisfy __both__ licences; a restrictive component is not "washed away"
     + whether weights are copyrightable at all is still legally _unsettled_
-- __Training data__ has its _own_ license: e.g. OLMo 3 is Apache 2.0, but its dataset [Dolma 3](https://huggingface.co/datasets/allenai/dolma3_mix-6T) is ODC-By (attribution required), and its sources may carry further terms
+- __Training data__ has its _own_ licence: e.g. OLMo 3 is Apache 2.0, but its dataset [Dolma 3](https://huggingface.co/datasets/allenai/dolma3_mix-6T) is ODC-By (attribution required), and its sources may carry further terms
 - __Outputs__: "the vendor claims no rights on outputs" $\neq$ "outputs are free of restrictions"
     + e.g. using Llama _outputs_ to train a distributed model triggers Llama's _naming_ requirement
-    + proprietary vendors offer _copyright indemnities_ for outputs (e.g. Microsoft's Copilot Copyright Commitment, Google's generative AI indemnification, OpenAI's Copyright Shield, Anthropic's commercial terms), usually for paid or enterprise tiers only, and with conditions; open-weights licenses give none
-    + in Italy, only _human_ works are protected (L. 132/2025, Art. 25: cf. [below](#/regulation))
+    + proprietary vendors offer _copyright indemnities_ for outputs (e.g. Microsoft's Copilot Copyright Commitment, Google's generative AI indemnification, OpenAI's Copyright Shield, Anthropic's commercial terms), usually for paid or enterprise tiers only, and with conditions; open-weight licences give none
+    + in Italy, only _human_ works are protected (L. 132/2025, Art. 25: cf. [above](#/regulation))
 
 ---
 
@@ -501,15 +502,15 @@ A model release is a __bundle__ of separately _openable_ artifacts: downloading 
 
 ## Open models under the EU AI Act
 
-| GPAI provider duty ([Art. 53](https://artificialintelligenceact.eu/article/53/)) | Ordinary GPAI | Free/open-source GPAI |
+| GPAI provider duty ([Art. 53](https://artificialintelligenceact.eu/article/53/)) | Ordinary GPAI | Free/open-source GPAI, _without_ systemic risk |
 |---|---|---|
 | (a) technical documentation (for the AI Office) | required | __exempt__ |
 | (b) information for downstream providers | required | __exempt__ |
 | (c) policy to comply with EU _copyright_ law (incl. text-and-data-mining opt-outs) | required | __still required__ |
 | (d) public _summary of training content_ (AI Office template) | required | __still required__ |
-| systemic-risk obligations ([Art. 55](https://artificialintelligenceact.eu/article/55/)) | if > 10<sup>25</sup> FLOPs (presumption of [Art. 51(2)](https://artificialintelligenceact.eu/article/51/)) | __no exemption__ |
+| systemic-risk obligations ([Art. 55](https://artificialintelligenceact.eu/article/55/)) | if > 10<sup>25</sup> FLOPs (presumption of [Art. 51(2)](https://artificialintelligenceact.eu/article/51/)) | __no exemption__: an open model _with_ systemic risk keeps __all__ duties, (a) and (b) included |
 
-- To qualify, the model must be released under a license allowing _access, use, modification, and distribution_, with weights, architecture, and usage information _public_
+- To qualify, the model must be released under a licence allowing _access, use, modification, and distribution_, with weights, architecture, and usage information _public_
     + this is much __weaker__ than OSAID: no training data or training code needed
 - Non-EU providers of open-source GPAI are also exempted from appointing an EU _authorized representative_ ([Art. 54(6)](https://artificialintelligenceact.eu/article/54/)), unless the model poses systemic risk
 - cf. the Commission's [AI Act Service Desk FAQ](https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/how-does-ai-act-apply-general-purpose-ai-models-released-open-source) on open-source GPAI models
@@ -529,11 +530,11 @@ A model release is a __bundle__ of separately _openable_ artifacts: downloading 
     2. __where__ it is _executed_, and data are processed (_operational_ control)
     3. whether its making can be _inspected_ and _reproduced_ (_auditability_)
 - Goals 2 and 3 do __not__ require goal 1:
-    + _any_ open-weights model (e.g. Qwen3, gpt-oss, OLMo 3) can run in an EU data centre
+    + _any_ open-weight model (e.g. Qwen3, gpt-oss, OLMo 3) can run in an EU data centre
     + the most reproducible models are not necessarily European (e.g. OLMo 3, from the US), and a European vendor may disclose little (e.g. Mistral)
 
 {{% fragment %}}
-> Skeptical reading: for an engineer, _where the model runs_ and _what its license allows_ matter much more than _who trained it_. The evidence (next slides) suggests that EU and Italian models are mostly __small__, __late__, and __not competitive__ with the frontier, nor with the best global open-weights models
+> Skeptical reading: for an engineer, _where the model runs_ and _what its licence allows_ matter much more than _who trained it_. The evidence (next slides) suggests that EU and Italian models are mostly __small__, __late__, and __not competitive__ with the frontier, nor with the best global open-weight models
 {{% /fragment %}}
 
 ---
@@ -567,21 +568,21 @@ Data from the [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai
 
 ## Italian initiatives
 
-| Model | Who | What | License | Status (Sep. 2026) |
+| Model | Who | What | Licence | Status (Sep. 2026) |
 |---|---|---|---|---|
 | [Minerva](https://huggingface.co/sapienzanlp/Minerva-7B-base-v1.0) | Sapienza NLP, within the [FAIR](https://fondazione-fair.it/) PNRR project; trained on CINECA's Leonardo | 350M, 1B, 3B, and __7B__, from scratch; 1.14T Italian + 1.14T English + 200B code tokens | Apache 2.0, open data | 7B presented in Nov. 2024; still the flagship, research-grade |
-| [LLaMAntino / ANITA](https://huggingface.co/swap-uniba/LLaMAntino-3-ANITA-8B-Inst-DPO-ITA) | Univ. of Bari | _fine-tunes_ of Llama, Mistral, gpt-oss for Italian (not trained from scratch) | inherited; [ANITA-NEXT](https://huggingface.co/m-polignano/ANITA-NEXT-24B-Magistral-2506-ITA)'s metadata says Apache 2.0, its card says "research only" | active research project; license hygiene is weak |
+| [LLaMAntino / ANITA](https://huggingface.co/swap-uniba/LLaMAntino-3-ANITA-8B-Inst-DPO-ITA) | Univ. of Bari | _fine-tunes_ of Llama, Mistral, gpt-oss for Italian (not trained from scratch) | inherited; [ANITA-NEXT](https://huggingface.co/m-polignano/ANITA-NEXT-24B-Magistral-2506-ITA)'s metadata says Apache 2.0, its card says "research only" | active research project; licence hygiene is weak |
 | [Velvet](https://huggingface.co/Almawave/Velvet-14B) | Almawave (private); trained on Leonardo | 2B and 14B, 6 languages (~23% Italian for the 14B) | Apache 2.0 | released Jan.–Feb. 2025, static since |
 | [Italia](https://huggingface.co/sapienzanlp/modello-italia-9b) → [Domyn Small](https://huggingface.co/domyn/Domyn-Small-v1.0) | iGenius (private), renamed Domyn in June 2025 | Italia 9B (2024), then 10B; Domyn Small 10B (May 2026), 50+ languages | Italia 9B: MIT; Italia 10B: _custom, non-open_; Domyn Small: MIT | company focus moved to _proprietary_ large models |
 
-- A "__national__" model says nothing about its _openness_: compare Minerva (Apache, open data) with Italia 10B (restrictive license)
+- A "__national__" model says nothing about its _openness_: compare Minerva (Apache, open data) with Italia 10B (restrictive licence)
 - Italian models trained _from scratch_ range from 0.35B (Minerva) to 14B (Velvet); larger ones (e.g. ANITA-NEXT 24B) are _fine-tunes_ of foreign models: one or two orders of magnitude below the frontier
 
 ---
 
 ## European initiatives
 
-| Initiative | Who | What | License | Status (Sep. 2026) |
+| Initiative | Who | What | Licence | Status (Sep. 2026) |
 |---|---|---|---|---|
 | [EuroLLM](https://huggingface.co/utter-project/EuroLLM-22B-2512) | IST Lisbon, Univ. of Edinburgh, Unbabel, et al.; EuroHPC and Horizon Europe funding | 1.7B, 9B, 22B; 35 languages (all 24 EU ones), ~4T tokens | Apache 2.0 | 22B released Feb. 2026 |
 | [OpenEuroLLM](https://openeurollm.eu/) | 20 members, led by Charles University and AMD Silo AI; Digital Europe grant (Feb. 2025, 3 years) | "truly open" models for all EU languages | open (planned) | so far only small _reference_ models (e.g. [38 monolingual 2.15B](https://openeurollm.eu/blog/hplt-oellm-38-reference-models), with HPLT); flagship still pending |
@@ -622,12 +623,12 @@ Data from the [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai
 
 1. __Data__: too little high-quality text in less-resourced languages (the very reason for LLMs4EU and for synthetic data)
 2. __Compute__: every project depends on a public supercomputer allocation (Leonardo, MareNostrum 5, JUWELS, Alps); an "open" model is not _reproducible_ by anyone who lacks one
-3. __Scale and timing__: models trained from scratch up to 14B parameters, released _months to years_ after comparable global open models; flagships "planned" or "pending"
+3. __Scale and timing__: _publicly funded_ models trained from scratch mostly 7–23B parameters (Apertus 70B being the exception; Italian ones up to 14B), released _months to years_ after comparable global open models; flagships "planned" or "pending"
 4. __Maintenance__: projects have _finite_ funding (e.g. OpenGPT-X ended in 2025): who fixes, updates, and re-evaluates the models afterwards?
 5. __Adoption__: public-administration use is mostly _aspirational_ in the sources, not a demonstrated large-scale deployment
 
 {{% fragment %}}
-> These initiatives are valuable for __research__, __openness__, and __language coverage__; they are (still) __not__ a production-grade alternative to global models. An EU organization can get operational control by running a _global_ open-weights model on _EU_ infrastructure
+> These initiatives are valuable for __research__, __openness__, and __language coverage__; _research_ releases are (still) __not__ a production-grade alternative to global models, while _commercial_ offers (e.g. Mistral) must be assessed per checkpoint and workload, like any other. An EU organisation can get operational control by running a _global_ open-weight model on _EU_ infrastructure
 {{% /fragment %}}
 
 ---
@@ -636,21 +637,21 @@ Data from the [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai
 
 ## Engineering take-aways: pre-adoption checklist
 
-The compliance unit is __checkpoint + license version + code licenses + data licenses + deployment + intended use__, not a brand name
+The compliance unit is __checkpoint + licence version + code licences + data licences + deployment + intended use__, not a brand name
 
 | Question | What to check |
 |---|---|
-| exactly _which_ artifact? | repository, checkpoint hash, release date, license version |
-| commercial use? | Apache/MIT: yes; CC-BY-NC: no; custom licenses: read the use restrictions |
-| on-premise use? | the license, not the availability of files (e.g. Llama 4 multimodal in the EU) |
-| fine-tuning, distillation, merging? | whether derivatives inherit restrictions; license of _each_ parent model |
+| exactly _which_ artifact? | repository, checkpoint hash, release date, licence version |
+| commercial use? | Apache/MIT: yes; CC-BY-NC: no; custom licences: read the use restrictions |
+| on-premises use? | the licence, not the availability of files (e.g. Llama 4 multimodal in the EU) |
+| fine-tuning, distillation, merging? | whether derivatives inherit restrictions; licence of _each_ parent model |
 | hosted service or redistribution? | whether serving an API counts as distribution (it does for Gemma 3); attribution and naming duties |
 | geography or scale limits? | e.g. Llama 4: EU multimodal clause, 700M monthly users |
-| training and fine-tuning data? | provenance, licenses (e.g. ODC-By), personal data |
+| training and fine-tuning data? | provenance, licences (e.g. ODC-By), personal data |
 | AI Act role? | are _we_ becoming a GPAI provider (e.g. by fine-tuning and distributing)? does the open-source exemption apply? |
 | reproducibility needed? | self-hosting: permissive weights suffice; audit or research: prefer fully open models (OLMo 3, Apertus) |
 
-> Mnemonic: __weights → license → recipe → data → regulatory role__: a model is only as open as the layer that matters for your use
+> Mnemonic: __weights → licence → recipe → data → regulatory role__: a model is only as open as the layer that matters for your use
 
 ---
 
@@ -659,7 +660,7 @@ The compliance unit is __checkpoint + license version + code licenses + data lic
 {{% multicol %}}
 {{% col %}}
 
-### A UniBo lab, on-premise
+### A UniBo lab, on-premises
 
 - wants: local RAG/chat, fine-tuning on university material, reproducible experiments
 - good fits: OLMo 3, Apertus (reproducibility); Gemma 4, Qwen3, gpt-oss, Mistral Apache models (weights only suffice); Minerva (Italian-centric research)
@@ -672,7 +673,7 @@ The compliance unit is __checkpoint + license version + code licenses + data lic
 
 - wants: fine-tune, host, sell the model
 - good fits: Apache/MIT weights (Gemma 4, Qwen3, gpt-oss, DeepSeek-R1, Mistral Large 3, OLMo 3, Domyn Small)
-- beware: R1 _distills_ (Llama-based ones inherit Llama's license); Gemma 3 (restrictions flow to customers); Teuken v0.6 (non-commercial)
+- beware: R1 _distills_ (Llama-based ones inherit Llama's licence); Gemma 3 (restrictions flow to customers); Teuken v0.6 (non-commercial)
 
 {{% /col %}}
 {{% col %}}
@@ -682,7 +683,7 @@ The compliance unit is __checkpoint + license version + code licenses + data lic
 - wants: EU-controlled deployment and auditability
 - _auditability_: Apertus, OLMo 3, Minerva
 - _operational control_: any permissively licensed model on EU infrastructure (incl. Mistral, EuroLLM, Velvet, Domyn Small)
-- beware: IT4LIA/CINECA provides _compute_, not a model license
+- beware: IT4LIA/CINECA provides _compute_, not a model licence
 
 {{% /col %}}
 {{% /multicol %}}
@@ -721,7 +722,7 @@ The compliance unit is __checkpoint + license version + code licenses + data lic
 | __RAG__ | high for knowledge-intensive tasks | medium (indexing + longer prompts) | high: knowledge base is inspectable and updatable | data stays in _your_ store; access control needed | medium |
 | [__Skills__](../skills/#/skills-vs-others) | high, if the agent picks the right skill | low–medium | medium: the agent decides when to apply them | depends on the tools the skill allows | fast (write a document) |
 | __Workflows__ | high and _consistent_ | medium | highest: steps are fixed by the engineer | easy to audit step by step | slow (more code) |
-| __Fine-tuning__ | highest for _narrow_ tasks, if data suffice | high (data, training, re-training at each model update) | low–medium: behaviour baked into weights | training data must be lawful; license must allow it | slowest |
+| __Fine-tuning__ | highest for _narrow_ tasks, if data suffice | high (data, training, re-training at each model update) | low–medium: behaviour baked into weights | training data must be lawful; licence must allow it | slowest |
 
 {{% /small %}}
 
@@ -745,9 +746,9 @@ The compliance unit is __checkpoint + license version + code licenses + data lic
 ## Which model? The general concept
 
 - Choosing a model is a _governance_ decision, since it affects all five dimensions at once:
-    + _quality_ (capabilities), _cost_ (price per token, or hardware), _control_ (open weights? version pinning? deprecation?), _compliance_ (license, provider's jurisdiction and data policies), _time-to-market_ (availability, ecosystem)
+    + _quality_ (capabilities), _cost_ (price per token, or hardware), _control_ (open weights? version pinning? deprecation?), _compliance_ (licence, provider's jurisdiction and data policies), _time-to-market_ (availability, ecosystem)
 - It requires _information_ about models, which comes from:
-    1. their __documentation__ (model cards, system cards, licenses, terms of service)
+    1. their __documentation__ (model cards, system cards, licences, terms of service)
     2. public __evaluations__ (benchmarks, leaderboards)
     3. __your own__ evaluations on the task at hand
 - It is __not__ a one-off decision: models are _updated_, _deprecated_, and _surpassed_ every few months, so the choice must be _re-assessed_ periodically (and made _reproducible_)
@@ -763,7 +764,7 @@ The compliance unit is __checkpoint + license version + code licenses + data lic
 - __System cards__: longer reports published by frontier providers for each model release, focusing on _safety_ evaluations, red-teaming, and mitigations
     + e.g. [OpenAI's](https://openai.com/index/gpt-oss-model-card/) and [Anthropic's](https://www.anthropic.com/system-cards) system cards
 
-{{< image src="./model-card-anatomy.svg" max-h="35vh" alt="Anatomy of a model card: eight sections, from model details to license, each tagged with the governance dimensions it informs (quality, compliance, control)" >}}
+{{< image src="./model-card-anatomy.svg" max-h="35vh" alt="Anatomy of a model card: eight sections, from model details to licence, each tagged with the governance dimensions it informs (quality, compliance, control)" >}}
 
 - __What to look for__, as an engineer: _license_, _languages_, _context window_, _knowledge cut-off_, _intended uses_ (does yours fit?), known _limitations_, and _evaluations_ relevant to your task
 
@@ -876,7 +877,7 @@ As models _saturate_ classic benchmarks, new ones try to measure what models __c
 
 ### Hard constraints (filter)
 
-1. __Deployment__: on-premise (hardware available?) or on-cloud (budget available?)
+1. __Deployment__: on-premises (hardware available?) or on-cloud (budget available?)
 2. __Data protection__: can the data leave your premises? which jurisdiction applies to their processing? (cf. GDPR)
 3. __License__: is the intended use (e.g. commercial) permitted?
 4. __Modalities__: text only? images? audio?
@@ -891,7 +892,7 @@ As models _saturate_ classic benchmarks, new ones try to measure what models __c
 
 - _quality_ on __your__ task (see next slide)
 - _latency_ (time to first token, tokens per second)
-- _cost_ per request (tokens × price, or hardware amortization)
+- _cost_ per request (tokens × price, or hardware amortisation)
 - _stability_ of the offer (will the model be deprecated soon?)
 - _ecosystem_ (client libraries, documentation, community)
 
@@ -907,7 +908,7 @@ As models _saturate_ classic benchmarks, new ones try to measure what models __c
 flowchart LR
     Z[("All models
     in the zoo")] --> D[/"Deployment &
-    data protection"\] --> L[/"License"\] --> C[/"Modalities &
+    data protection"\] --> L[/"Licence"\] --> C[/"Modalities &
     capabilities"\] --> X[/"Context window
     & language"\] --> S["Shortlist
     (3-5 models)"] --> E["Evaluate on
@@ -935,7 +936,7 @@ flowchart LR
 ### 2. __Task-specific__ evaluation (the one that really matters)
 
 - run each shortlisted model on _your_ test dataset, with _your_ scorers, as in the [validating lecture](../validating/#/validation) (deterministic scorers first, [LLM-as-a-Judge](../validating/#/llm-as-a-judge) where code can't help)
-- measure _latency_ and _cost_ too (both reported in the API responses' metadata, e.g. `usage`)
+- measure _latency_ (wall-clock time, by yourself) and _cost_ too (token counts are in the responses' `usage`; multiply them by the provider's prices, unless the provider reports the cost directly, as Open Router does)
 
 ---
 
@@ -956,11 +957,11 @@ flowchart LR
 2. Run the letter-scoring system on __all 3 letters__ of the running example, __5 times__ per letter per model
     + the script is already parametric w.r.t. the model: just change `OPENAI_MODEL` (and `OPENAI_BASE_URL=http://localhost:11434/v1` for Ollama)
 3. For each model, __collect__:
-    + the _scores_ (average, and _variance_ across the 5 runs: is the model _consistent_?)
+    + the _scores_ (average, and _standard deviation_ across the 5 runs: is the model _consistent_?)
     + the _agreement_ among models (do they rank candidates in the same way?)
     + the number of _failures_ (e.g. invalid JSON, validation errors)
     + _latency_ (wall-clock time per request) and _tokens_ used (from `response.usage`), hence _cost_
-4. Summarize the results in a __table__, and motivate your choice
+4. Summarise the results in a __table__, and motivate your choice
 
 
 ---
@@ -986,7 +987,7 @@ flowchart LR
 ### How to test it?
 
 - the table should contain 3 models × 3 letters × 5 runs = 45 rows (minus failures, which should be _counted_, not hidden)
-- re-running the script with a _different temperature_ (e.g. `0` vs. `1`) should visibly affect the variance
+- re-run the script with a _different temperature_ (e.g. `0` vs. `1`), and check whether the standard deviation changes (with 5 runs and coarse scores, it may not)
 
 > __Solution__: a walkthrough follows in the next (vertical) column — try on your own first!
 
@@ -1094,7 +1095,7 @@ flowchart LR
 - 3 models × 3 letters × 5 runs = __45 rows__, saved in `output/model-comparison.csv` for further analysis
 - `csv.DictWriter` (standard library): writes `dict`s as CSV rows, one column per key
 - the summary is printed as a _Markdown table_ (by `markdown(...)`, a tiny helper in the same file): ready to be pasted into the [decision record](#/decision-record) of Exercise 2
-- try `TEMPERATURE=0` vs. `TEMPERATURE=1`: the _variance_ should change visibly
+- try `TEMPERATURE=0` vs. `TEMPERATURE=1`, and compare the _standard deviations_ (with 5 runs and 1–5 scores, a difference is not guaranteed)
 {{% /col %}}
 {{% /multicol %}}
 
@@ -1339,9 +1340,9 @@ Recall the [running example](../#/running-example) (PhD admission committee assi
 Write a short (2–4 pages) __decision record__, answering:
 
 1. __Regulatory classification__: is the system _high-risk_ under the EU AI Act? Which _obligations_ follow for the University (as _provider_ and/or _deployer_? cf. Art. 25)? Which GDPR _obligations_ apply to candidates' documents?
-2. __Deployment__: cloud API, hosted open model, or on-premise? Support the choice with a _cost estimate_ (number of applications per year × tokens per application × price, vs. hardware) and _privacy_ considerations
+2. __Deployment__: cloud API, hosted open model, or on-premises? Support the choice with a _cost estimate_ (number of applications per year × tokens per application × price, vs. hardware) and _privacy_ considerations
 3. __Model__: which model? Support the choice with the results of [Exercise 1](#/compare-models), and with the model's _documentation_
-    + apply the [pre-adoption checklist](#/open-models-checklist) to the __exact checkpoint__: license, multimodal restrictions, derivatives, AI Act role
+    + apply the [pre-adoption checklist](#/open-models-checklist) to the __exact checkpoint__: licence, multimodal restrictions, derivatives, AI Act role
 4. __Technique__: which parts rely on prompting / structured output / tools / RAG? Why not fine-tuning?
 5. __Human oversight__: what do humans _review_, with which [countermeasures](#/countermeasures) to _automation bias_? Who is _accountable_?
 6. __Monitoring__: what is _logged_, and when is the decision _re-assessed_ (e.g. model deprecation, new regulations)?
@@ -1424,11 +1425,11 @@ Write a short (2–4 pages) __decision record__, answering:
 | Option | Quality | Cost per year | Control | Compliance | Time-to-market |
 |---|---|---|---|---|---|
 | A. proprietary API (e.g. Claude Haiku 4.5) | high | ≈ \\$30 | low: snapshots can be pinned, but are _retired_ by the vendor | DPA + transfer safeguards; data leaves the University | days |
-| B. open-weights model, hosted by an EU provider (e.g. Mistral La Plateforme, Scaleway, OVHcloud) | medium-high | ≈ \\$1–10 (cf. the [worked example](#/cost-example)) | medium: pinned checkpoint | DPA; data stays in the EU | days |
-| C. open-weights model, on-premise (24 GB GPU) | medium | ≈ €2.5k upfront + energy + maintenance | full | data never leaves the University | weeks |
+| B. open-weight model, hosted by an EU provider (e.g. Mistral La Plateforme, Scaleway, OVHcloud) | medium-high | ≈ \\$1–10 (cf. the [worked example](#/cost-example)) | medium: pinned checkpoint | DPA; data stays in the EU | days |
+| C. open-weight model, on-premises (24 GB GPU) | medium | ≈ €2.5k upfront + energy + maintenance | full | data never leaves the University | weeks |
 
-- _break-even_ of C vs. B: __centuries__ (even vs. A: ≈ 80 years) → at this scale, __cost is not the deciding factor__: compliance and control are
-- __Decision__: __B__ for the pilot, with _the same model_ runnable on-premise (C) should the DPO object; A discarded: pinned snapshots (cf. `gpt-4o-2024-08-06` in [LLM-as-a-Service](../llmaas/#/model-zoos)) are _retired_ on the vendor's schedule, forcing re-validation; and data would leave the University
+- _break-even_ of C vs. A or B: __never__, at this volume: C's yearly _running_ cost alone (GPU amortised over 3 years + energy ≈ \\$1.2k, cf. the [break-even chart](#/cost-breakeven)) exceeds A's and B's yearly bills → at this scale, __cost is not the deciding factor__: compliance and control are
+- __Decision__: __B__ for the pilot, with _the same model_ runnable on-premises (C) should the DPO object; A discarded: pinned snapshots (cf. `gpt-4o-2024-08-06` in [LLM-as-a-Service](../llmaas/#/model-zoos)) are _retired_ on the vendor's schedule, forcing re-validation; and data would leave the University
 - _Decision 3_ (model): a __decision rule__ applied to Exercise 1's table (no failures, lowest error, sd ≤ 0.5, then latency and cost), whose cells are left as _[Ex. 1]_ __placeholders__, to be filled from __your__ run
 
 {{% /small %}}
@@ -1511,7 +1512,7 @@ Files of this solution, in the [`lab-snippets`]({{< github-url repo="lab-snippet
 
 2. [_reasoning, theoretical_] How would you compare two plausible designs when one offers better quality and faster delivery, while the other offers more control and easier compliance? Explain how quality, cost, control, compliance, and time-to-market can conflict, and what evidence would justify your choice.
 
-3. [_know-how, practical_] A university wants to process applicants' documents with an LLM. How would you compare a proprietary API, a third-party host of an open model, and an on-premise deployment? Identify who handles the data and operations in each case, and when a hybrid arrangement would help.
+3. [_know-how, practical_] A university wants to process applicants' documents with an LLM. How would you compare a proprietary API, a third-party host of an open model, and an on-premises deployment? Identify who handles the data and operations in each case, and when a hybrid arrangement would help.
 
 4. [_reasoning, practical_] How would you estimate whether paying per request or running your own model is cheaper for a particular workload? State the assumptions you would need, including volume, token use, hardware utilisation, labour, and maintenance, and explain why the cheapest option may still be unsuitable.
 
@@ -1525,7 +1526,7 @@ Files of this solution, in the [`lab-snippets`]({{< github-url repo="lab-snippet
 
 {{% small "80%" %}}
 
-5. [_notions, practical_] Which different questions are answered by data-protection law, AI-specific regulation, national law, institutional policy, provider contracts, and model licenses? Explain why satisfying one layer does not settle the others.
+5. [_notions, practical_] Which different questions are answered by data-protection law, AI-specific regulation, national law, institutional policy, provider contracts, and model licences? Explain why satisfying one layer does not settle the others.
 
 6. [_know-how, practical_] Before sending identifiable application documents to an external LLM provider, what would you investigate and document? Discuss purpose and minimisation, the controller–processor relationship, retention and logs, international transfers, impact assessment, and the possibility of significant automated decisions.
 
@@ -1545,11 +1546,11 @@ Files of this solution, in the [`lab-snippets`]({{< github-url repo="lab-snippet
 
 {{% small "80%" %}}
 
-10. [_notions, theoretical_] In what different senses can an AI model be called “open”? Explain what weights, code, training recipe, data or data information, documentation, and licenses each let a user inspect or do, and why downloadable weights alone do not establish reproducibility.
+10. [_notions, theoretical_] In what different senses can an AI model be called “open”? Explain what weights, code, training recipe, data or data information, documentation, and licences each let a user inspect or do, and why downloadable weights alone do not establish reproducibility.
 
 11. [_reasoning, practical_] A model is advertised as “open source.” How would you examine that claim for both practical reuse and auditability? Explain why a normative definition of open-source AI and a regulatory exemption for open general-purpose models may set different thresholds.
 
-12. [_know-how, practical_] A team plans to fine-tune, merge, or distil an open-weights model and sell access to the result. What exactly would you check before proceeding? Include the checkpoint and license version, upstream models, training data, outputs, downstream distribution, and the team's possible regulatory role.
+12. [_know-how, practical_] A team plans to fine-tune, merge, or distil an open-weight model and sell access to the result. What exactly would you check before proceeding? Include the checkpoint and licence version, upstream models, training data, outputs, downstream distribution, and the team's possible regulatory role.
 
 13. [_reasoning, theoretical_] What might an organisation mean by “sovereign AI”? Distinguish where a model was developed, where it runs, and how much of its construction can be audited. How would you assess a local-language or nationally developed model without assuming its origin makes it better, more open, or more suitable for production?
 

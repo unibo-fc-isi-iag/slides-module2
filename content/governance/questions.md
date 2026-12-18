@@ -9,7 +9,7 @@ list = "never"
 
 Answer in your own words, motivating your conclusions and using examples where useful. Questions asking whether something is possible or desirable require more than a yes/no answer. Implementation questions can be answered with an explanation or pseudocode unless executable code is explicitly requested.
 
-Labels identify the primary learning target: **notions** (knowledge), **reasoning** (drawing conclusions), or **know-how** (applying knowledge). **Theoretical** questions are independent of particular technologies; **practical** questions concern their use. Practical answers should identify relevant rules, licenses, or technologies and check their current terms; memorising dates, prices, model rankings, or article numbers is not the goal.
+Labels identify the primary learning target: **notions** (knowledge), **reasoning** (drawing conclusions), or **know-how** (applying knowledge). **Theoretical** questions are independent of particular technologies; **practical** questions concern their use. Practical answers should identify relevant rules, licences, or technologies and check their current terms; memorising dates, prices, model rankings, or article numbers is not the goal.
 
 ## Making and documenting choices
 
@@ -17,13 +17,13 @@ Labels identify the primary learning target: **notions** (knowledge), **reasonin
 
 2. **[reasoning; theoretical]** How would you compare two plausible designs when one offers better quality and faster delivery, while the other offers more control and easier compliance? Explain how quality, cost, control, compliance, and time-to-market can conflict, and what evidence would justify your choice.
 
-3. **[know-how; practical]** A university wants to process applicants' documents with an LLM. How would you compare a proprietary API, a third-party host of an open model, and an on-premise deployment? Identify who handles the data and operations in each case, and when a hybrid arrangement would help.
+3. **[know-how; practical]** A university wants to process applicants' documents with an LLM. How would you compare a proprietary API, a third-party host of an open model, and an on-premises deployment? Identify who handles the data and operations in each case, and when a hybrid arrangement would help.
 
 4. **[reasoning; practical]** How would you estimate whether paying per request or running your own model is cheaper for a particular workload? State the assumptions you would need, including volume, token use, hardware utilisation, labour, and maintenance, and explain why the cheapest option may still be unsuitable.
 
 ## Rules and responsibilities
 
-5. **[notions; practical]** Which different questions are answered by data-protection law, AI-specific regulation, national law, institutional policy, provider contracts, and model licenses? Explain why satisfying one layer does not settle the others.
+5. **[notions; practical]** Which different questions are answered by data-protection law, AI-specific regulation, national law, institutional policy, provider contracts, and model licences? Explain why satisfying one layer does not settle the others.
 
 6. **[know-how; practical]** Before sending identifiable application documents to an external LLM provider, what would you investigate and document? Discuss purpose and minimisation, the controller–processor relationship, retention and logs, international transfers, impact assessment, and the possibility of significant automated decisions.
 
@@ -35,11 +35,11 @@ Labels identify the primary learning target: **notions** (knowledge), **reasonin
 
 ## Openness, licensing, and sovereignty
 
-10. **[notions; theoretical]** In what different senses can an AI model be called “open”? Explain what weights, code, training recipe, data or data information, documentation, and licenses each let a user inspect or do, and why downloadable weights alone do not establish reproducibility.
+10. **[notions; theoretical]** In what different senses can an AI model be called “open”? Explain what weights, code, training recipe, data or data information, documentation, and licences each let a user inspect or do, and why downloadable weights alone do not establish reproducibility.
 
 11. **[reasoning; practical]** A model is advertised as “open source.” How would you examine that claim for both practical reuse and auditability? Explain why a normative definition of open-source AI and a regulatory exemption for open general-purpose models may set different thresholds.
 
-12. **[know-how; practical]** A team plans to fine-tune, merge, or distil an open-weights model and sell access to the result. What exactly would you check before proceeding? Include the checkpoint and license version, upstream models, training data, outputs, downstream distribution, and the team's possible regulatory role.
+12. **[know-how; practical]** A team plans to fine-tune, merge, or distil an open-weight model and sell access to the result. What exactly would you check before proceeding? Include the checkpoint and licence version, upstream models, training data, outputs, downstream distribution, and the team's possible regulatory role.
 
 13. **[reasoning; theoretical]** What might an organisation mean by “sovereign AI”? Distinguish where a model was developed, where it runs, and how much of its construction can be audited. How would you assess a local-language or nationally developed model without assuming its origin makes it better, more open, or more suitable for production?
 
@@ -70,7 +70,7 @@ Labels identify the primary learning target: **notions** (knowledge), **reasonin
 | Topic | Questions |
 |---|---|
 | Governance as explicit engineering choices; five trade-off dimensions; decision record | 1–2, 22 |
-| Cloud, hosted open models, on-premise and hybrid deployment; cost and data flows | 3–4 |
+| Cloud, hosted open models, on-premises and hybrid deployment; cost and data flows | 3–4 |
 | GDPR, AI Act, national rules, institutional policies, contracts and their interaction | 5–9 |
 | Personal data, provider arrangements, transfers, retention, impact and automated decisions | 6 |
 | Use-based AI Act risk, system and model roles, oversight and transparency duties | 7–8 |

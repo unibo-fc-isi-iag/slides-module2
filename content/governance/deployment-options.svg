@@ -69,7 +69,7 @@
 <path d="M630,980 Q655,955 680,980 Q655,1005 630,980 Z" fill="#fbf1c7" stroke="#e6b800" stroke-width="3"/>
 <circle cx="655" cy="980" r="8" fill="#e6b800"/>
 <text x="690" y="988" font-size="24">EU host sees the data</text>
-<text x="1500" y="44" text-anchor="middle" font-size="30" font-weight="bold">3. On-premise</text>
+<text x="1500" y="44" text-anchor="middle" font-size="30" font-weight="bold">3. On-premises</text>
 <rect x="1225" y="75" width="550" height="745" rx="16" fill="none" stroke="#222222" stroke-width="2.5" stroke-dasharray="12 8"/>
 <text x="1245" y="106" font-size="20" fill="#555555">university boundary</text>
 <circle cx="1320" cy="160" r="22" fill="#d6e8fb" stroke="#2690e7" stroke-width="3"/>

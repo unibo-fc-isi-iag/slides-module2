@@ -33,7 +33,7 @@
 <rect x="930" y="500" width="40" height="30" rx="6" fill="#2690e7" fill-opacity="0.18" stroke="#2690e7" stroke-width="4"/>
 <text x="984" y="523" font-size="24" fill="#222222">frontier cloud API</text>
 <rect x="930" y="570" width="40" height="30" rx="6" fill="#3a9e4f" fill-opacity="0.18" stroke="#3a9e4f" stroke-width="4"/>
-<text x="984" y="593" font-size="24" fill="#222222">small open model, on-premise</text>
+<text x="984" y="593" font-size="24" fill="#222222">small open model, on-premises</text>
 <text x="930" y="660" font-size="20" fill="#555555">qualitative scores; cost = running cost</text>
-<text x="930" y="688" font-size="20" fill="#555555">(on-premise also needs upfront hardware)</text>
+<text x="930" y="688" font-size="20" fill="#555555">(on-premises also needs upfront hardware)</text>
 </svg>

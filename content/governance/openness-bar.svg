@@ -9,7 +9,7 @@
 <text x="1152.0" y="40" font-size="22" fill="#222222" text-anchor="middle">data</text>
 <text x="1152.0" y="66" font-size="22" fill="#222222" text-anchor="middle">information</text>
 <text x="1328.0" y="66" font-size="22" fill="#222222" text-anchor="middle">documentation</text>
-<text x="1504.0" y="66" font-size="22" fill="#222222" text-anchor="middle">licenses</text>
+<text x="1504.0" y="66" font-size="22" fill="#222222" text-anchor="middle">licences</text>
 <text x="340" y="112" font-size="26" font-weight="bold" fill="#222222" text-anchor="end">closed API model</text>
 <text x="340" y="140" font-size="21" fill="#555555" text-anchor="end">e.g. GPT, Claude, Gemini</text>
 <rect x="363" y="80" width="170" height="72" rx="10" fill="#f7d9d8" stroke="#d64541" stroke-width="3"/>
@@ -26,7 +26,7 @@
 <text x="1328.0" y="129.0" font-size="38" font-weight="bold" fill="#a88600" text-anchor="middle">≈</text>
 <rect x="1419" y="80" width="170" height="72" rx="10" fill="#f7d9d8" stroke="#d64541" stroke-width="3"/>
 <text x="1504.0" y="129.0" font-size="38" font-weight="bold" fill="#d64541" text-anchor="middle">✗</text>
-<text x="340" y="202" font-size="26" font-weight="bold" fill="#222222" text-anchor="end">open-weights model</text>
+<text x="340" y="202" font-size="26" font-weight="bold" fill="#222222" text-anchor="end">open-weight model</text>
 <text x="340" y="230" font-size="21" fill="#555555" text-anchor="end">e.g. Llama 4</text>
 <rect x="363" y="170" width="170" height="72" rx="10" fill="#dcf0e0" stroke="#3a9e4f" stroke-width="3"/>
 <text x="448.0" y="219.0" font-size="38" font-weight="bold" fill="#3a9e4f" text-anchor="middle">✓</text>

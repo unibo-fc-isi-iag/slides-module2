@@ -20,7 +20,7 @@
 <line x1="845" y1="187" x2="1080" y2="187" stroke="#e6b800" stroke-width="2.5" stroke-dasharray="6 5"/>
 <text x="1095" y="195" font-size="28" font-style="italic">how may staff/students use GenAI?</text>
 <rect x="230" y="210" width="560" height="136" rx="16" fill="#fbe7cf" stroke="#e8871e" stroke-width="3"/>
-<text x="250" y="245" font-size="24" font-weight="bold">licenses &amp; terms of service</text>
+<text x="250" y="245" font-size="24" font-weight="bold">licences &amp; terms of service</text>
 <circle cx="790" cy="237" r="7" fill="#e8871e"/>
 <line x1="790" y1="237" x2="1080" y2="237" stroke="#e8871e" stroke-width="2.5" stroke-dasharray="6 5"/>
 <text x="1095" y="245" font-size="28" font-style="italic">may I use this model?</text>
