@@ -8,14 +8,16 @@
 <text x="520.0" y="68.3" font-size="28" font-weight="bold" fill="#222222" text-anchor="middle">Quality</text>
 <line x1="520" y1="380" x2="776.8" y2="296.6" stroke="#c4c8ce" stroke-width="1.5"/>
 <text x="805.0" y="295.4" font-size="28" font-weight="bold" fill="#222222" text-anchor="start">Cost</text>
-<text x="805.0" y="323.4" font-size="20" fill="#555555" text-anchor="start">(cheaper = outer)</text>
+<text x="805.0" y="323.4" font-size="20" fill="#555555" text-anchor="start">(cheaper =</text>
+<text x="805.0" y="347.4" font-size="20" fill="#555555" text-anchor="start">farther from the centre)</text>
 <line x1="520" y1="380" x2="678.7" y2="598.4" stroke="#c4c8ce" stroke-width="1.5"/>
 <text x="696.2" y="646.5" font-size="28" font-weight="bold" fill="#222222" text-anchor="start">Control</text>
 <line x1="520" y1="380" x2="361.3" y2="598.4" stroke="#c4c8ce" stroke-width="1.5"/>
 <text x="343.8" y="646.5" font-size="28" font-weight="bold" fill="#222222" text-anchor="end">Compliance</text>
 <line x1="520" y1="380" x2="263.2" y2="296.6" stroke="#c4c8ce" stroke-width="1.5"/>
 <text x="235.0" y="295.4" font-size="28" font-weight="bold" fill="#222222" text-anchor="end">Time-to-market</text>
-<text x="235.0" y="323.4" font-size="20" fill="#555555" text-anchor="end">(faster = outer)</text>
+<text x="235.0" y="323.4" font-size="20" fill="#555555" text-anchor="end">(faster =</text>
+<text x="235.0" y="347.4" font-size="20" fill="#555555" text-anchor="end">farther from the centre)</text>
 <polygon points="520.0,110.0 674.1,329.9 551.7,423.7 424.8,511.1 263.2,296.6" fill="#2690e7" fill-opacity="0.18" stroke="#2690e7" stroke-width="4" stroke-linejoin="round"/>
 <circle cx="520.0" cy="110.0" r="7" fill="#2690e7"/>
 <circle cx="674.1" cy="329.9" r="7" fill="#2690e7"/>
@@ -31,7 +33,7 @@
 <rect x="930" y="500" width="40" height="30" rx="6" fill="#2690e7" fill-opacity="0.18" stroke="#2690e7" stroke-width="4"/>
 <text x="984" y="523" font-size="24" fill="#222222">frontier cloud API</text>
 <rect x="930" y="570" width="40" height="30" rx="6" fill="#3a9e4f" fill-opacity="0.18" stroke="#3a9e4f" stroke-width="4"/>
-<text x="984" y="593" font-size="24" fill="#222222">small open model, on-premise</text>
+<text x="984" y="593" font-size="24" fill="#222222">small open model, on-premises</text>
 <text x="930" y="660" font-size="20" fill="#555555">qualitative scores; cost = running cost</text>
-<text x="930" y="688" font-size="20" fill="#555555">(on-premise also needs upfront hardware)</text>
+<text x="930" y="688" font-size="20" fill="#555555">(on-premises also needs upfront hardware)</text>
 </svg>

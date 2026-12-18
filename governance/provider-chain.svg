@@ -15,7 +15,7 @@
 <text x="1135" y="275" font-size="22" fill="#555">contract with the aggregator</text>
 <rect x="1400" y="100" width="390" height="130" rx="14" fill="#eadff3" stroke="#8e5bb5" stroke-width="3"/>
 <text x="1595" y="150" font-size="28" font-weight="bold">model developer</text><text x="1595" y="192" font-size="22" font-style="italic">e.g. Qwen3 (Alibaba, China)</text>
-<text x="1595" y="275" font-size="22" fill="#555">only the weights' license</text>
+<text x="1595" y="275" font-size="22" fill="#555">only the weights' licence</text>
 <line x1="414" y1="165" x2="476" y2="165" stroke="#555" stroke-width="3" marker-end="url(#a)"/>
 <line x1="874" y1="165" x2="936" y2="165" stroke="#555" stroke-width="3" marker-end="url(#a)"/>
 <line x1="1334" y1="165" x2="1396" y2="165" stroke="#555" stroke-width="3" marker-end="url(#a)"/>

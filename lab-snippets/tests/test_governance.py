@@ -17,4 +17,6 @@ def test_summarise():
     assert summary["mario-rossi"] == "4.5 ± 0.5" and summary["mohammed-ali"] == "n/a"
     assert summary["failures"] == 1 and summary["tokens"] == 45 and summary["error"] == round(1 / 3, 2)
     assert summary["ranking"] == "mario-rossi > jean-dupont"
+    assert summary["cost"] == round(3 * 0.001, 4)
+    assert summarise([dict(rows[0], cost=None)])[0]["cost"] == "n/a"  # missing cost is unknown, not free
     assert markdown([summary]).count("\n") == 2

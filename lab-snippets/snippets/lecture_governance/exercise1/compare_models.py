@@ -79,7 +79,7 @@ def summarise(rows: list[dict]) -> list[dict]:
             failures=sum(row["model"] == model for row in rows) - len(ok),
             latency=round(statistics.mean(row["latency"] for row in ok), 1) if ok else None,
             tokens=sum((row["prompt_tokens"] or 0) + (row["completion_tokens"] or 0) for row in ok),
-            cost=round(sum(row["cost"] or 0 for row in ok), 4),
+            cost=round(sum(row["cost"] for row in ok), 4) if ok and all(row["cost"] is not None for row in ok) else "n/a",  # unknown unless reported
         ))
     return summary
 
