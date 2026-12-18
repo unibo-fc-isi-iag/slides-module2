@@ -115,16 +115,17 @@ Three main __deployment options__, differing in _who_ runs the model, and _where
 | | Proprietary cloud API | Hosted open model | On-premise |
 |---|---|---|---|
 | __Quality__ | highest (frontier models) | good (best open models lag the frontier) | limited by the hardware (smaller models) |
-| __Cost structure__ | pay per token, no fixed costs | pay per token or per GPU-hour | hardware purchase + energy + staff; ~zero marginal cost |
+| __Cost structure__ | pay per token, no fixed costs; cheap at low volumes | pay per token or per GPU-hour, often cheaper for open models | hardware purchase + energy + staff; ~zero marginal cost, cheap only at high and _steady_ volumes |
 | __Scalability__ | virtually unlimited (within rate limits) | high | bounded by owned hardware |
 | __Control__ | low: models may change or be retired; no access to weights | medium: model is portable, provider is replaceable | full: versions pinned, runs offline |
-| __Privacy__ | data processed by provider (contracts, retention, jurisdiction matter) | same concerns, possibly with an EU provider | data stays in-house |
+| __Privacy & compliance__ | data processed by provider: DPA, transfer safeguards, retention, foreign jurisdiction (e.g. the US CLOUD Act) | same concerns; an EU provider avoids the transfer, but still needs a DPA | data stays in-house |
 | __Lock-in__ | high (proprietary features, prices) | low | low (but lock-in on hardware skills) |
-| __Time-to-market__ | minutes | hours | days to weeks (procurement, setup) |
+| __Time-to-market__ | minutes | hours to days | days to weeks (procurement, setup) |
 | __Footprint__ | energy per token hidden in the price | as for cloud APIs | power use _measurable_ (and billed to you) |
 
 - Energy matters: e.g. generative tasks cost orders of magnitude more energy than task-specific models ([Luccioni et al., 2024](https://arxiv.org/abs/2311.16863)); GPAI providers must document energy consumption (AI Act Art. 53, Annex XI)
 - _Hybrid_ solutions are common: e.g. _on-premise_ for sensitive data, _cloud_ for the rest; or a _gateway_ routing requests according to data sensitivity
+- Whatever the option, responsibility stays with __you__: e.g. as _deployer_ under the AI Act, and as _data controller_ under the GDPR
 
 {{% /small %}}
 
@@ -154,7 +155,7 @@ Let's estimate the yearly cost of the running example, under explicit (and rough
 {{% /small %}}
 
 {{% fragment %}}
-> At _this_ scale, __cost is not the deciding factor__: compliance and control are. Things change at scale: the __break-even__ depends on _volume_, _utilization_, and _model size_ (next slide)
+> At _this_ scale, __cost is not the deciding factor__: compliance and control are. Things change at scale: e.g. an 80 GB GPU rented 24/7 costs ~\\$2k/month, as much as ~100M _output_ tokens of a frontier model per month. The __break-even__ depends on _volume_, _utilization_, and _model size_ (next slide)
 {{% /fragment %}}
 
 ---
@@ -203,11 +204,12 @@ plus _contracts_ (e.g. providers' terms of service, data processing agreements) 
 
 - __Personal data__ = any information about an identified or identifiable person (e.g. names, passports, grades, _letters about someone_)
 - __Controller__ (who decides _why_ and _how_ data is processed: e.g. the University) vs. __processor__ (who processes data _on behalf_ of the controller: e.g. the LLM provider)
-    + a __Data Processing Agreement__ (DPA, [Art. 28](https://gdpr-info.eu/art-28-gdpr/)) with the provider is _mandatory_
+    + a __Data Processing Agreement__ (DPA, [Art. 28](https://gdpr-info.eu/art-28-gdpr/)) with the provider is _mandatory_; its _sub-processors_ (e.g. the hosting cloud) are part of the chain to check
 - __Principles__ ([Art. 5](https://gdpr-info.eu/art-5-gdpr/)): lawfulness, purpose limitation, __data minimisation__ (send the LLM only what it needs!), accuracy, storage limitation, security
     + _privacy by design and by default_ ([Art. 25](https://gdpr-info.eu/art-25-gdpr/)): e.g. strip or pseudonymize personal data before sending prompts
     + _storage limitation_ vs. logging: logs kept ≥ 6 months (AI Act Art. 26(6)) contain personal data, so GDPR still applies: define a _retention period_ (e.g. the appeal window + 6 months), then delete or pseudonymise
-- __International transfers__ ([Chapter V](https://gdpr-info.eu/chapter-5/)): data leaving the EU need an _adequacy decision_ (e.g. the [EU–US Data Privacy Framework](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/eu-us-data-transfers_en), upheld by the General Court in 2025, appeal pending) or other safeguards (e.g. standard contractual clauses)
+- __International transfers__ ([Chapter V](https://gdpr-info.eu/chapter-5/)): data leaving the European Economic Area (EEA) need an _adequacy decision_ (e.g. the [EU–US Data Privacy Framework](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/eu-us-data-transfers_en), upheld by the General Court in 2025, appeal pending) or other safeguards (e.g. standard contractual clauses)
+    + a European _brand_ alone does not tell where data are actually processed
 - __Data Protection Impact Assessment__ (DPIA, [Art. 35](https://gdpr-info.eu/art-35-gdpr/)): required for high-risk processing, e.g. new technologies used to _evaluate_ or _score_ people
 - __Automated decisions__ ([Art. 22](https://gdpr-info.eu/art-22-gdpr/)): people have the right __not__ to be subject to decisions based _solely_ on automated processing, with legal or similarly significant effects
     + e.g. an admission _rejection_ decided by an LLM alone
@@ -268,22 +270,30 @@ plus _contracts_ (e.g. providers' terms of service, data processing agreements) 
 ## EU AI Act: a risk-based approach
 
 {{% multicol %}}
-{{% col %}}
+{{% col class="col-8" %}}
+
+{{% small "70%" %}}
+
+__Criterion__: what matters is the system's _intended purpose_, not its technology; check the tiers _top-down_, stopping at the first that applies
 
 - __Unacceptable risk__ $\rightarrow$ _prohibited_ ([Art. 5](https://artificialintelligenceact.eu/article/5/))
-    + e.g. social scoring, manipulative techniques, __emotion recognition__ in workplaces and __education__, untargeted scraping of facial images
-- __High risk__ $\rightarrow$ strict _obligations_ ([Art. 6](https://artificialintelligenceact.eu/article/6/) and [Annex III](https://artificialintelligenceact.eu/annex/3/))
-    + e.g. CV screening, credit scoring, and __education__: systems to _determine access or admission_ to educational institutions (Annex III, point 3(a)), to _evaluate learning outcomes_ (3(b)), or to _proctor_ exams (3(d))
-- __Transparency risk__ $\rightarrow$ _disclosure_ obligations ([Art. 50](https://artificialintelligenceact.eu/article/50/))
-    + e.g. chatbots must disclose they are AI; synthetic content must be _marked_; deepfakes must be _labelled_
+    + _if_ the use is in the __closed list__ of Art. 5: e.g. social scoring, manipulative techniques, __emotion recognition__ in workplaces and __education__, untargeted scraping of facial images
+- __High risk__ $\rightarrow$ strict _obligations_ ([Art. 6](https://artificialintelligenceact.eu/article/6/))
+    + _if_ it is a __safety component__ of a product already subject to third-party certification ([Annex I](https://artificialintelligenceact.eu/annex/1/): machinery, medical devices, ...), _or_ it is used in an __area listed__ in [Annex III](https://artificialintelligenceact.eu/annex/3/): biometrics, critical infrastructure, __education__, employment, credit and essential services, law enforcement, migration, justice
+    + e.g. in __education__: _determine access or admission_ (point 3(a)), _evaluate learning outcomes_ (3(b)), _proctor_ exams (3(d))
+    + _exception_ ([Art. 6(3)](https://artificialintelligenceact.eu/article/6/)): merely _procedural_ or _preparatory_ tasks, which do not materially influence the decision; never if the system __profiles__ people
+- __Limited risk__ $\rightarrow$ _transparency_ obligations ([Art. 50](https://artificialintelligenceact.eu/article/50/)), possibly _on top of_ high-risk ones
+    + _if_ the system _interacts_ with people or _generates_ content: chatbots must disclose they are AI; synthetic content must be _marked_; deepfakes must be _labelled_
 - __Minimal risk__ $\rightarrow$ no specific obligations
-    + e.g. spam filters, AI in video games
+    + _all other cases_: e.g. spam filters, AI in video games
 - Orthogonally: __general-purpose AI (GPAI) models__, with obligations for their _providers_ ([Art. 53](https://artificialintelligenceact.eu/article/53/); systemic risk: [Art. 51](https://artificialintelligenceact.eu/article/51/), [Art. 55](https://artificialintelligenceact.eu/article/55/))
 
-{{% /col %}}
-{{% col %}}
+{{% /small %}}
 
-{{< image src="./ai-act-pyramid.png" max-h="60vh" alt="The AI Act risk pyramid, top to bottom: unacceptable risk (prohibited), high risk (regulated), limited risk (transparency), minimal risk (unregulated)" >}}
+{{% /col %}}
+{{% col class="col-4" %}}
+
+{{< image src="./ai-act-pyramid.png" max-h="50vh" alt="The AI Act risk pyramid, top to bottom: unacceptable risk (prohibited), high risk (regulated), limited risk (transparency), minimal risk (unregulated)" >}}
 
 {{% /col %}}
 {{% /multicol %}}
@@ -304,6 +314,7 @@ plus _contracts_ (e.g. providers' terms of service, data processing agreements) 
 
 - Beware: a deployer __becomes a provider__ if it _substantially modifies_ a system, or puts its _own name_ on it (Art. 25)
     + e.g. a University building its own admission assistant on top of an LLM API is the _provider_ __and__ the _deployer_ of that system
+- These roles are __distinct__ from the GDPR ones (_controller_, _processor_): both sets of responsibilities must be identified
 - __GPAI model providers__ (e.g. OpenAI, Mistral) must provide technical documentation to downstream providers, a _copyright policy_, and a public _summary of training data_ (Art. 53); models with _systemic risk_ (presumed above 10<sup>25</sup> FLOPs of training, Art. 51(2)) also need evaluations, adversarial testing, incident reporting (Art. 55)
     + _open-source_ GPAI models are exempted from the documentation duties only, and only if they do not pose systemic risk (Art. 53(2), details [later](#/open-models-ai-act))
     + a voluntary [GPAI Code of Practice](https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai) (July 2025) details how to comply
@@ -421,7 +432,7 @@ A model release is a __bundle__ of separately _openable_ artifacts: downloading 
 - This requires the _preferred form for making modifications_:
     + __data information__: enough detail on training data for a skilled person to build a _substantially equivalent_ system
     + __code__: the _complete_ training and inference pipeline
-    + __parameters__: weights and configuration, under open terms
+    + __parameters__: weights and configuration, under terms allowing to use, study, modify, and share them
 - __Controversy__: OSAID does __not__ require releasing the training data itself (cf. [OSI's FAQ](https://opensource.org/ai/faq))
     + OSI: data may be personal, copyrighted, or confidential, so requiring it would exclude too many systems
     + critics: without the data, exact reproduction and data-level auditing are impossible
@@ -822,7 +833,7 @@ As models _saturate_ classic benchmarks, new ones try to measure what models __c
 
 {{< image src="./arc-agi-3-leaderboard.png" max-h="50vh" alt="ARC-AGI-3 verified leaderboard, score versus cost per run (log scale): the best models with the standard harness reach about 63% (GPT-6 Astra, Max) at tens of thousands of dollars; Claude Opus 5 (High) about 30%; with the Provider Adapter harness, GPT-6 Astra and GPT-6.1 Sol reach 90–100%; most other models stay below 10%" >}}
 
-- From < 1% at launch (March 2026) to 62.7% with the _standard_ harness, and ~99% with a _general-purpose_ harness (keeping reasoning state, compacting the conversation), in 6 months
+- From < 1% at launch (March 2026) to 62.7% with the _standard_ harness (the software driving the agent), and ~99% with a _general-purpose_ harness (keeping reasoning state, compacting the conversation), in 6 months
     + at a cost of thousands to tens of thousands of dollars per full run; humans solve all environments
 
 <small>Source: [ARC Prize leaderboard](https://arcprize.org/leaderboard), retrieved October 2026</small>
@@ -866,7 +877,7 @@ As models _saturate_ classic benchmarks, new ones try to measure what models __c
 ### Hard constraints (filter)
 
 1. __Deployment__: on-premise (hardware available?) or on-cloud (budget available?)
-2. __Data protection__: can the data leave your premises? which jurisdiction? (cf. GDPR)
+2. __Data protection__: can the data leave your premises? which jurisdiction applies to their processing? (cf. GDPR)
 3. __License__: is the intended use (e.g. commercial) permitted?
 4. __Modalities__: text only? images? audio?
 5. __Capabilities__: tool calling? structured output? reasoning?
