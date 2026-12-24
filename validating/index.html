@@ -15,7 +15,7 @@
 <link href="https://cdn.jsdelivr.net/gh/DanySK/css-blur-animation/blur.css" rel="stylesheet" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous">
 <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
-<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1797587053"></script>
+<script src="https://unibo-fc-isi-iag.github.io/slides-module2/plantuml.js?v=1798078195"></script>
 
   </head>
   <body>
@@ -31,7 +31,7 @@
 <h3 id="hahahugoshortcode1s2hbhb"><a href="mailto:giovanni.ciatto@unibo.it">Giovanni Ciatto</a></h3>
 <br>
 <br>
-<p>Compiled on: 2026-12-18
+<p>Compiled on: 2026-12-24
  — <a href="?print-pdf&amp;pdfSeparateFragments=false"><i class="fa fa-print" aria-hidden="true"></i> printable version</a></p>
 <p><a href="../#/toc"><i class="fa fa-undo" aria-hidden="true"></i> back to ToC</a></p>
 </section><section>
@@ -573,7 +573,7 @@
 </ol>
 </div>
 </div>
-<div class="col col-6" style="text-align: left;"><img src="./test-case-anatomy.svg" alt="Runtime content of a test run for Mario Rossi's case. The case is a dict with an input (the letter file name) and expectations written by humans: applicant name Mario Rossi, author name Alessandro Bianchi, author email alessandro.bianchi@example.edu, min score 4, and a relationship description. read_letter turns the input into the letter text, which the system under test, score, turns into the actual output: a LetterInfo Pydantic object with applicant name Mario Rossi, author name and email, and score 5. Below, the deterministic assertions compare actual and expected values field by field: three exact matches in test_names_and_email (applicant name, author name, author email), and a tolerant match in test_score_in_range, 4 <= 5 <= 5, where the missing max_score defaults to 5. All pass. The same happens for Jean Dupont and Mohammed Ali." style="max-width: 100%; max-height: calc(72 * 10.8px); object-fit: contain;">
+<div class="col col-6" style="text-align: left;"><img src="./test-case-anatomy.svg" alt="Runtime content of a test run for Mario Rossi's case. The case is a dict with an input (the letter file name) and expectations written by humans: applicant name Mario Rossi, author name Alessandro Bianchi, author email alessandro.bianchi@example.edu, min score 4, and a relationship description. read_letter turns the input into the letter text, which the system under test, score, turns into the actual output: a LetterInfo Pydantic object with applicant name Mario Rossi, author name and email, and score 5. Below, the deterministic assertions compare actual and expected values field by field: three exact matches in test_names_and_email (applicant name, author name, author email), and a tolerant match in test_score_in_range, 4 &lt;= 5 &lt;= 5, where the missing max_score defaults to 5. All pass. The same happens for Jean Dupont and Mohammed Ali." style="max-width: 100%; max-height: calc(72 * 10.8px); object-fit: contain;">
 </div>
 </div>
 </div>
@@ -825,7 +825,7 @@
 </ol>
 </div>
 </div>
-<div class="col col-6" style="text-align: left;"><img src="./mlflow-scorer-anatomy.svg" alt="Runtime content of the evaluation of one entry of data, for Mario Rossi. The entry is a dict with inputs (letter_text, the text of the letter) and expectations written by humans: applicant name Mario Rossi, author name Alessandro Bianchi, author email alessandro.bianchi@example.edu, min score 4. The inputs are passed as keyword arguments to predict_fn, the system under test, which calls the LLM and returns a plain dict via model_dump: outputs, with applicant name Mario Rossi, author name and email, and score 5. Below, MLflow calls each @scorer function filling its parameters by name with outputs and expectations: names_and_email compares the three fields with ==, joined by and, and returns True; score_in_range checks 4 <= 5 <= 5 and returns True. Unlike an assert, a scorer returns its verdict, which MLflow logs as feedback on the entry before going on with the other scorers and entries." style="max-width: 100%; max-height: calc(72 * 10.8px); object-fit: contain;">
+<div class="col col-6" style="text-align: left;"><img src="./mlflow-scorer-anatomy.svg" alt="Runtime content of the evaluation of one entry of data, for Mario Rossi. The entry is a dict with inputs (letter_text, the text of the letter) and expectations written by humans: applicant name Mario Rossi, author name Alessandro Bianchi, author email alessandro.bianchi@example.edu, min score 4. The inputs are passed as keyword arguments to predict_fn, the system under test, which calls the LLM and returns a plain dict via model_dump: outputs, with applicant name Mario Rossi, author name and email, and score 5. Below, MLflow calls each @scorer function filling its parameters by name with outputs and expectations: names_and_email compares the three fields with ==, joined by and, and returns True; score_in_range checks 4 &lt;= 5 &lt;= 5 and returns True. Unlike an assert, a scorer returns its verdict, which MLflow logs as feedback on the entry before going on with the other scorers and entries." style="max-width: 100%; max-height: calc(72 * 10.8px); object-fit: contain;">
 </div>
 </div>
 </div>
@@ -1619,7 +1619,7 @@
 </section><section>
 <h1 id="lecture-is-over">Lecture is Over</h1>
 <br>
-<p>Compiled on: 2026-12-18
+<p>Compiled on: 2026-12-24
  — <a href="?print-pdf&amp;pdfSeparateFragments=false"><i class="fa fa-print" aria-hidden="true"></i> printable version</a></p>
 <p><a href="../#/toc"><i class="fa fa-undo" aria-hidden="true"></i> back to ToC</a></p>
 </section>
@@ -1717,8 +1717,6 @@
   
   
 
-  
-    
   
   
 
