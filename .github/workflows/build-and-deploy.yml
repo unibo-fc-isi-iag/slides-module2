@@ -78,7 +78,7 @@ jobs:
             | while read -r f; do [ -f "$f" ] || echo "$f"; done)
           [ -z "$missing" ] || { echo "Missing assets referenced by built pages:"; echo "$missing"; exit 1; }
       - name: Transform and Inline Mermaid charts
-        uses: cric96/inline-mermaid@1.25.0
+        uses: cric96/inline-mermaid@1.25.1
         with:
           css-file-regex: '^css\\/.*custom.*theme.*\\.css$'
           root-folder: build
